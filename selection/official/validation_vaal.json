@@ -1,22 +1,26 @@
 {
- "train_s_60iters_bs32": 36.66144895553589,
- "mean_D_unl_like_labelled": 0.5002810812244812,
- "mean_D_unl_other": 0.5011658178021511,
- "(b) frac of 48 official-selected frames from the visibly-different half": 0.4583333333333333,
- "(b) AUC (other lower than labelled-like)": 0.44965277777777785,
- "(a) official topk set == our argsort set": true,
- "(a) same order": true,
- "rank_first_s": 35.79140877723694,
- "rank_cached_s": 38.75977802276611,
- "(b) rank(): selected": [
-  14,
-  13,
-  12,
-  16,
-  15,
-  17
+ "cache_first_s": 0.026548385620117188,
+ "cache_reload_s": 0.0023407936096191406,
+ "frames_per_scenario": [
+  8,
+  8,
+  8
  ],
- "(b) rank(): all 6 are the visibly-different scenarios 18-23": false,
- "rank distinct+unlabelled": true,
- "rank deterministic same seed": true
+ "train+score_s": 133.96194696426392,
+ "(b) rank selected": [
+  23,
+  22,
+  20,
+  21,
+  18,
+  19
+ ],
+ "(b) all 6 selected are the visibly-different scenarios 18-23": true,
+ "(b) rank distinct+unlabelled": true,
+ "mean_D_unl_like_labelled": 0.6445316871007284,
+ "mean_D_unl_other": 0.5915393643081188,
+ "(b) frame AUC (other lower than labelled-like)": 1.0,
+ "(b) frac of 48 official-sampler frames from the different half": 1.0,
+ "(a) official topk set == our argsort set": true,
+ "(a) same order": true
 }

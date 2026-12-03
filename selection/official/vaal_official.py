@@ -13,7 +13,7 @@ import torch, torch.nn as nn, torch.optim as optim
 from concurrent.futures import ThreadPoolExecutor
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, 'vendor'))
+sys.path.insert(0, os.path.join(_HERE, 'vendor', 'vaal'))  # private dir: generic names model/sampler must not leak
 import model as _vmodel          # vendor/model.py  (unmodified copy)
 import sampler as _vsampler      # vendor/sampler.py (unmodified copy)
 
@@ -153,7 +153,7 @@ def official_sample(vae, disc, X, budget, seed=0, device='cpu', batch_size=128):
 
 
 # ------------------------------------------------------------------ scenario-level API
-def frame_scores(scenario_dirs, labeled_idx, seed=0, device='cpu', cache_dir=DEFAULT_CACHE, verbose=False, **hp):
+def frame_scores(scenario_dirs, labeled_idx, seed=0, device='cpu', cache_dir=DEFAULT_CACHE, verbose=False, return_models=False, **hp):
     h = dict(HP); h.update(hp)
     frames = cache_frames(scenario_dirs, cache_dir)
     lab = np.asarray(sorted(set(int(i) for i in labeled_idx)), dtype=int)
@@ -168,14 +168,17 @@ def frame_scores(scenario_dirs, labeled_idx, seed=0, device='cpu', cache_dir=DEF
         out[i] = sc[k:k + len(frames[i])]; k += len(frames[i])
     for i in lab:
         out[i] = np.full(len(frames[i]), np.nan)
-    return out
+    return (out, vae, disc, Xu) if return_models else out
+
+
+def rank_from_scores(per, labeled_idx, n):
+    """Scenario score = mean D(mu) of its frames; n lowest among unlabelled scenarios, ascending (the sampler.py rule at scenario level)."""
+    m = np.array([np.nanmean(p) if len(p) and not np.isnan(p).all() else np.inf for p in per])
+    lab = set(int(i) for i in labeled_idx)
+    unl = np.array([i for i in range(len(per)) if i not in lab])
+    return unl[np.argsort(m[unl], kind='stable')][:n]
 
 
 def rank(scenario_dirs, labeled_idx, n, seed=0, device='cpu', **hp):
     """Ordered indices of n distinct UNLABELLED scenarios, lowest mean D(mu) over their frames first."""
-    per = frame_scores(scenario_dirs, labeled_idx, seed=seed, device=device, **hp)
-    m = np.array([np.nanmean(p) if len(p) and not np.isnan(p).all() else np.inf for p in per])
-    lab = set(int(i) for i in labeled_idx)
-    unl = np.array([i for i in range(len(scenario_dirs)) if i not in lab])
-    order = unl[np.argsort(m[unl], kind='stable')]
-    return order[:n]
+    return rank_from_scores(frame_scores(scenario_dirs, labeled_idx, seed=seed, device=device, **hp), labeled_idx, n)
