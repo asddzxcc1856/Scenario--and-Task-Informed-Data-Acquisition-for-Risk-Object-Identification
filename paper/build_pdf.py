@@ -358,7 +358,7 @@ def main():
         c.drawString(inch, letter[1] - 0.6 * inch, 'DRAFT %s  \u2014 preview build (reportlab), not typeset by LaTeX' % name)
         c.drawRightString(letter[0] - inch, 0.6 * inch, str(d.page)); c.restoreState()
     doc = BaseDocTemplate(path, pagesize=letter, leftMargin=inch, rightMargin=inch, topMargin=inch, bottomMargin=inch,
-                          title='Scenario-Aware Progressive Data Selection (draft %s)' % name)
+                          title='Scenario- and Task-Informed Data Acquisition for Risk Object Identification (draft %s)' % name)
     doc.addPageTemplates([PageTemplate(frames=[Frame(inch, inch, W, letter[1] - 2 * inch, id='f')], onPage=deco)])
     story = build_story()
     story += references()

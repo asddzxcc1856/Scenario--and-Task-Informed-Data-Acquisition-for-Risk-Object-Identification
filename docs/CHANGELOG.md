@@ -1,6 +1,8 @@
 # Changelog (newest first)
 
 ## 2026-12-03 (design revision 2)
+- Paper title set to "Scenario- and Task-Informed Data Acquisition for Risk Object Identification" (paper, project page, README, PDF metadata). Dated PDF: `paper/pdf/2026-12-03_3.pdf`.
+- Convergence study started (validation maps only): updates vs. Risk-IoU for random 10% / 30% / 100%; per-round update count is undecided until it finishes.
 - Budget unit changed from windows to TOTAL FRAMES (F_i = windows_i + 2; constraint sum F_i <= B, longest ranked prefix that fits). Windows are recorded as an auxiliary statistic. B = 8,874 / 17,747 / 26,620 frames (10/20/30% of 88,735).
 - Training strategy changed to continual training: each round starts from the previous round's weights (fresh optimizer, 7,500 updates on the cumulative labelled set). The earlier independent-from-pretrained runs (ns_rand10/20/30, ns_full, ns_coreset20) are kept as an ablation.
 - First results (seed 0, from pretrained, window budget): random 10/20/30% Risk-IoU 0.305 / 0.316 / 0.324; 100% data (0.75 epoch) 0.315.

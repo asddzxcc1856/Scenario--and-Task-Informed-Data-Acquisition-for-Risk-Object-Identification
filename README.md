@@ -1,4 +1,4 @@
-# Scenario-aware data selection for risk identification (working repository)
+# Scenario- and Task-Informed Data Acquisition for Risk Object Identification (working repository)
 
 Code, paper draft and project page for data selection on RiskBench with a risk-tube model.
 Everything here is **work in progress**: `docs/CHANGELOG.md` lists every change by date, and results that do not exist yet are marked pending.
