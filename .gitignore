@@ -16,3 +16,4 @@ out/
 *.blg
 *.out
 .DS_Store
+.mathcache/

@@ -5,3 +5,8 @@
 - Target venue is not fixed: the pasted text describes how to PROPOSE a T-ITS special issue; it contains no theme, deadline or template. IEEEtran `journal` works for both T-ITS and T-IV.
 - `refs.bib`: every entry must be verified (first-author names marked "and others" / "VERIFY").
 - Method section is the initial proposal; it must be rewritten when the final method is fixed.
+
+## Building the PDF (no TeX engine on the build machine)
+`/usr/bin/python3 build_pdf.py` parses main.tex and writes `pdf/<YYYY-MM-DD>[_n].pdf` (never overwrites an older dated file) and `pdf/latest.pdf`.
+It is a **preview build** (reportlab single column, equations via matplotlib mathtext): fonts, numbering and layout differ from IEEEtran. For the camera-ready PDF compile `main.tex` with a real LaTeX engine.
+Run it after every change of main.tex / refs.bib.

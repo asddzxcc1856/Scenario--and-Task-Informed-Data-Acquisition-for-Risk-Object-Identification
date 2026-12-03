@@ -6,3 +6,5 @@
 - Baselines: Core-Set, SIFT and the KECOR selector run official code; SEAD and subset selection reconstructed from the papers (`selection/official/`); ActiveAD, CRB, PPAL, UMD, Diversity-based excluded (reasons in `selection/refm_selectors.py`).
 - Runs started (seed 0): 100% data and random 10/20/30%. No selection method evaluated yet.
 - Paper draft (`paper/`) and project page (`project_page/`) created; all results pending.
+- `paper/build_pdf.py`: preview PDF without a TeX engine; first dated build `paper/pdf/2026-12-03.pdf` (6 pages, all results pending).
+- References: authors read from the PDFs in z_Reference; RiskBench and CRTP papers added.
