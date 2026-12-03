@@ -32,6 +32,11 @@
 
 \hyphenation{tem-por-ary}
 
+% IEEEtran 1.6b (the template's class) has no IEEEkeywords environment; define it only if it is missing
+\makeatletter
+\@ifundefined{IEEEkeywords}{\newenvironment{IEEEkeywords}{\par\vspace{1ex}\noindent\emph{Index Terms}---\ignorespaces}{\par}}{}
+\makeatother
+
 \begin{document}
 
 \maketitle
