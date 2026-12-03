@@ -1,0 +1,42 @@
+"""Official names (as in the papers) for the methods, and the run-id scheme.  User 12-03: use the papers' official names, in the form common in papers.
+New run id = <Method>_<p>_s<seed>, e.g. Core-Set_20_s0, KECOR_30_s0 (p = budget in % of the training frames; the 10% run is the shared Random stage-1 set).
+Legacy ids (ns_*, nc_*, cv_*) keep their files and checkpoints; `display()` maps them to readable names."""
+import re
+
+# id used inside the code -> (official name, paper)
+METHODS = {
+    'random':   ('Random', None),
+    'coreset':  ('Core-Set', 'Sener & Savarese, ICLR 2018'),
+    'vaal':     ('VAAL', 'Sinha et al., ICCV 2019'),
+    'sift':     ('SIFT', 'Huebotter et al., ICLR 2025 (activeft library)'),
+    'kecor':    ('KECOR', 'Luo et al., ICCV 2023'),
+    'sead':     ('SEAD', 'Jiang et al., 2025 (feature shift summed over a scenario, paper Eq. 3)'),
+    'sead_mean': ('SEAD-mean', 'SEAD with the feature shift averaged over a scenario (length-normalised variant)'),
+    'vfmsel':   ('Subset Selection', 'Keser et al., IEEE IV 2025'),
+}
+
+
+def method_name(m):
+    return METHODS[m][0]
+
+
+def run_id(method, p, seed=0):
+    return '%s_%d_s%d' % (method_name(method), p, seed)
+
+
+LEGACY = {
+    'ns_rand10_s0': 'Random 10% (stage 1 model)', 'ns_rand20_s0': 'Random 20% (from pretrained, windows budget)', 'ns_rand30_s0': 'Random 30% (from pretrained)',
+    'ns_full': 'Full training set (7,500 updates)', 'ns_coreset20_s0': 'Core-Set 20% (from pretrained, windows budget)', 'ns_sift20_s0': 'SIFT 20% (from pretrained, windows budget)',
+}
+
+
+def display(run):
+    if run in LEGACY:
+        return LEGACY[run]
+    m = re.match(r'cv_s(\d+)_u(\d+)$', run)
+    if m:
+        return 'Convergence: %s, %s updates' % ('Random %s%%' % m.group(1) if m.group(1) != 'full' else 'full', format(int(m.group(2)), ','))
+    m = re.match(r'cv_(full)_u(\d+)$', run)
+    if m:
+        return 'Convergence: full set, %s updates' % format(int(m.group(2)), ',')
+    return run.replace('_', ' ')

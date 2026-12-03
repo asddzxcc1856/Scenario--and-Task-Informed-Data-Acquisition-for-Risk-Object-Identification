@@ -1,0 +1,209 @@
+"""Live progress page for the data-selection experiments (stdlib http.server, read-only).
+    /home/hcis-s25/miniconda3/envs/vjepa/bin/python ns_monitor.py [port]        default port 8790
+Shows: GPUs, running training jobs (progress, speed, ETA), every run found in vjepa_risk/runs (ns_*, nc_*, cv_*), Risk-IoU on validation / test
+(only from finished evaluations), the stage-2 selection sets, and the tail of the run log.  Nothing is written, nothing is started or stopped."""
+import glob, json, os, re, subprocess, sys, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ns_budget as BU
+import ns_metrics as M
+import ns_names as NM
+
+VJ = '/media/hcis-s25/data/wang/RiskBench/Brake/vjepa_risk'
+O = os.path.join(HERE, 'out', 'newsplit')
+CACHE = {}
+
+
+def cached(key, ttl, fn):
+    t = time.time()
+    if key in CACHE and t - CACHE[key][0] < ttl:
+        return CACHE[key][1]
+    try:
+        v = fn()
+    except Exception as e:                      # a failing probe must not break the page
+        v = {'error': str(e)[:200]}
+    CACHE[key] = (t, v)
+    return v
+
+
+def gpus():
+    out = subprocess.run(['nvidia-smi', '--query-gpu=index,name,utilization.gpu,memory.used,memory.total,temperature.gpu', '--format=csv,noheader,nounits'],
+                         capture_output=True, text=True, timeout=10).stdout
+    r = []
+    for l in out.strip().splitlines():
+        i, n, u, mu, mt, tp = [x.strip() for x in l.split(',')]
+        r.append(dict(index=int(i), name=n, util=int(u), mem=int(mu), mem_total=int(mt), temp=int(tp)))
+    return r
+
+
+def running():
+    out = subprocess.run(['ps', '-eo', 'pid,etimes,args'], capture_output=True, text=True, timeout=10).stdout
+    jobs = {}
+    for l in out.splitlines():
+        m = re.match(r'\s*(\d+)\s+(\d+)\s+(\S*python\S*)\s+train\.py\s+--config\s+\S+.*?\s--id\s+(\S+)(.*)$', l)   # only real training processes, not shells that mention them
+        if not m:
+            continue
+        run, rest = m.group(4), m.group(5)
+        u = re.search(r'updates=(\d+)', l)
+        jobs.setdefault(run, dict(run=run, etime=int(m.group(2)), updates=int(u.group(1)) if u else None))
+        jobs[run]['etime'] = max(jobs[run]['etime'], int(m.group(2)))
+    return jobs
+
+
+def tb(run):
+    from tensorboard.backend.event_processing import event_accumulator as ea
+    fs = sorted(glob.glob(os.path.join(VJ, 'runs', run, 'events*')))
+    if not fs:
+        return {}
+    a = ea.EventAccumulator(fs[-1], size_guidance={'scalars': 0})
+    a.Reload()
+    tags = a.Tags().get('scalars', [])
+    out = {}
+    if 'train/loss' in tags:
+        s = a.Scalars('train/loss')
+        out['step'] = s[-1].step
+        out['loss'] = s[-1].value
+        out['loss_avg5'] = sum(x.value for x in s[-5:]) / len(s[-5:])
+    if 'perf/updates_per_s' in tags:
+        out['ups'] = a.Scalars('perf/updates_per_s')[-1].value
+    return out
+
+
+def run_info(run):
+    d = os.path.join(VJ, 'runs', run)
+    info = dict(run=run)
+    try:
+        cfg = json.load(open(os.path.join(d, 'run.json')))['cfg']
+        info['target'] = cfg.get('updates')
+    except Exception:
+        info['target'] = None
+    f = os.path.join(O, 'data_%s.json' % run)
+    if os.path.exists(f):
+        names = json.load(open(f))
+        info.update(scen=len(names), frames=BU.frames(names), windows=BU.win(names))
+    steps = [int(re.search(r'step(\d+)\.pt', x).group(1)) for x in glob.glob(os.path.join(d, 'step*.pt'))]
+    info['done'] = bool(steps) and info['target'] is not None and max(steps) >= info['target']
+    info['mtime'] = max([os.path.getmtime(x) for x in glob.glob(os.path.join(d, '*'))] or [0])
+    return info
+
+
+def all_runs():
+    names = sorted(os.path.basename(x) for x in glob.glob(os.path.join(VJ, 'runs', '*')) if re.match(r'(ns|nc|cv)_', os.path.basename(x)) and 'smoke' not in x.lower())
+    jobs = cached('ps', 5, running)
+    rows = []
+    for n in names:
+        i = cached('ri_' + n, 20, lambda n=n: run_info(n))
+        if 'error' in i:
+            continue
+        if n in jobs:
+            t = cached('tb_' + n, 15, lambda n=n: tb(n))
+            i.update(t)
+            i['status'] = 'running'
+            i['etime'] = jobs[n]['etime']
+            if t.get('ups') and i.get('target') and t.get('step') is not None:
+                i['eta_min'] = round((i['target'] - t['step']) / max(t['ups'], 1e-6) / 60, 1)
+        else:
+            i['status'] = 'done' if i['done'] else 'stopped'
+        for tag, suf in (('test', ''), ('val', '_val')):
+            m = cached('m_%s_%s' % (n, tag), 120, lambda n=n, suf=suf: M.metrics(n, suf))
+            if m and 'error' not in m:
+                i[tag] = dict(riou=m['riou'], fa=m.get('fa_pred_vol'), by=m['by_type'], n=m['n_variants'])
+        rows.append(i)
+    try:                                         # jobs trained on s15 (status polled by ns_s15.py loop)
+        st = json.load(open(os.path.join(O, 's15', 'status.json')))
+        local = {r['run'] for r in rows if r['status'] == 'running'}
+        for j in st.get('jobs', []):
+            if j.get('state') in ('running', 'queued', 'failed') and j.get('run') and j['run'] not in local:
+                j['status'] = j['state']; j['host'] = 's15'; j['updated'] = st.get('time')
+                if j.get('ups') and j.get('step') is not None:
+                    j['eta_min'] = round((j['target'] - j['step']) / max(j['ups'], 1e-6) / 60, 1)
+                rows.append(j)
+    except Exception:
+        pass
+    for r in rows:
+        r['label'] = NM.display(r['run'])
+    return rows
+
+
+def selections():
+    out = []
+    for f in sorted(glob.glob(os.path.join(O, 'sel', '*.info.json'))):
+        try:
+            out.append(json.load(open(f)))
+        except Exception:
+            pass
+    return out
+
+
+def log_tail():
+    try:
+        return open(os.path.join(O, 'ns_run.log')).read().splitlines()[-14:]
+    except Exception:
+        return []
+
+
+def status():
+    return dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), gpus=cached('gpu', 5, gpus), runs=all_runs(), selections=cached('sel', 30, selections), log=log_tail(),
+                budget=dict(frames=BU.BUDGET_F, total_frames=BU.TOTAL_F))
+
+
+PAGE = r'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selection experiments monitor</title>
+<style>:root{--bg:#fbfaf8;--fg:#1c1b19;--mut:#6a6760;--line:#dedad2;--card:#fff;--ok:#1d6b43;--run:#1f5fa8;--warn:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#15161a;--fg:#ecebe7;--mut:#a09d95;--line:#2d2f36;--card:#1c1e24;--ok:#7bd1a0;--run:#7fb0ea;--warn:#ff8a80}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif}.w{max-width:1180px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left))}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.sub{color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--run)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
+.tw{overflow-x:auto}.run{color:var(--run);font-weight:600}.done{color:var(--ok)}.stopped,.failed{color:var(--warn)}pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:12px}
+.pill{border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:12px}</style></head><body><div class="w">
+<h1>Selection experiments monitor</h1><div class="sub" id="t">loading...</div>
+<h2>GPUs</h2><div class="g" id="gpus"></div>
+<h2>Running training jobs</h2><div class="g" id="jobs"></div>
+<h2>Risk-IoU (finished evaluations only; mean over test / validation scenarios with risk objects)</h2><div class="tw"><table id="res"></table></div>
+<h2>All runs</h2><div class="tw"><table id="runs"></table></div>
+<h2>Stage-2 selections (round 1, budget in frames)</h2><div class="tw"><table id="sel"></table></div>
+<h2>Run log</h2><pre id="log"></pre>
+<div class="sub" style="margin-top:14px">Read-only page. Refreshes every 15 s. Validation = map 5 (development); test = maps 10, A6, B3 (final table only; old-design runs are an ablation). Single seed: differences below ~0.01 are not interpretable.</div></div>
+<script>
+const f=(x,d=3)=>x==null?'':Number(x).toFixed(d);
+function mm(s){return s==null?'':(s<90?Math.round(s)+' s':(s/60).toFixed(0)+' min')}
+async function go(){try{const d=await (await fetch('api/status')).json();
+document.getElementById('t').textContent='updated '+d.time+' | frame budgets 10/20/30% = '+Object.values(d.budget.frames).map(x=>x.toLocaleString()).join(' / ');
+document.getElementById('gpus').innerHTML=d.gpus.map(g=>`<div class="c"><b>GPU ${g.index}</b> <span class="sub">${g.name}</span><div>util ${g.util}% | mem ${(g.mem/1024).toFixed(1)}/${(g.mem_total/1024).toFixed(0)} GB | ${g.temp} C</div><div class="bar"><i style="width:${g.util}%"></i></div></div>`).join('');
+const run=d.runs.filter(r=>r.status=='running');
+document.getElementById('jobs').innerHTML=run.length?run.map(r=>{const p=r.target&&r.step!=null?100*r.step/r.target:0;return `<div class="c"><b class="run">${r.label||r.run}</b>${r.host?' <span class="pill">'+r.host+'</span>':''} <span class="sub">${r.run} | ${r.scen||'?'} scen${r.frames?', '+r.frames.toLocaleString()+' frames':''}</span><div>${r.step??'?'} / ${r.target??'?'} updates (${p.toFixed(0)}%) | loss ${f(r.loss_avg5)} | ${f(r.ups,2)} upd/s</div><div class="sub">elapsed ${mm(r.etime)}${r.eta_min!=null?' | ETA ~'+r.eta_min+' min (+ evaluation)':''}</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''):'<div class="c sub">no training job is running</div>';
+const ev=d.runs.filter(r=>r.val||r.test).sort((a,b)=>a.run<b.run?-1:1);
+document.getElementById('res').innerHTML='<tr><th>run</th><th>scen</th><th>frames</th><th>updates</th><th>VAL Risk-IoU</th><th>VAL FA</th><th>TEST Risk-IoU</th><th>TEST FA</th><th>TEST coll/inter/obst</th></tr>'+ev.map(r=>`<tr><td>${r.label||r.run}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.target??''}</td><td>${f(r.val?.riou,4)}</td><td>${f(r.val?.fa,3)}</td><td>${f(r.test?.riou,4)}</td><td>${f(r.test?.fa,3)}</td><td>${r.test?['collision','interactive','obstacle'].map(k=>f(r.test.by[k],3)).join(' / '):''}</td></tr>`).join('');
+document.getElementById('runs').innerHTML='<tr><th>run</th><th>status</th><th>scen</th><th>frames</th><th>windows</th><th>updates</th><th>last train loss</th><th>evaluated</th></tr>'+d.runs.map(r=>`<tr><td>${r.label||r.run}</td><td class="${r.status=='queued'?'':r.status}">${r.status}${r.host?' @'+r.host:''}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.windows?.toLocaleString()??''}</td><td>${r.step??r.target??''}${r.status=='running'?' / '+r.target:''}</td><td>${f(r.loss_avg5)}</td><td>${[r.val?'val':'',r.test?'test':''].filter(x=>x).join(', ')}</td></tr>`).join('');
+document.getElementById('sel').innerHTML='<tr><th>method</th><th>round</th><th>scenarios</th><th>added</th><th>frames</th><th>budget</th><th>under %</th><th>windows</th><th>selected with</th></tr>'+(d.selections||[]).map(s=>`<tr><td>${s.method}</td><td>${s.p}%</td><td>${s.scenarios}</td><td>${s.added}</td><td>${s.frames?.toLocaleString()}</td><td>${s.budget_frames?.toLocaleString()}</td><td>${f(s.under_pct,3)}</td><td>${s.windows?.toLocaleString()}</td><td>${s.prev_run}</td></tr>`).join('');
+document.getElementById('log').textContent=d.log.join('\n');}catch(e){document.getElementById('t').textContent='error: '+e}}
+go();setInterval(go,15000);
+</script></body></html>'''
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        if self.path.startswith('/api/status'):
+            body = json.dumps(cached('status', 8, status)).encode()
+            ct = 'application/json'
+        else:
+            body, ct = PAGE.encode(), 'text/html; charset=utf-8'
+        self.send_response(200)
+        self.send_header('Content-Type', ct)
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(body)
+
+
+if __name__ == '__main__':
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8790
+    srv = ThreadingHTTPServer(('0.0.0.0', port), H)
+    print('monitor on port', port, flush=True)
+    srv.serve_forever()
