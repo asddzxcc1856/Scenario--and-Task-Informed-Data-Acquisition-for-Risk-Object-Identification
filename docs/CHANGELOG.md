@@ -1,6 +1,7 @@
 # Changelog (newest first)
 
 ## 2026-12-03 (design revision 2)
+- Baseline table restructured into Method / Selection mechanism / Implementation status / Adaptations, with the special cases moved to a Notes paragraph (paper Table II, project page column renamed).
 - Repository conventions from mila-iqia/ResearchTemplate (stage A): `pyproject.toml`, `.pre-commit-config.yaml`, `tests/` + `tests.yml`, `docs/TEMPLATE_ADOPTION.md`. The Lightning/Hydra port is planned for after the running experiments.
 - First REAL LaTeX build (cloud, IEEE ITSS conference template): `paper/pdf/2026-12-03_latex.pdf`, 4 pages, no LaTeX errors, 7 box warnings; `latest.pdf` now points to the real build, the reportlab preview moved to `latest_preview.pdf`. Helper: `paper/fetch_cloud_pdf.sh`.
 - Bibliography: IEEEtranBST2 (IEEEtran.bst 1.12 + IEEEabrv.bib, `paper/template/IEEEtranBST2/`, copies next to `main.tex`); `refs.bib` uses the IEEEabrv macro `IEEE_J_ITS`.

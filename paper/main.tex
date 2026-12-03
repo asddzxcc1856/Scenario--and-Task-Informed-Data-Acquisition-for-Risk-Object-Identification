@@ -155,21 +155,22 @@ Every model is trained from the pretrained encoder with 7{,}500 updates of batch
 
 \subsection{Baselines}
 \label{sec:baselines}
-Table~\ref{tab:baselines} lists the baselines and the level of evidence for each implementation. ``Official'' means the authors' selection code is executed on our embeddings with only the data interface changed. ``Faithful adaptation'' keeps the selection mechanism and changes the input to our model. ``Reconstruction'' means no code exists and the design was rebuilt from the paper; every choice the paper does not state is listed in the released notes.
+Table~\ref{tab:baselines} lists the baselines and the implementation status of each. ``Official'' means the authors' selection code is executed on our embeddings with only the data interface changed. ``Faithful adaptation'' keeps the selection mechanism and changes the input to our model. ``Reconstruction'' means no code exists and the design was rebuilt from the paper; every choice the paper does not state is listed in the released notes.
 \begin{table*}[t]
 \centering\caption{Baselines under the shared protocol. Features $z$ are the mean-pooled encoder tokens of the model trained on the previous round, L2-normalised.}\label{tab:baselines}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{p{2.0cm}p{4.2cm}p{2.7cm}p{6.5cm}}
-\toprule Method & Selection mechanism & Level & Changes to the original interface\\\midrule
-Random & uniform over scenarios & -- & none\\
-Core-Set~\cite{sener2018coreset} & greedy k-centre, $\arg\max_i\min_{j\in\mathcal L\cup\mathcal S}\|z_i-z_j\|$ & Official (greedy solver) & upstream greedy solver run unchanged except one print statement (numpy~2); the Gurobi robust variant is not used because the released script is unfinished\\
-SIFT~\cite{huebotter2025sift} & greedy variance reduction, $\arg\max_x\sum_t k_n(t,x)^2/(k_n(x,x)+\lambda)$ & Official & official undirected acquisition on scenario embeddings; the library cannot condition on the labelled set, so it runs on the unlabelled pool only\\
-KECOR~\cite{luo2023kecor} & greedy max-det of the NTK of a proxy network, kernel coding rate & Official (selection) & official max-det selector; point-cloud detector replaced by a proxy network regressing the model's own risk outputs\\
-VAAL~\cite{sinha2019vaal} & lowest discriminator score on VAE latents, $\arg\min_x D(\mu(x))$ & Faithful adaptation & official VAE, discriminator, sampler and training objective applied to 32$\times$32 frames (the last frame of each window); scenario score = mean over its frames; the task-model step is dropped\\
-SEAD~\cite{jiang2025sead} & sum over windows of the earth mover's distance between consecutive scene embeddings & Reconstruction & agent stream = per-object decoder queries, scene stream = encoder tokens; no key-frame trimming, no stratified initial round\\
-Subset selection~\cite{keser2025subset} & contrastive fine-tuning, DBSCAN, per-cluster nearest-to-centroid & Reconstruction & V-JEPA with LoRA replaces CLIP; augmentations and optimiser settings not stated in the paper are listed in the notes\\\bottomrule
+\begin{tabular}{p{2.3cm}p{5.2cm}p{2.9cm}p{5.6cm}}
+\toprule Method & Selection mechanism & Implementation status & Adaptations\\\midrule
+Random & Uniform random sampling over scenarios & Original & None\\
+Core-Set~\cite{sener2018coreset} & Greedy k-centre selection on embedding distances & Official & NumPy~2 compatibility fix (one print statement); see Notes\\
+SIFT~\cite{huebotter2025sift} & Greedy variance reduction with a kernel & Official & Applied to the unlabelled pool only; see Notes\\
+KECOR~\cite{luo2023kecor} & Greedy maximum-determinant selection with the NTK of a proxy network & Official (selector) & Proxy network regresses the model's own risk outputs\\
+VAAL~\cite{sinha2019vaal} & Discriminator-based selection on VAE latents & Faithful adaptation & Frame-level inputs; scenario score is the mean over its frames; see Notes\\
+SEAD~\cite{jiang2025sead} & Earth mover's distance between consecutive scene embeddings & Reconstruction & Object-level decoder queries and scene-level encoder tokens; see Notes\\
+Subset selection~\cite{keser2025subset} & Contrastive fine-tuning, DBSCAN clustering, centroid-based selection & Reconstruction & V-JEPA with LoRA instead of CLIP; see Notes\\\bottomrule
 \end{tabular}
 \end{table*}
+\emph{Notes.} \textbf{Core-Set:} the robust k-centre variant solved with Gurobi is not used because the released script is unfinished. \textbf{SIFT:} the official library cannot condition on the labelled set, so selection runs on the unlabelled pool. \textbf{VAAL:} the task-model training step is dropped because selection never uses it, and frames are resized to the $32\times32$ input of the official VAE. \textbf{SEAD:} no key-frame trimming and no stratified initial round, since Stage~1 is the shared random set. \textbf{Subset selection:} augmentation and optimiser settings that the paper does not state are listed in the released notes.
 ActiveAD~\cite{lu2024activead} is not used as a baseline because its criteria (ego trajectory, collision, agent trajectory) have no counterpart in a risk-tube model; its two-stage protocol is retained. CRB, PPAL, UMD and the diversity study~\cite{luo2023crb,yang2024ppal,wang2025umd,lin2024diversity} are excluded because their selection signals require object classes, a detection stage, LiDAR density or GPS and timestamps, which the shared setting does not provide.
 
 %=====================================================================

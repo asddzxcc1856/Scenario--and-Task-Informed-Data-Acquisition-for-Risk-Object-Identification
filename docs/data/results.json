@@ -10,7 +10,7 @@
   "rows": [
     {
       "method": "Random",
-      "level": "-",
+      "level": "Original",
       "riou": {
         "10": null,
         "20": null,
@@ -24,7 +24,7 @@
     },
     {
       "method": "Core-Set",
-      "level": "Official (greedy solver)",
+      "level": "Official",
       "riou": {
         "10": null,
         "20": null,
@@ -52,7 +52,7 @@
     },
     {
       "method": "KECOR",
-      "level": "Official (selection)",
+      "level": "Official (selector)",
       "riou": {
         "10": null,
         "20": null,
