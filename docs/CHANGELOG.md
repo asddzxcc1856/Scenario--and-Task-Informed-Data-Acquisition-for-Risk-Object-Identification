@@ -1,6 +1,7 @@
 # Changelog (newest first)
 
 ## 2026-12-03 (design revision 2)
+- Project page moved from `project_page/` to `docs/` so GitHub Pages can serve it; `build_page.py` copies the newest preview PDF into `docs/paper/latest.pdf`.
 - Paper title set to "Scenario- and Task-Informed Data Acquisition for Risk Object Identification" (paper, project page, README, PDF metadata). Dated PDF: `paper/pdf/2026-12-03_3.pdf`.
 - Convergence study started (validation maps only): updates vs. Risk-IoU for random 10% / 30% / 100%; per-round update count is undecided until it finishes.
 - Budget unit changed from windows to TOTAL FRAMES (F_i = windows_i + 2; constraint sum F_i <= B, longest ranked prefix that fits). Windows are recorded as an auxiliary statistic. B = 8,874 / 17,747 / 26,620 frames (10/20/30% of 88,735).

@@ -17,7 +17,7 @@ Everything here is **work in progress**: `docs/CHANGELOG.md` lists every change 
 | `model/` | V-JEPA risk-tube model code (`vjrisk/`, `train.py`, configs), scoring / feature extraction (`sel_score.py`, `ns_extract.py`), evaluation dump (`dump_vj.py`) |
 | `iso_composition/` | ISO 34504 tagging and the earlier composition (SCC) study scripts. Legacy code, kept because the proposed method builds on it |
 | `paper/` | LaTeX draft (`main.tex`, `refs.bib`) |
-| `project_page/` | GitHub-Pages demo page: `data/results.json` -> `python build_page.py` -> `index.html` |
+| `docs/` | GitHub-Pages demo page (Settings -> Pages -> branch `main`, folder `/docs`): `data/results.json` -> `python build_page.py` -> `index.html`; `CHANGELOG.md` is here too |
 
 ## Not included (too large / third party)
 Datasets, checkpoints, run directories, the V-JEPA code (`vjepa_risk/third_party`), the paper PDFs in `z_Reference`, and the cloned official baseline repositories. The official code we run is referenced by URL and commit:

@@ -3,7 +3,12 @@ Numbers that are null are shown as 'pending'; nothing is invented.  The GitHub P
 import json, os, html
 H = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(H, 'data', 'results.json')))
+src_pdf = os.path.join(H, '..', 'paper', 'pdf', 'latest.pdf')      # the site (docs/) must be self-contained for GitHub Pages: copy the newest preview PDF next to the page
 pdf = os.path.join(H, 'paper', 'latest.pdf')
+if os.path.exists(src_pdf):
+    os.makedirs(os.path.dirname(pdf), exist_ok=True)
+    import shutil
+    shutil.copyfile(src_pdf, pdf)
 
 
 def cell(v, fmt='%.3f'):
