@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario-Aware Progressive Data Selection for Risk Identification</title>
+<style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--mut:#6a6760;--line:#dedad2;--acc:#1f5fa8;--warn:#b3261e;--ok:#1d6b43;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15161a;--fg:#ecebe7;--mut:#a09d95;--line:#2d2f36;--acc:#7fb0ea;--warn:#ff8a80;--ok:#7bd1a0;--card:#1c1e24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header{padding:56px 0 24px;text-align:center}h1{font-size:clamp(26px,4.2vw,40px);line-height:1.15;margin:0 0 12px}
+.sub{color:var(--mut)}.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{border:1px solid var(--line);padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card)}.btn:hover{border-color:var(--acc)}.btn.off{color:var(--mut)}
+h2{font-size:24px;margin:44px 0 10px}section{padding-top:4px}p{max-width:72ch}
+.status{border:1px solid var(--warn);color:var(--warn);padding:10px 14px;border-radius:8px;margin:18px 0}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%;display:block}figcaption{font-size:13px;color:var(--mut);padding:8px 10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+thead th{color:var(--mut);font-weight:600}.pend{color:var(--warn)}tr.ours td{font-weight:600}tr.ref td{color:var(--mut)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px}
+.todo{color:var(--warn)}footer{color:var(--mut);font-size:13px;padding:36px 0 56px}code{font-size:.92em}
+</style></head><body><div class="wrap">
+<header><h1>Scenario-Aware Progressive Data Selection<br>for Risk Identification in Autonomous Driving</h1>
+<div class="sub"><span class="todo">[Authors]</span> &middot; <span class="todo">[Affiliations]</span> &middot; <span class="todo">[Venue]</span></div>
+<div class="btns">{{PDF}}<span class="btn off">Code: coming soon</span><span class="btn off">Dataset: RiskBench</span></div></header>
+<div class="status"><b>Status ({{UPDATED}}):</b> {{STATUS}}</div>
+
+<section><h2>Abstract</h2>
+<p>Risk-identification models learn from video scenarios whose risk intervals and risk objects must be annotated by hand, so labelling cost grows with every scenario added to the training pool. We study data selection for risk-object identification with a risk-tube predictor on RiskBench. We select <b>complete scenarios</b> under a <b>fixed total number of three-frame windows</b>, follow a two-stage protocol (an initial set, then progressive acquisition with retraining), and reproduce six selection methods and a random baseline under this shared protocol, stating for each whether it runs the official code, a faithful adaptation, or a reconstruction from the paper. We then propose a scenario-aware method that initialises the first stage from ISO&nbsp;34504 scenario-condition compositions and guides later acquisition by interaction-aware analysis of the current model.
+<span class="todo">[Main quantitative result pending.]</span></p></section>
+
+<section><h2>Demo</h2>
+<p>Ground-truth risk annotation on test-map scenarios: grey boxes are road users, red boxes are the annotated risk objects, and the eight cells above a red box are its risk tube over the next 2.0&nbsp;s (red = risky). <b>These are annotations, not model predictions.</b> <span class="todo">Predicted tubes of each method will be added next to them when the runs finish.</span></p>
+<div class="demos">{{DEMOS}}</div></section>
+
+<section><h2>Task and protocol</h2>
+<p><b>Task.</b> Input: three consecutive frames. Output: a risk tube (2.0&nbsp;s, 8 steps) per object. Metric: Risk-IoU. Model: V-JEPA&nbsp;2.1 ViT-B/16 with LoRA.</p>
+<p><b>Selection.</b> The unit is a complete scenario of variable length. The budget is the total number of three-frame windows (10%, 20%, 30% of the training windows: 8,011 / 16,021 / 24,032), and a scenario is never cut. Round 1 is a shared random set; later rounds use each method&rsquo;s criterion with the model trained on the previous round. Labels of unselected scenarios are never used.</p>
+<p><b>Data.</b> RiskBench, split by map as in the BP/BCP baselines: train = other maps (4,314 labelled scenarios, 80,107 windows), validation = map 5 (1,086 scenarios), test = maps 10, A6, B3 (1,633 scenarios, 30,877 windows). Hyper-parameters of our method are tuned on validation only.</p></section>
+
+<section><h2>Results</h2>
+<div class="tw"><table><thead><tr><th rowspan="2">Method</th><th rowspan="2">Implementation</th><th colspan="3">Risk-IoU &uarr;</th><th colspan="3">Windows used</th></tr>
+<tr><th>10%</th><th>20%</th><th>30%</th><th>10%</th><th>20%</th><th>30%</th></tr></thead><tbody>
+{{ROWS}}</tbody></table></div>
+<p class="todo" style="font-size:14px">Mean over seeds will be reported with standard deviation. Methods are labelled by implementation level: official code, faithful adaptation, or reconstruction from the paper.</p></section>
+
+<section><h2>BibTeX</h2><pre>@article{todo2026,
+  title  = {Scenario-Aware Progressive Data Selection for Risk Identification in Autonomous Driving},
+  author = {TODO},
+  year   = {2026}
+}</pre></section>
+<footer>Built from <code>data/results.json</code> with <code>build_page.py</code>. Last update {{UPDATED}}.</footer>
+</div></body></html>

@@ -1,0 +1,21 @@
+{
+  "updated": "2026-12-03",
+  "status": "Training in progress: 100% data and the random 10/20/30% runs. No selection method has been evaluated yet; every number below is pending.",
+  "budgets_windows": {"10": 8011, "20": 16021, "30": 24032, "100": 80107},
+  "rows": [
+    {"method": "Random",           "level": "-",                          "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "Core-Set",         "level": "Official (greedy solver)",   "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "SIFT",             "level": "Official",                   "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "KECOR",            "level": "Official (selection)",       "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "VAAL",             "level": "Pending",                    "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "SEAD",             "level": "Reconstruction",             "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "Subset selection", "level": "Reconstruction",             "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "Proposed (initial version)", "level": "Ours",             "riou": {"10": null, "20": null, "30": null}, "windows": {"10": null, "20": null, "30": null}},
+    {"method": "Full training set (100%)", "level": "-",                  "riou": {"100": null}, "windows": {"100": 80107}}
+  ],
+  "demos": [
+    {"file": "demo_10_t1-2_0_b_u_r_0_MidRainyNoon_mid_.gif", "caption": "Obstacle scenario (map 10). Ground truth, not model output."},
+    {"file": "demo_10_t1-5_0_p_c_r_1_0_WetNoon_mid_.gif", "caption": "Collision scenario (map 10). Ground truth, not model output."},
+    {"file": "demo_10_t2-3_3_f_sl_HardRainNoon_mid_.gif", "caption": "Interactive scenario (map 10). Ground truth, not model output."}
+  ]
+}

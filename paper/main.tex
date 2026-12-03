@@ -1,0 +1,221 @@
+% IEEE journal format (IEEEtran). Works for IEEE T-ITS and IEEE T-IV submissions; the target special issue / venue is NOT fixed yet (see README_paper.md).
+% Red text = placeholder or number that is not available yet. Nothing in red may be submitted as is.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{cite}
+\usepackage[table]{xcolor}
+\newcommand{\todo}[1]{{\color{red}[#1]}}
+\newcommand{\TBD}{\textcolor{red}{--}}
+\newcommand{\riou}{\mathrm{RIoU}}
+\newcommand{\win}{\mathrm{win}}
+
+\begin{document}
+
+\title{Scenario-Aware Progressive Data Selection for Risk Identification in Autonomous Driving\\
+\large \todo{working title}}
+
+\author{\IEEEauthorblockN{\todo{Author names}}
+\IEEEauthorblockA{\todo{Affiliations}}}
+
+\maketitle
+
+\begin{abstract}
+Risk identification models for automated driving learn from video scenarios whose risk intervals and risk objects must be annotated by hand, so labelling cost grows with every scenario added to the training pool.
+Existing active-learning methods for driving select individual frames or boxes, or are designed for planning or 3D detection, and they are rarely compared under a protocol that fixes the \emph{annotation budget in the unit that is actually labelled}.
+We study data selection for risk-object identification with a risk-tube predictor on RiskBench.
+We select \emph{complete scenarios} under a fixed total number of three-frame windows, follow a two-stage protocol (an initial set, then progressive acquisition with retraining), and reproduce six representative selection methods and a random baseline under this shared protocol, stating for each whether it runs the official code, a faithful adaptation, or a reconstruction from the paper.
+We then propose a scenario-aware method that initialises the first stage from ISO~34504 scenario-condition compositions and guides later acquisition by interaction-aware analysis of the current model \todo{final form of the method to be fixed after the validation experiments}.
+\todo{Main quantitative result: Risk-IoU of the proposed method versus the best baseline at 10\%, 20\% and 30\% of the training windows, with mean and standard deviation over seeds. NOT AVAILABLE YET.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Active learning, data selection, risk identification, autonomous driving, scenario-based testing, ISO 34504.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+\IEEEPARstart{R}{isk} identification asks an automated vehicle to decide, from recent camera frames, which road users will become risky and for how long.
+Benchmarks built from simulated scenarios, such as RiskBench~\cite{kung2024riskbench}, provide per-object risk intervals, but producing these labels for new scenarios is the expensive step in extending a training set.
+Data selection reduces this cost by labelling only a subset of an unlabelled pool.
+
+Applying the active-learning literature to this setting raises three problems.
+First, the labelled unit is a \emph{scenario}: a short video of variable length, not a frame or a box.
+Selecting ``10\% of the scenarios'' therefore does not fix the annotation effort, because scenarios differ in length; a method that prefers long scenarios receives more labelled frames from the same count.
+Second, the strongest driving-specific methods are tied to modules that a risk-identification model does not have (planning trajectories, point clouds, object classes), so they cannot be run unchanged.
+Third, papers rarely state whether a baseline is the original code or a re-implementation, which makes a win or a loss hard to interpret.
+
+We address these problems with the following contributions.
+\begin{itemize}
+\item \textbf{A budget-fair two-stage protocol.} Selection unit: complete scenario. Budget unit: three-frame windows, with a fixed total number of windows and the scenario never cut (Sec.~\ref{sec:protocol}). All methods share the same first-stage set, the same retraining and the same test maps.
+\item \textbf{Baselines with stated evidence levels.} Six selection methods and a random baseline are run under this protocol; each is labelled \emph{official}, \emph{faithful adaptation} or \emph{reconstruction}, and the changes to the original interface are listed (Sec.~\ref{sec:baselines}).
+\item \textbf{A scenario-aware method.} ISO~34504-based composition initialisation followed by evaluation-guided acquisition (Sec.~\ref{sec:method}). \todo{Contribution wording depends on the final method and on the results; do not claim improvement before Table~\ref{tab:main} is filled.}
+\end{itemize}
+
+%=====================================================================
+\section{Related Work}
+\subsection{Active learning for driving perception and planning}
+Active learning for 3D detection selects frames by combining uncertainty and diversity.
+CRB~\cite{luo2023crb} chooses frames in three steps (concise label distribution, representative prototypes, balanced geometry), KECOR~\cite{luo2023kecor} maximises a kernel coding rate, UMD~\cite{wang2025umd} combines an uncertainty score with prototype coverage for indoor scenes, and a diversity study for driving~\cite{lin2024diversity} compares spatial, temporal and feature-space k-centre variants.
+PPAL~\cite{yang2024ppal} adds category-conditioned matching to a diversity step for 2D detection.
+For end-to-end driving, ActiveAD~\cite{lu2024activead} initialises with an ego-behaviour diversity rule and then ranks clips with planning-oriented criteria, and SEAD~\cite{jiang2025sead} ranks clips by the shift of scene embeddings between consecutive frames.
+These criteria depend on classes, LiDAR or a planner, so applying them to a camera-based risk-tube model requires either a faithful port or a reconstruction.
+
+\subsection{Task-agnostic selection and foundation-model embeddings}
+Core-Set~\cite{sener2018coreset} selects a k-centre cover of the feature space, and VAAL~\cite{sinha2019vaal} trains a variational auto-encoder and a latent discriminator to pick samples that look unlabelled.
+Recent work selects subsets with foundation-model embeddings: SIFT~\cite{huebotter2025sift} greedily maximises information gain under a kernel, and a driving-dataset study~\cite{keser2025subset} fine-tunes a vision foundation model contrastively and clusters the embeddings.
+
+\subsection{Risk identification and scenario taxonomies}
+RiskBench~\cite{kung2024riskbench} defines risk-object identification on CARLA scenarios of four interaction types. CRTP~\cite{fu2026crtp} models the uncertainty of risk jointly over space and time as a risk tube and calibrates it with conformal prediction, which is the output representation we use.
+ISO~34504~\cite{iso34504} categorises scenarios by conditions such as road users, their behaviour and the road layout.
+\todo{Add related work on scenario-based safety assessment; none is cited yet.}
+
+%=====================================================================
+\section{Methodology}
+\label{sec:method}
+\subsection{Problem formulation}
+Let $\mathcal P=\{s_i\}_{i=1}^{N}$ be a pool of unlabelled scenarios. Scenario $s_i$ has $T_i$ three-frame windows (stride one frame; $T_i$ varies from $3$ to $56$ in our pool). A selection $\mathcal S\subseteq\mathcal P$ is feasible for budget $B$ when it contains complete scenarios and
+\begin{equation}
+\Big|\sum_{s_i\in\mathcal S} T_i - B\Big|\;\le\;\tfrac12\max_i T_i ,
+\label{eq:budget}
+\end{equation}
+i.e.\ the nearest achievable total to $B$ windows. The objective is the Risk-IoU $\riou(f_{\mathcal S})$ on held-out maps, where $f_{\mathcal S}$ is the model trained on the labels of $\mathcal S$.
+
+\subsection{Risk-tube model}
+We follow the risk-tube formulation of CRTP~\cite{fu2026crtp}. The predictor takes three consecutive frames and, for every object, outputs a risk tube: the risk probability at each of $H=8$ future steps ($2.0$~s). We use the V-JEPA~2.1 ViT-B/16 encoder~\cite{assran2025vjepa2} adapted with LoRA~\cite{hu2022lora} (rank 16, on the attention projections) and a two-layer decoder over per-object queries. The loss is the per-step binary cross-entropy over valid objects; there is no explicit temporal term.
+
+\subsection{Risk-IoU}
+We use the Risk-IoU of CRTP~\cite{fu2026crtp}. For an object with ground-truth active risk interval $I^*$ and predicted interval $\hat I$ (the binarised tube),
+\begin{equation}
+\riou=\mathrm{IoU}(\hat I,I^*)\cdot\frac{\mathrm{TC}+\mathrm{BA}}{2},\qquad \mathrm{BA}=\tfrac12\big(\mathrm{BA}_d+\mathrm{BA}_r\big),
+\end{equation}
+where $\mathrm{IoU}=|\hat I\cap I^*|/|\hat I\cup I^*|$, $\mathrm{TC}=1-|\mathrm{trans}(\hat I)-\mathrm{trans}(I^*)|/(H-1)$ measures time consistency by the number of 0/1 transitions, and $\mathrm{BA}_d,\mathrm{BA}_r$ are time-weighted boundary alignments at the start and end of the interval. A ground-truth object that is not predicted scores $0$. Scores are averaged per object, then per scenario, then over test scenarios.
+\todo{Check the TC definition against the CRTP paper; the form above is taken from our evaluation code.}
+
+\subsection{Two-stage selection protocol}
+\label{sec:protocol}
+Following the progressive acquisition of ActiveAD~\cite{lu2024activead}, selection proceeds in rounds with budgets $B_{10}<B_{20}<B_{30}$ (10\%, 20\%, 30\% of the training windows).
+\emph{Stage~1} builds the initial set $\mathcal S_{10}$ without a task model. \emph{Stage~2} trains $f_{\mathcal S_{10}}$, scores the remaining pool, selects scenarios until the total reaches $B_{20}$, retrains, and repeats for $B_{30}$.
+All baselines use a shared random Stage~1 set, so differences come only from the Stage~2 criterion. Labels of unselected scenarios are never used.
+
+\subsection{Proposed method \todo{initial version, to be revised after the validation experiments}}
+\paragraph{ISO-aware initialisation (Stage 1)}
+Each scenario has a composition $c=(d_1,d_2,d_3)$: object type (12 values), object behaviour (6) and junction (6), from ISO~34504~\cite{iso34504}. Of the $432$ possible compositions RiskBench covers $92$ ($21.3\%$). The initial budget is allocated over compositions by water-filling,
+\begin{equation}
+q_c=\min\!\big(a_c,\;\lambda\,W_c\big),\qquad \sum_c q_c=B_{10},
+\label{eq:quota}
+\end{equation}
+where $a_c$ is the number of windows available in composition $c$, $W_c$ is a composition weight (equal weights give plain coverage), and $\lambda$ is set so the budget is exactly used. Within a composition, scenarios are drawn at random.
+\paragraph{Evaluation-guided acquisition (Stage 2)}
+The current model is analysed on interaction characteristics (relative position, relative motion, interaction trajectory) and on prediction quality (coverage, tube volume, time consistency, boundary alignment, Risk-IoU). Compositions or scenarios whose characteristics are associated with low prediction quality receive higher weight in the next allocation. \todo{The exact scoring function and its update rule are not fixed. This subsection must be rewritten with the final equations; the current text only states the intended structure.}
+
+%=====================================================================
+\section{Experimental Setting}
+\label{sec:setting}
+\subsection{Task and dataset}
+The task setting follows CRTP~\cite{fu2026crtp}: vision-based risk-object identification with risk-tube outputs, evaluated by Risk-IoU. The dataset is RiskBench~\cite{kung2024riskbench}: 7{,}217 scenarios in four interaction types (collision, interactive, non-interactive, obstacle) in our copy of the data, whereas the paper reports 6{,}916 \todo{reason for the difference of 301 scenarios not established; confirm with the dataset authors}. We split by map, following the BP/BCP baselines of the benchmark: test on maps 10, A6 and B3, validation on map 5, training on all other maps. Table~\ref{tab:data} gives the sizes. 184 training scenarios have no derived risk labels and are excluded, leaving 4{,}314 labelled training scenarios with 80{,}107 windows.
+\begin{table}[t]
+\centering\caption{Scenarios and three-frame windows per split.}\label{tab:data}
+\begin{tabular}{lrr}
+\toprule Split & Scenarios & Windows\\\midrule
+Train (labelled) & 4{,}314 & 80{,}107\\
+Validation (map 5) & 1{,}086 & 18{,}164\\
+Test (maps 10, A6, B3) & 1{,}633 & 30{,}877\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Budgets and protocol}
+Budgets are $10$, $20$ and $30\%$ of the training windows: $B_{10}=8{,}011$, $B_{20}=16{,}021$, $B_{30}=24{,}032$. Selection returns complete scenarios whose total is the nearest to $B$ (Eq.~\eqref{eq:budget}); the achieved total is always reported. The random Stage~1 sets are nested; for seed 0 they contain $7{,}994$, $16{,}012$ and $24{,}027$ windows ($-0.21\%$, $-0.06\%$, $-0.02\%$ from the budget).
+
+\subsection{Training and evaluation}
+Every model is trained from the pretrained encoder with 7{,}500 updates of batch size 8 and evaluated at the last checkpoint on the test maps. Because the number of updates is fixed, the models see $7.5$, $3.7$ and $2.5$ epochs of their data at 10, 20 and 30\%, and $0.75$ epoch for 100\%; comparisons across methods at the same budget are therefore compute-matched, whereas comparisons across budgets also reflect training length. Hyper-parameters of our method are tuned on the validation maps only; the test maps are used once for the final table. \todo{Number of seeds: currently one (seed 0); three planned.}
+
+\subsection{Baselines}
+\label{sec:baselines}
+Table~\ref{tab:baselines} lists the baselines and the level of evidence for each implementation. ``Official'' means the authors' selection code is executed on our embeddings with only the data interface changed. ``Faithful adaptation'' keeps the selection mechanism and changes the input to our model. ``Reconstruction'' means no code exists and the design was rebuilt from the paper; every choice the paper does not state is listed in the released notes.
+\begin{table*}[t]
+\centering\caption{Baselines under the shared protocol. Features $z$ are the mean-pooled encoder tokens of the model trained on the previous round, L2-normalised.}\label{tab:baselines}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.0cm}p{4.2cm}p{2.7cm}p{6.5cm}}
+\toprule Method & Selection mechanism & Level & Changes to the original interface\\\midrule
+Random & uniform over scenarios & -- & none\\
+Core-Set~\cite{sener2018coreset} & greedy k-centre, $\arg\max_i\min_{j\in\mathcal L\cup\mathcal S}\|z_i-z_j\|$ & Official (greedy solver) & upstream greedy solver run unchanged except one print statement (numpy~2); the Gurobi robust variant is not used because the released script is unfinished\\
+SIFT~\cite{huebotter2025sift} & greedy variance reduction, $\arg\max_x\sum_t k_n(t,x)^2/(k_n(x,x)+\lambda)$ & Official & official undirected acquisition on scenario embeddings; the library cannot condition on the labelled set, so it runs on the unlabelled pool only\\
+KECOR~\cite{luo2023kecor} & greedy max-det of the NTK of a proxy network, kernel coding rate & Official (selection) & official max-det selector; point-cloud detector replaced by a proxy network regressing the model's own risk outputs\\
+VAAL~\cite{sinha2019vaal} & lowest discriminator score on VAE latents & \todo{Official / adaptation; pending} & official VAE and discriminator applied to frames; scenario score = mean over its frames \todo{confirm}\\
+SEAD~\cite{jiang2025sead} & sum over windows of the earth mover's distance between consecutive scene embeddings & Reconstruction & agent stream = per-object decoder queries, scene stream = encoder tokens; no key-frame trimming, no stratified initial round\\
+Subset selection~\cite{keser2025subset} & contrastive fine-tuning, DBSCAN, per-cluster nearest-to-centroid & Reconstruction & V-JEPA with LoRA replaces CLIP; augmentations and optimiser settings not stated in the paper are listed in the notes\\\bottomrule
+\end{tabular}
+\end{table*}
+ActiveAD~\cite{lu2024activead} is not used as a baseline because its criteria (ego trajectory, collision, agent trajectory) have no counterpart in a risk-tube model; its two-stage protocol is retained. CRB, PPAL, UMD and the diversity study~\cite{luo2023crb,yang2024ppal,wang2025umd,lin2024diversity} are excluded because their selection signals require object classes, a detection stage, LiDAR density or GPS and timestamps, which the shared setting does not provide.
+
+%=====================================================================
+\section{Experimental Results}
+\label{sec:results}
+\todo{All entries are pending. Run status at the time of writing: 100\% and the random 10/20/30\% runs are training; no Stage~2 method has run.}
+\begin{table*}[t]
+\centering\caption{Risk-IoU on the test maps (mean $\pm$ std over seeds). Windows = total labelled windows actually used. FA = mean predicted tube volume on non-interactive test scenarios.}\label{tab:main}
+\begin{tabular}{lccccccc}
+\toprule & \multicolumn{3}{c}{Risk-IoU $\uparrow$} & \multicolumn{3}{c}{Windows} & FA $\downarrow$ (30\%)\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & 10\% & 20\% & 30\% & 10\% & 20\% & 30\% & \\\midrule
+Random & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+Core-Set & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+SIFT & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+KECOR & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+VAAL & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+SEAD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+Subset selection & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\\midrule
+Proposed (initial version) & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+\midrule
+Full training set (100\%) & \multicolumn{3}{c}{\TBD} & \multicolumn{3}{c}{80{,}107} & \TBD\\\bottomrule
+\end{tabular}
+\end{table*}
+\todo{Add per-interaction-type results and the per-composition breakdown once the runs are finished.}
+
+%=====================================================================
+\section{Experimental Discussion}
+\label{sec:discussion}
+\todo{To be written from the results. Planned analyses, none of which has been run:}
+\begin{itemize}
+\item Which baselines beat random at which budget, and whether the order of methods is stable across seeds.
+\item Whether methods that prefer long scenarios (for example a summed feature shift) obtain fewer scenarios for the same window budget, and what this does to Risk-IoU.
+\item Which interaction types and compositions gain or lose, using the per-scenario Risk-IoU rather than the average only.
+\item Whether the gain of the proposed method comes from initialisation, from guided acquisition, or from both.
+\end{itemize}
+
+%=====================================================================
+\section{Ablation Study}
+\label{sec:ablation}
+\todo{Planned ablations; all pending.}
+\begin{itemize}
+\item Stage~1: random initialisation versus ISO-composition initialisation, with the same Stage~2.
+\item Stage~2: no guidance (equal weights) versus the evaluation-guided weights, with the same Stage~1.
+\item Budget accounting: scenario-count budget versus window budget.
+\item Training length: fixed updates versus fixed epochs; convergence check on the validation maps.
+\item SEAD: summed versus length-normalised feature shift; feature streams.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+We proposed a budget-fair two-stage protocol for selecting complete scenarios for risk identification and reproduced six selection methods under it with stated evidence levels. \todo{Conclusions about the proposed method and about which baselines fail cannot be written before the results exist.}
+
+%=====================================================================
+\section*{Limitations}
+\begin{itemize}
+\item \textbf{Single backbone and simulator.} All experiments use one risk-tube model on CARLA scenarios; conclusions may not transfer to real driving data or other backbones.
+\item \textbf{Seeds.} The first results use one seed; selection methods such as KECOR are sensitive to the seed, so rankings need several seeds.
+\item \textbf{Adapted baselines.} Only Core-Set, SIFT and the KECOR selector run official code. VAAL is adapted to frames, and SEAD and subset selection are reconstructions with choices the papers do not state. Results for them show the behaviour of our port, not necessarily of the original systems.
+\item \textbf{Fixed training updates.} Models at different budgets see different numbers of epochs, and the full-data model sees less than one epoch.
+\item \textbf{Dataset count.} Our copy has 7{,}217 scenarios against 6{,}916 reported by the authors, and 184 training scenarios have no derived labels.
+\item \textbf{Composition labels.} Pedestrian behaviour labels in our ISO tags are affected by a missing speed field (pedestrians are tagged as static), which changes the behaviour dimension of the composition. \todo{Fix and re-run before using compositions in the final method.}
+\item \textbf{Coverage of compositions.} RiskBench contains 92 of 432 possible compositions, so composition-based quotas are limited to observed combinations.
+\end{itemize}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
