@@ -1,0 +1,31 @@
+# Project metadata in the style of mila-iqia/ResearchTemplate (pyproject + uv/pip, ruff, pytest, pre-commit).
+# The heavy template stack (Lightning, Hydra, W&B, JAX, HF) is NOT adopted yet: our trainer is a custom DDP script (model/train.py); see docs/TEMPLATE_ADOPTION.md.
+[project]
+name = "risk-scenario-selection"
+description = "Scenario- and Task-Informed Data Acquisition for Risk Object Identification"
+readme = "README.md"
+requires-python = ">=3.8"
+dynamic = ["version"]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "pillow",
+]
+
+[project.optional-dependencies]
+torch = ["torch"]                    # VAAL / KECOR wrappers, model training and feature extraction
+paper = ["reportlab", "matplotlib"]  # paper/build_pdf.py preview build
+
+[dependency-groups]
+dev = ["pytest>=7", "pre-commit", "ruff"]
+
+[tool.ruff]
+line-length = 99
+indent-width = 4
+# Only real errors for now (the legacy scripts are not formatted); the template additionally selects E4, E7, I, UP.
+lint.select = ["E9", "F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

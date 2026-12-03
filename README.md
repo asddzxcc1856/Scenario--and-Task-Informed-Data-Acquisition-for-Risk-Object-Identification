@@ -28,3 +28,11 @@ Evaluation (`dump_vj.py`) imports the shared RiskBench/CRTP evaluation code (`p1
 - Paths: scripts contain absolute paths of the lab machine (`/media/.../RiskBench`). Set them to your own root before running; a cleanup to environment variables is on the to-do list.
 - No LaTeX is installed on the build machine yet, so the paper has not been compiled.
 - Licence: not chosen yet.
+
+## Development
+Repository conventions follow [mila-iqia/ResearchTemplate](https://github.com/mila-iqia/ResearchTemplate) (see `docs/TEMPLATE_ADOPTION.md` for what is adopted and what is planned).
+```bash
+pip install -e ".[torch]" pytest pre-commit ruff   # or: uv sync
+pre-commit install
+pytest -q tests                                  # CPU, synthetic data
+```
