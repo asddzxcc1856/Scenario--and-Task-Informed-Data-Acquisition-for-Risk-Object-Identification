@@ -1,0 +1,499 @@
+group,category,level,tag,path,clause,kind
+Dynamic entity,,1,Dynamic entity,Dynamic entity,4.4.4,tag
+Dynamic entity,Road user type,2,Road user type,Dynamic entity > Road user type,4.4.4.1,tag
+Dynamic entity,Road user type,3,Vehicle,Dynamic entity > Road user type > Vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Passenger car,Dynamic entity > Road user type > Vehicle > Passenger car,4.4.4.1,tag
+Dynamic entity,Road user type,4,Bus,Dynamic entity > Road user type > Vehicle > Bus,4.4.4.1,tag
+Dynamic entity,Road user type,4,School bus,Dynamic entity > Road user type > Vehicle > School bus,4.4.4.1,tag
+Dynamic entity,Road user type,4,Truck,Dynamic entity > Road user type > Vehicle > Truck,4.4.4.1,tag
+Dynamic entity,Road user type,4,Tram,Dynamic entity > Road user type > Vehicle > Tram,4.4.4.1,tag
+Dynamic entity,Road user type,4,Goods vehicle,Dynamic entity > Road user type > Vehicle > Goods vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Dangerous goods vehicle,Dynamic entity > Road user type > Vehicle > Dangerous goods vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,"Long, large vehicle","Dynamic entity > Road user type > Vehicle > Long, large vehicle",4.4.4.1,tag
+Dynamic entity,Road user type,4,Vehicle transporting protruding cargo,Dynamic entity > Road user type > Vehicle > Vehicle transporting protruding cargo,4.4.4.1,tag
+Dynamic entity,Road user type,4,Vehicle towing trailers,Dynamic entity > Road user type > Vehicle > Vehicle towing trailers,4.4.4.1,tag
+Dynamic entity,Road user type,4,Vehicle towing combination trailers,Dynamic entity > Road user type > Vehicle > Vehicle towing combination trailers,4.4.4.1,tag
+Dynamic entity,Road user type,4,"Special convoy, slow-moving vehicle","Dynamic entity > Road user type > Vehicle > Special convoy, slow-moving vehicle",4.4.4.1,tag
+Dynamic entity,Road user type,4,"Caravan/recreational vehicle, including towing trailers","Dynamic entity > Road user type > Vehicle > Caravan/recreational vehicle, including towing trailers",4.4.4.1,tag
+Dynamic entity,Road user type,4,Agricultural vehicle,Dynamic entity > Road user type > Vehicle > Agricultural vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Fire truck,Dynamic entity > Road user type > Vehicle > Fire truck,4.4.4.1,tag
+Dynamic entity,Road user type,4,Ambulance,Dynamic entity > Road user type > Vehicle > Ambulance,4.4.4.1,tag
+Dynamic entity,Road user type,4,Police vehicle,Dynamic entity > Road user type > Vehicle > Police vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Rescue vehicle,Dynamic entity > Road user type > Vehicle > Rescue vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Street sweeper,Dynamic entity > Road user type > Vehicle > Street sweeper,4.4.4.1,tag
+Dynamic entity,Road user type,4,Road sprinkler,Dynamic entity > Road user type > Vehicle > Road sprinkler,4.4.4.1,tag
+Dynamic entity,Road user type,4,Training car,Dynamic entity > Road user type > Vehicle > Training car,4.4.4.1,tag
+Dynamic entity,Road user type,4,"Crane, Non-Road Mobile Machinery (NRMM)","Dynamic entity > Road user type > Vehicle > Crane, Non-Road Mobile Machinery (NRMM)",4.4.4.1,tag
+Dynamic entity,Road user type,4,Other automated/connected (V2V) vehicle,Dynamic entity > Road user type > Vehicle > Other automated/connected (V2V) vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Disabled (broken-down) vehicle,Dynamic entity > Road user type > Vehicle > Disabled (broken-down) vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,3,Pedestrian,Dynamic entity > Road user type > Pedestrian,4.4.4.1,tag
+Dynamic entity,Road user type,4,Child,Dynamic entity > Road user type > Pedestrian > Child,4.4.4.1,tag
+Dynamic entity,Road user type,4,Adult,Dynamic entity > Road user type > Pedestrian > Adult,4.4.4.1,tag
+Dynamic entity,Road user type,4,Person with disabilities,Dynamic entity > Road user type > Pedestrian > Person with disabilities,4.4.4.1,tag
+Dynamic entity,Road user type,4,Hearing-impaired pedestrian,Dynamic entity > Road user type > Pedestrian > Hearing-impaired pedestrian,4.4.4.1,tag
+Dynamic entity,Road user type,4,Visually-impaired pedestrian,Dynamic entity > Road user type > Pedestrian > Visually-impaired pedestrian,4.4.4.1,tag
+Dynamic entity,Road user type,4,Road-works crew,Dynamic entity > Road user type > Pedestrian > Road-works crew,4.4.4.1,tag
+Dynamic entity,Road user type,4,Police officer (on foot),Dynamic entity > Road user type > Pedestrian > Police officer (on foot),4.4.4.1,tag
+Dynamic entity,Road user type,4,Person directing traffic,Dynamic entity > Road user type > Pedestrian > Person directing traffic,4.4.4.1,tag
+Dynamic entity,Road user type,4,Person pushing stroller,Dynamic entity > Road user type > Pedestrian > Person pushing stroller,4.4.4.1,tag
+Dynamic entity,Road user type,4,Person in wheelchair,Dynamic entity > Road user type > Pedestrian > Person in wheelchair,4.4.4.1,tag
+Dynamic entity,Road user type,4,"Motorists on the roadside (e.g. person next to stranded vehicle, changing tire)","Dynamic entity > Road user type > Pedestrian > Motorists on the roadside (e.g. person next to stranded vehicle, changing tire)",4.4.4.1,tag
+Dynamic entity,Road user type,3,Cyclist,Dynamic entity > Road user type > Cyclist,4.4.4.1,tag
+Dynamic entity,Road user type,4,Bicyclist,Dynamic entity > Road user type > Cyclist > Bicyclist,4.4.4.1,tag
+Dynamic entity,Road user type,4,e-Bike user,Dynamic entity > Road user type > Cyclist > e-Bike user,4.4.4.1,tag
+Dynamic entity,Road user type,4,"Skater (roller, skateboard)","Dynamic entity > Road user type > Cyclist > Skater (roller, skateboard)",4.4.4.1,tag
+Dynamic entity,Road user type,4,Motorcycle,Dynamic entity > Road user type > Cyclist > Motorcycle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Moped/scooter,Dynamic entity > Road user type > Cyclist > Moped/scooter,4.4.4.1,tag
+Dynamic entity,Road user type,4,Powered three-wheeler,Dynamic entity > Road user type > Cyclist > Powered three-wheeler,4.4.4.1,tag
+Dynamic entity,Road user type,4,Quadricycle,Dynamic entity > Road user type > Cyclist > Quadricycle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Self-balancing scooter,Dynamic entity > Road user type > Cyclist > Self-balancing scooter,4.4.4.1,tag
+Dynamic entity,Road user type,3,Animal,Dynamic entity > Road user type > Animal,4.4.4.1,tag
+Dynamic entity,Road user type,4,Small size animal,Dynamic entity > Road user type > Animal > Small size animal,4.4.4.1,tag
+Dynamic entity,Road user type,4,Medium size animal,Dynamic entity > Road user type > Animal > Medium size animal,4.4.4.1,tag
+Dynamic entity,Road user type,4,Large size animal,Dynamic entity > Road user type > Animal > Large size animal,4.4.4.1,tag
+Dynamic entity,Road user type,3,Inanimate obstacle,Dynamic entity > Road user type > Inanimate obstacle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Stationary vehicle,Dynamic entity > Road user type > Inanimate obstacle > Stationary vehicle,4.4.4.1,tag
+Dynamic entity,Road user type,4,Debris,Dynamic entity > Road user type > Inanimate obstacle > Debris,4.4.4.1,tag
+Dynamic entity,Road user type,4,Construction equipment,Dynamic entity > Road user type > Inanimate obstacle > Construction equipment,4.4.4.1,tag
+Dynamic entity,Road user type,4,Moving obstacle,Dynamic entity > Road user type > Inanimate obstacle > Moving obstacle,4.4.4.1,tag
+Dynamic entity,Longitudinal action,2,Longitudinal action,Dynamic entity > Longitudinal action,4.4.4.2,tag
+Dynamic entity,Longitudinal action,3,Standing still,Dynamic entity > Longitudinal action > Standing still,4.4.4.2,tag
+Dynamic entity,Longitudinal action,3,Driving forward,Dynamic entity > Longitudinal action > Driving forward,4.4.4.2,tag
+Dynamic entity,Longitudinal action,4,Decelerating,Dynamic entity > Longitudinal action > Driving forward > Decelerating,4.4.4.2,tag
+Dynamic entity,Longitudinal action,4,Keeping speed,Dynamic entity > Longitudinal action > Driving forward > Keeping speed,4.4.4.2,tag
+Dynamic entity,Longitudinal action,4,Accelerating,Dynamic entity > Longitudinal action > Driving forward > Accelerating,4.4.4.2,tag
+Dynamic entity,Longitudinal action,3,Reversing,Dynamic entity > Longitudinal action > Reversing,4.4.4.2,tag
+Dynamic entity,Longitudinal action,4,Decelerating,Dynamic entity > Longitudinal action > Reversing > Decelerating,4.4.4.2,tag
+Dynamic entity,Longitudinal action,4,Keeping speed,Dynamic entity > Longitudinal action > Reversing > Keeping speed,4.4.4.2,tag
+Dynamic entity,Longitudinal action,4,Accelerating,Dynamic entity > Longitudinal action > Reversing > Accelerating,4.4.4.2,tag
+Dynamic entity,Lateral action,2,Lateral action,Dynamic entity > Lateral action,4.4.4.3,tag
+Dynamic entity,Lateral action,3,Following lane,Dynamic entity > Lateral action > Following lane,4.4.4.3,tag
+Dynamic entity,Lateral action,3,Changing lane,Dynamic entity > Lateral action > Changing lane,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Left,Dynamic entity > Lateral action > Changing lane > Left,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Right,Dynamic entity > Lateral action > Changing lane > Right,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Double left,Dynamic entity > Lateral action > Changing lane > Double left,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Double right,Dynamic entity > Lateral action > Changing lane > Double right,4.4.4.3,tag
+Dynamic entity,Lateral action,3,Turning,Dynamic entity > Lateral action > Turning,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Left,Dynamic entity > Lateral action > Turning > Left,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Right,Dynamic entity > Lateral action > Turning > Right,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Left U-turn,Dynamic entity > Lateral action > Turning > Left U-turn,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Right U-turn,Dynamic entity > Lateral action > Turning > Right U-turn,4.4.4.3,tag
+Dynamic entity,Lateral action,3,Swerving,Dynamic entity > Lateral action > Swerving,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Left,Dynamic entity > Lateral action > Swerving > Left,4.4.4.3,tag
+Dynamic entity,Lateral action,4,Right,Dynamic entity > Lateral action > Swerving > Right,4.4.4.3,tag
+Dynamic entity,Lateral action,3,Other,Dynamic entity > Lateral action > Other,4.4.4.3,tag
+Dynamic entity,Mixed action,2,Mixed action,Dynamic entity > Mixed action,4.4.4.4,tag
+Dynamic entity,Mixed action,3,Parking manoeuvre,Dynamic entity > Mixed action > Parking manoeuvre,4.4.4.4,tag
+Dynamic entity,State or initial state,2,State or initial state,Dynamic entity > State or initial state,4.4.4.5,tag
+Dynamic entity,State or initial state,3,(Initial) longitudinal position,Dynamic entity > State or initial state > (Initial) longitudinal position,4.4.4.5,tag
+Dynamic entity,State or initial state,4,In front of the subject vehicle(s),Dynamic entity > State or initial state > (Initial) longitudinal position > In front of the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,4,Beside the subject vehicle(s),Dynamic entity > State or initial state > (Initial) longitudinal position > Beside the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,4,Behind the subject vehicle(s),Dynamic entity > State or initial state > (Initial) longitudinal position > Behind the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,3,(Initial) lateral position,Dynamic entity > State or initial state > (Initial) lateral position,4.4.4.5,tag
+Dynamic entity,State or initial state,4,In the same lane as the subject vehicle(s),Dynamic entity > State or initial state > (Initial) lateral position > In the same lane as the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,4,To the left of the subject vehicle(s),Dynamic entity > State or initial state > (Initial) lateral position > To the left of the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,5,In the adjacent lane,Dynamic entity > State or initial state > (Initial) lateral position > To the left of the subject vehicle(s) > In the adjacent lane,4.4.4.5,tag
+Dynamic entity,State or initial state,5,Next to the adjacent lane,Dynamic entity > State or initial state > (Initial) lateral position > To the left of the subject vehicle(s) > Next to the adjacent lane,4.4.4.5,tag
+Dynamic entity,State or initial state,4,To the right of the subject vehicle(s),Dynamic entity > State or initial state > (Initial) lateral position > To the right of the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,5,In the adjacent lane,Dynamic entity > State or initial state > (Initial) lateral position > To the right of the subject vehicle(s) > In the adjacent lane,4.4.4.5,tag
+Dynamic entity,State or initial state,5,Next to the adjacent lane,Dynamic entity > State or initial state > (Initial) lateral position > To the right of the subject vehicle(s) > Next to the adjacent lane,4.4.4.5,tag
+Dynamic entity,State or initial state,3,(Initial) direction,Dynamic entity > State or initial state > (Initial) direction,4.4.4.5,tag
+Dynamic entity,State or initial state,4,Similar to the subject vehicle(s),Dynamic entity > State or initial state > (Initial) direction > Similar to the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,4,Oncoming,Dynamic entity > State or initial state > (Initial) direction > Oncoming,4.4.4.5,tag
+Dynamic entity,State or initial state,4,Crossing,Dynamic entity > State or initial state > (Initial) direction > Crossing,4.4.4.5,tag
+Dynamic entity,State or initial state,5,From left,Dynamic entity > State or initial state > (Initial) direction > Crossing > From left,4.4.4.5,tag
+Dynamic entity,State or initial state,5,From right,Dynamic entity > State or initial state > (Initial) direction > Crossing > From right,4.4.4.5,tag
+Dynamic entity,State or initial state,5,From far side,Dynamic entity > State or initial state > (Initial) direction > Crossing > From far side,4.4.4.5,tag
+Dynamic entity,State or initial state,5,From near side,Dynamic entity > State or initial state > (Initial) direction > Crossing > From near side,4.4.4.5,tag
+Dynamic entity,State or initial state,3,(Initial) relative speed,Dynamic entity > State or initial state > (Initial) relative speed,4.4.4.5,tag
+Dynamic entity,State or initial state,4,Similar to the subject vehicle(s),Dynamic entity > State or initial state > (Initial) relative speed > Similar to the subject vehicle(s),4.4.4.5,tag
+Dynamic entity,State or initial state,4,Faster,Dynamic entity > State or initial state > (Initial) relative speed > Faster,4.4.4.5,tag
+Dynamic entity,State or initial state,4,Slower,Dynamic entity > State or initial state > (Initial) relative speed > Slower,4.4.4.5,tag
+Dynamic entity,Role with respect to the subject vehicle,2,Role with respect to the subject vehicle,Dynamic entity > Role with respect to the subject vehicle,4.4.4.6,tag
+Dynamic entity,Role with respect to the subject vehicle,3,Initial role,Dynamic entity > Role with respect to the subject vehicle > (each child) Initial role,4.4.4.6,modifier of each child
+Dynamic entity,Role with respect to the subject vehicle,3,Intermediate role,Dynamic entity > Role with respect to the subject vehicle > (each child) Intermediate role,4.4.4.6,modifier of each child
+Dynamic entity,Role with respect to the subject vehicle,3,Final role,Dynamic entity > Role with respect to the subject vehicle > (each child) Final role,4.4.4.6,modifier of each child
+Dynamic entity,Role with respect to the subject vehicle,3,Leading,Dynamic entity > Role with respect to the subject vehicle > Leading,4.4.4.6,tag
+Dynamic entity,Role with respect to the subject vehicle,3,Following,Dynamic entity > Role with respect to the subject vehicle > Following,4.4.4.6,tag
+Dynamic entity,Role with respect to the subject vehicle,3,Yielding,Dynamic entity > Role with respect to the subject vehicle > Yielding,4.4.4.6,tag
+Dynamic entity,Role with respect to the subject vehicle,3,Prioritized,Dynamic entity > Role with respect to the subject vehicle > Prioritized,4.4.4.6,tag
+Dynamic entity,Role with respect to the subject vehicle,3,No role,Dynamic entity > Role with respect to the subject vehicle > No role,4.4.4.6,tag
+Dynamic entity,Enhancing conspicuity,2,Enhancing conspicuity,Dynamic entity > Enhancing conspicuity,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,3,Light,Dynamic entity > Enhancing conspicuity > Light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,On,Dynamic entity > Enhancing conspicuity > Light > (each child) On,4.4.4.7,modifier of each child
+Dynamic entity,Enhancing conspicuity,4,Off,Dynamic entity > Enhancing conspicuity > Light > (each child) Off,4.4.4.7,modifier of each child
+Dynamic entity,Enhancing conspicuity,4,Broken,Dynamic entity > Enhancing conspicuity > Light > (each child) Broken,4.4.4.7,modifier of each child
+Dynamic entity,Enhancing conspicuity,4,Erroneous,Dynamic entity > Enhancing conspicuity > Light > (each child) Erroneous,4.4.4.7,modifier of each child
+Dynamic entity,Enhancing conspicuity,4,Headlight low beam,Dynamic entity > Enhancing conspicuity > Light > Headlight low beam,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Headlight high beam,Dynamic entity > Enhancing conspicuity > Light > Headlight high beam,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Taillight,Dynamic entity > Enhancing conspicuity > Light > Taillight,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Fog light,Dynamic entity > Enhancing conspicuity > Light > Fog light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Brake light,Dynamic entity > Enhancing conspicuity > Light > Brake light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Hazard light,Dynamic entity > Enhancing conspicuity > Light > Hazard light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Left signal light,Dynamic entity > Enhancing conspicuity > Light > Left signal light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Right signal light,Dynamic entity > Enhancing conspicuity > Light > Right signal light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Emergency signal light,Dynamic entity > Enhancing conspicuity > Light > Emergency signal light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Reverse driving light,Dynamic entity > Enhancing conspicuity > Light > Reverse driving light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Beacon light,Dynamic entity > Enhancing conspicuity > Light > Beacon light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Interior light,Dynamic entity > Enhancing conspicuity > Light > Interior light,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,3,Sound,Dynamic entity > Enhancing conspicuity > Sound,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Horn,Dynamic entity > Enhancing conspicuity > Sound > Horn,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Police whistle,Dynamic entity > Enhancing conspicuity > Sound > Police whistle,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Police siren,Dynamic entity > Enhancing conspicuity > Sound > Police siren,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Ambulance siren,Dynamic entity > Enhancing conspicuity > Sound > Ambulance siren,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Fire fighter siren,Dynamic entity > Enhancing conspicuity > Sound > Fire fighter siren,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Other,Dynamic entity > Enhancing conspicuity > Sound > Other,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,3,Gesture,Dynamic entity > Enhancing conspicuity > Gesture,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate turning left,Dynamic entity > Enhancing conspicuity > Gesture > Indicate turning left,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate turning right,Dynamic entity > Enhancing conspicuity > Gesture > Indicate turning right,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate stopping,Dynamic entity > Enhancing conspicuity > Gesture > Indicate stopping,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate slowing down,Dynamic entity > Enhancing conspicuity > Gesture > Indicate slowing down,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate yielding,Dynamic entity > Enhancing conspicuity > Gesture > Indicate yielding,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate going through,Dynamic entity > Enhancing conspicuity > Gesture > Indicate going through,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Indicate changing lane,Dynamic entity > Enhancing conspicuity > Gesture > Indicate changing lane,4.4.4.7,tag
+Dynamic entity,Enhancing conspicuity,4,Other,Dynamic entity > Enhancing conspicuity > Gesture > Other,4.4.4.7,tag
+Dynamic entity,Visibility,2,Visibility,Dynamic entity > Visibility,4.4.4.8,tag
+Dynamic entity,Visibility,3,Fully in view,Dynamic entity > Visibility > Fully in view,4.4.4.8,tag
+Dynamic entity,Visibility,3,Partially blocked from view,Dynamic entity > Visibility > Partially blocked from view,4.4.4.8,tag
+Dynamic entity,Visibility,3,Fully blocked from view,Dynamic entity > Visibility > Fully blocked from view,4.4.4.8,tag
+Dynamic entity,Collision information,2,Collision information,Dynamic entity > Collision information,4.4.4.9,tag
+Dynamic entity,Collision information,3,Collided,Dynamic entity > Collision information > Collided,4.4.4.9,tag
+Dynamic entity,Collision information,3,Did not collide,Dynamic entity > Collision information > Did not collide,4.4.4.9,tag
+Scenery,,1,Scenery,Scenery,4.4.5,tag
+Scenery,Drivable area type,2,Drivable area type,Scenery > Drivable area type,4.4.5.1,tag
+Scenery,Drivable area type,3,"Motorway, highway, or interstate","Scenery > Drivable area type > Motorway, highway, or interstate",4.4.5.1,tag
+Scenery,Drivable area type,3,"Primary road (e.g. dual-carriage way, single carriage way)","Scenery > Drivable area type > Primary road (e.g. dual-carriage way, single carriage way)",4.4.5.1,tag
+Scenery,Drivable area type,3,Radial road,Scenery > Drivable area type > Radial road,4.4.5.1,tag
+Scenery,Drivable area type,3,Distributor road,Scenery > Drivable area type > Distributor road,4.4.5.1,tag
+Scenery,Drivable area type,3,Minor or local road,Scenery > Drivable area type > Minor or local road,4.4.5.1,tag
+Scenery,Drivable area type,3,Slip road or off-ramp,Scenery > Drivable area type > Slip road or off-ramp,4.4.5.1,tag
+Scenery,Drivable area type,3,Parking space,Scenery > Drivable area type > Parking space,4.4.5.1,tag
+Scenery,Drivable area type,3,Shared space,Scenery > Drivable area type > Shared space,4.4.5.1,tag
+Scenery,Drivable area type,3,Driveway,Scenery > Drivable area type > Driveway,4.4.5.1,tag
+Scenery,Drivable area geometry,2,Drivable area geometry,Scenery > Drivable area geometry,4.4.5.2,tag
+Scenery,Drivable area geometry,3,Horizontal plane,Scenery > Drivable area geometry > Horizontal plane,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Straight,Scenery > Drivable area geometry > Horizontal plane > Straight,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Curved,Scenery > Drivable area geometry > Horizontal plane > Curved,4.4.5.2,tag
+Scenery,Drivable area geometry,5,Left,Scenery > Drivable area geometry > Horizontal plane > Curved > Left,4.4.5.2,tag
+Scenery,Drivable area geometry,5,Right,Scenery > Drivable area geometry > Horizontal plane > Curved > Right,4.4.5.2,tag
+Scenery,Drivable area geometry,3,Transverse plane,Scenery > Drivable area geometry > Transverse plane,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Divided,Scenery > Drivable area geometry > Transverse plane > Divided,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Undivided,Scenery > Drivable area geometry > Transverse plane > Undivided,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Pavements,Scenery > Drivable area geometry > Transverse plane > Pavements,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Barriers on road edges,Scenery > Drivable area geometry > Transverse plane > Barriers on road edges,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Types of lanes together,Scenery > Drivable area geometry > Transverse plane > Types of lanes together,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Superelevation/banking,Scenery > Drivable area geometry > Transverse plane > Superelevation/banking,4.4.5.2,tag
+Scenery,Drivable area geometry,3,Vertical plane,Scenery > Drivable area geometry > Vertical plane,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Up-slope,Scenery > Drivable area geometry > Vertical plane > Up-slope,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Down-slope,Scenery > Drivable area geometry > Vertical plane > Down-slope,4.4.5.2,tag
+Scenery,Drivable area geometry,4,Level plane,Scenery > Drivable area geometry > Vertical plane > Level plane,4.4.5.2,tag
+Scenery,Lane specification,2,Lane specification,Scenery > Lane specification,4.4.5.3,tag
+Scenery,Lane specification,3,Lane type,Scenery > Lane specification > Lane type,4.4.5.3,tag
+Scenery,Lane specification,4,Normal,Scenery > Lane specification > Lane type > Normal,4.4.5.3,tag
+Scenery,Lane specification,4,High-Occupancy Vehicle (HOV),Scenery > Lane specification > Lane type > High-Occupancy Vehicle (HOV),4.4.5.3,tag
+Scenery,Lane specification,4,Bidirectional,Scenery > Lane specification > Lane type > Bidirectional,4.4.5.3,tag
+Scenery,Lane specification,4,Biking,Scenery > Lane specification > Lane type > Biking,4.4.5.3,tag
+Scenery,Lane specification,4,Border,Scenery > Lane specification > Lane type > Border,4.4.5.3,tag
+Scenery,Lane specification,4,Bus,Scenery > Lane specification > Lane type > Bus,4.4.5.3,tag
+Scenery,Lane specification,4,Connecting ramp,Scenery > Lane specification > Lane type > Connecting ramp,4.4.5.3,tag
+Scenery,Lane specification,4,Curb,Scenery > Lane specification > Lane type > Curb,4.4.5.3,tag
+Scenery,Lane specification,4,Driving,Scenery > Lane specification > Lane type > Driving,4.4.5.3,tag
+Scenery,Lane specification,4,Entry,Scenery > Lane specification > Lane type > Entry,4.4.5.3,tag
+Scenery,Lane specification,4,Exit,Scenery > Lane specification > Lane type > Exit,4.4.5.3,tag
+Scenery,Lane specification,4,Median,Scenery > Lane specification > Lane type > Median,4.4.5.3,tag
+Scenery,Lane specification,4,Off-ramp,Scenery > Lane specification > Lane type > Off-ramp,4.4.5.3,tag
+Scenery,Lane specification,4,On-ramp,Scenery > Lane specification > Lane type > On-ramp,4.4.5.3,tag
+Scenery,Lane specification,4,Parking,Scenery > Lane specification > Lane type > Parking,4.4.5.3,tag
+Scenery,Lane specification,4,Rail,Scenery > Lane specification > Lane type > Rail,4.4.5.3,tag
+Scenery,Lane specification,4,Restricted,Scenery > Lane specification > Lane type > Restricted,4.4.5.3,tag
+Scenery,Lane specification,4,Road works,Scenery > Lane specification > Lane type > Road works,4.4.5.3,tag
+Scenery,Lane specification,4,Shoulder,Scenery > Lane specification > Lane type > Shoulder,4.4.5.3,tag
+Scenery,Lane specification,4,Sidewalk,Scenery > Lane specification > Lane type > Sidewalk,4.4.5.3,tag
+Scenery,Lane specification,4,Stop,Scenery > Lane specification > Lane type > Stop,4.4.5.3,tag
+Scenery,Lane specification,4,Taxi,Scenery > Lane specification > Lane type > Taxi,4.4.5.3,tag
+Scenery,Lane specification,4,Tram,Scenery > Lane specification > Lane type > Tram,4.4.5.3,tag
+Scenery,Lane specification,3,Number of lanes,Scenery > Lane specification > Number of lanes,4.4.5.3,tag
+Scenery,Lane specification,4,1 lane,Scenery > Lane specification > Number of lanes > 1 lane,4.4.5.3,tag
+Scenery,Lane specification,4,2 lanes,Scenery > Lane specification > Number of lanes > 2 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,3 lanes,Scenery > Lane specification > Number of lanes > 3 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,4 lanes,Scenery > Lane specification > Number of lanes > 4 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,5 lanes,Scenery > Lane specification > Number of lanes > 5 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,6 lanes,Scenery > Lane specification > Number of lanes > 6 lanes,4.4.5.3,tag
+Scenery,Lane specification,3,Minimum number of lanes,Scenery > Lane specification > Minimum number of lanes,4.4.5.3,tag
+Scenery,Lane specification,4,1 lane,Scenery > Lane specification > Minimum number of lanes > 1 lane,4.4.5.3,tag
+Scenery,Lane specification,4,2 lanes,Scenery > Lane specification > Minimum number of lanes > 2 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,3 lanes,Scenery > Lane specification > Minimum number of lanes > 3 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,4 lanes,Scenery > Lane specification > Minimum number of lanes > 4 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,5 lanes,Scenery > Lane specification > Minimum number of lanes > 5 lanes,4.4.5.3,tag
+Scenery,Lane specification,4,6 lanes,Scenery > Lane specification > Minimum number of lanes > 6 lanes,4.4.5.3,tag
+Scenery,Lane specification,3,Traffic direction,Scenery > Lane specification > Traffic direction,4.4.5.3,tag
+Scenery,Lane specification,4,Right-hand traffic,Scenery > Lane specification > Traffic direction > Right-hand traffic,4.4.5.3,tag
+Scenery,Lane specification,4,Left-hand traffic,Scenery > Lane specification > Traffic direction > Left-hand traffic,4.4.5.3,tag
+Scenery,Lane specification,3,Restriction,Scenery > Lane specification > Restriction,4.4.5.3,tag
+Scenery,Lane specification,4,Height restriction,Scenery > Lane specification > Restriction > Height restriction,4.4.5.3,tag
+Scenery,Lane specification,4,Weight restriction,Scenery > Lane specification > Restriction > Weight restriction,4.4.5.3,tag
+Scenery,Lane specification,4,Width restriction,Scenery > Lane specification > Restriction > Width restriction,4.4.5.3,tag
+Scenery,Lane specification,4,Vehicle type restriction,Scenery > Lane specification > Restriction > Vehicle type restriction,4.4.5.3,tag
+Scenery,Drivable area signs,2,Drivable area signs,Scenery > Drivable area signs,4.4.5.4,tag
+Scenery,Drivable area signs,3,Variable,Scenery > Drivable area signs > (each child) Variable,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Uniform,Scenery > Drivable area signs > (each child) Uniform,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Full-time,Scenery > Drivable area signs > (each child) Full-time,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Temporary,Scenery > Drivable area signs > (each child) Temporary,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Corrupted,Scenery > Drivable area signs > (each child) Corrupted,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Blurred,Scenery > Drivable area signs > (each child) Blurred,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Local specific,Scenery > Drivable area signs > (each child) Local specific,4.4.5.4,modifier of each child
+Scenery,Drivable area signs,3,Information sign,Scenery > Drivable area signs > Information sign,4.4.5.4,tag
+Scenery,Drivable area signs,3,Regulatory sign,Scenery > Drivable area signs > Regulatory sign,4.4.5.4,tag
+Scenery,Drivable area signs,3,Warning sign,Scenery > Drivable area signs > Warning sign,4.4.5.4,tag
+Scenery,Drivable area signs,3,Supplementary sign,Scenery > Drivable area signs > Supplementary sign,4.4.5.4,tag
+Scenery,Drivable area edge,2,Drivable area edge,Scenery > Drivable area edge,4.4.5.5,tag
+Scenery,Drivable area edge,3,Line markers,Scenery > Drivable area edge > Line markers,4.4.5.5,tag
+Scenery,Drivable area edge,4,Permanent,Scenery > Drivable area edge > Line markers > Permanent,4.4.5.5,tag
+Scenery,Drivable area edge,4,Temporary,Scenery > Drivable area edge > Line markers > Temporary,4.4.5.5,tag
+Scenery,Drivable area edge,3,Shoulder,Scenery > Drivable area edge > Shoulder,4.4.5.5,tag
+Scenery,Drivable area edge,4,Paved,Scenery > Drivable area edge > Shoulder > Paved,4.4.5.5,tag
+Scenery,Drivable area edge,4,Gravel,Scenery > Drivable area edge > Shoulder > Gravel,4.4.5.5,tag
+Scenery,Drivable area edge,4,Grass,Scenery > Drivable area edge > Shoulder > Grass,4.4.5.5,tag
+Scenery,Drivable area edge,4,Snowbanks,Scenery > Drivable area edge > Shoulder > Snowbanks,4.4.5.5,tag
+Scenery,Drivable area edge,4,Covered by snow,Scenery > Drivable area edge > Shoulder > Covered by snow,4.4.5.5,tag
+Scenery,Drivable area edge,3,"Solid barriers (e.g. grating, rails, curb, cones)","Scenery > Drivable area edge > Solid barriers (e.g. grating, rails, curb, cones)",4.4.5.5,tag
+Scenery,Drivable area edge,4,Grating,"Scenery > Drivable area edge > Solid barriers (e.g. grating, rails, curb, cones) > Grating",4.4.5.5,tag
+Scenery,Drivable area edge,4,Rails,"Scenery > Drivable area edge > Solid barriers (e.g. grating, rails, curb, cones) > Rails",4.4.5.5,tag
+Scenery,Drivable area edge,4,Curb,"Scenery > Drivable area edge > Solid barriers (e.g. grating, rails, curb, cones) > Curb",4.4.5.5,tag
+Scenery,Drivable area edge,4,Cones,"Scenery > Drivable area edge > Solid barriers (e.g. grating, rails, curb, cones) > Cones",4.4.5.5,tag
+Scenery,Drivable area edge,4,Barrels,"Scenery > Drivable area edge > Solid barriers (e.g. grating, rails, curb, cones) > Barrels",4.4.5.5,tag
+Scenery,Drivable area edge,3,No edge,Scenery > Drivable area edge > No edge,4.4.5.5,tag
+Scenery,Drivable area edge,3,Unstructured,Scenery > Drivable area edge > Unstructured,4.4.5.5,tag
+Scenery,Road surface marking,2,Road surface marking,Scenery > Road surface marking,4.4.5.6,tag
+Scenery,Road surface marking,3,Line marker,Scenery > Road surface marking > Line marker,4.4.5.6,tag
+Scenery,Road surface marking,4,Permanent,Scenery > Road surface marking > Line marker > Permanent,4.4.5.6,tag
+Scenery,Road surface marking,4,Temporary,Scenery > Road surface marking > Line marker > Temporary,4.4.5.6,tag
+Scenery,Road surface marking,3,Line type,Scenery > Road surface marking > Line type,4.4.5.6,tag
+Scenery,Road surface marking,4,Solid,Scenery > Road surface marking > Line type > Solid,4.4.5.6,tag
+Scenery,Road surface marking,4,Broken,Scenery > Road surface marking > Line type > Broken,4.4.5.6,tag
+Scenery,Road surface marking,4,Botts dots,Scenery > Road surface marking > Line type > Botts dots,4.4.5.6,tag
+Scenery,Road surface marking,3,Line colour,Scenery > Road surface marking > Line colour,4.4.5.6,tag
+Scenery,Road surface marking,4,White,Scenery > Road surface marking > Line colour > White,4.4.5.6,tag
+Scenery,Road surface marking,4,Yellow,Scenery > Road surface marking > Line colour > Yellow,4.4.5.6,tag
+Scenery,Road surface marking,4,Red,Scenery > Road surface marking > Line colour > Red,4.4.5.6,tag
+Scenery,Road surface marking,4,Green,Scenery > Road surface marking > Line colour > Green,4.4.5.6,tag
+Scenery,Road surface marking,4,Blue,Scenery > Road surface marking > Line colour > Blue,4.4.5.6,tag
+Scenery,Road surface marking,4,Orange,Scenery > Road surface marking > Line colour > Orange,4.4.5.6,tag
+Scenery,Road surface marking,3,Quality,Scenery > Road surface marking > Quality,4.4.5.6,tag
+Scenery,Road surface marking,4,Missing,Scenery > Road surface marking > Quality > Missing,4.4.5.6,tag
+Scenery,Road surface marking,4,Poor quality,Scenery > Road surface marking > Quality > Poor quality,4.4.5.6,tag
+Scenery,Road surface marking,4,Good quality,Scenery > Road surface marking > Quality > Good quality,4.4.5.6,tag
+Scenery,Road surface marking,3,Marker type,Scenery > Road surface marking > Marker type,4.4.5.6,tag
+Scenery,Road surface marking,4,Mechanical,Scenery > Road surface marking > Marker type > Mechanical,4.4.5.6,tag
+Scenery,Road surface marking,4,Paint,Scenery > Road surface marking > Marker type > Paint,4.4.5.6,tag
+Scenery,Road surface marking,4,Stones,Scenery > Road surface marking > Marker type > Stones,4.4.5.6,tag
+Scenery,Road surface marking,4,Thermoplastic,Scenery > Road surface marking > Marker type > Thermoplastic,4.4.5.6,tag
+Scenery,Road surface marking,4,Polymer tape,Scenery > Road surface marking > Marker type > Polymer tape,4.4.5.6,tag
+Scenery,Road surface marking,4,Epoxy,Scenery > Road surface marking > Marker type > Epoxy,4.4.5.6,tag
+Scenery,Drivable area surface,2,Drivable area surface,Scenery > Drivable area surface,4.4.5.7,tag
+Scenery,Drivable area surface,3,Drivable area surface type,Scenery > Drivable area surface > Drivable area surface type,4.4.5.7,tag
+Scenery,Drivable area surface,4,"Loose (e.g. gravel, earth, sand, snow)","Scenery > Drivable area surface > Drivable area surface type > Loose (e.g. gravel, earth, sand, snow)",4.4.5.7,tag
+Scenery,Drivable area surface,4,"Segmented (e.g. concrete slabs, granite setts, cobblestones)","Scenery > Drivable area surface > Drivable area surface type > Segmented (e.g. concrete slabs, granite setts, cobblestones)",4.4.5.7,tag
+Scenery,Drivable area surface,4,Uniform (e.g. asphalt),Scenery > Drivable area surface > Drivable area surface type > Uniform (e.g. asphalt),4.4.5.7,tag
+Scenery,Drivable area surface,3,Drivable area surface features,Scenery > Drivable area surface > Drivable area surface features,4.4.5.7,tag
+Scenery,Drivable area surface,4,Crack,Scenery > Drivable area surface > Drivable area surface features > Crack,4.4.5.7,tag
+Scenery,Drivable area surface,4,Pothole,Scenery > Drivable area surface > Drivable area surface features > Pothole,4.4.5.7,tag
+Scenery,Drivable area surface,4,Rut,Scenery > Drivable area surface > Drivable area surface features > Rut,4.4.5.7,tag
+Scenery,Drivable area surface,4,Swell,Scenery > Drivable area surface > Drivable area surface features > Swell,4.4.5.7,tag
+Scenery,Drivable area surface,4,Raised manhole cover,Scenery > Drivable area surface > Drivable area surface features > Raised manhole cover,4.4.5.7,tag
+Scenery,Drivable area surface,3,Drivable area induced surface condition,Scenery > Drivable area surface > Drivable area induced surface condition,4.4.5.7,tag
+Scenery,Drivable area surface,4,Icy,Scenery > Drivable area surface > Drivable area induced surface condition > Icy,4.4.5.7,tag
+Scenery,Drivable area surface,4,Flooded,Scenery > Drivable area surface > Drivable area induced surface condition > Flooded,4.4.5.7,tag
+Scenery,Drivable area surface,4,Standing water,Scenery > Drivable area surface > Drivable area induced surface condition > Standing water,4.4.5.7,tag
+Scenery,Drivable area surface,4,Snow on surface,Scenery > Drivable area surface > Drivable area induced surface condition > Snow on surface,4.4.5.7,tag
+Scenery,Drivable area surface,4,Wet,Scenery > Drivable area surface > Drivable area induced surface condition > Wet,4.4.5.7,tag
+Scenery,Drivable area surface,4,Surface contamination,Scenery > Drivable area surface > Drivable area induced surface condition > Surface contamination,4.4.5.7,tag
+Scenery,Junctions,2,Junctions,Scenery > Junctions,4.4.5.8,tag
+Scenery,Junctions,3,Roundabout,Scenery > Junctions > Roundabout,4.4.5.8,tag
+Scenery,Junctions,4,Signalized,Scenery > Junctions > Roundabout > (each child) Signalized,4.4.5.8,modifier of each child
+Scenery,Junctions,4,"Non-signalized, modern roundabout","Scenery > Junctions > Roundabout > (each child) Non-signalized, modern roundabout",4.4.5.8,modifier of each child
+Scenery,Junctions,4,"Non-signalized, nonconforming traffic circle","Scenery > Junctions > Roundabout > (each child) Non-signalized, nonconforming traffic circle",4.4.5.8,modifier of each child
+Scenery,Junctions,4,Mini,Scenery > Junctions > Roundabout > Mini,4.4.5.8,tag
+Scenery,Junctions,4,Compact,Scenery > Junctions > Roundabout > Compact,4.4.5.8,tag
+Scenery,Junctions,4,Normal,Scenery > Junctions > Roundabout > Normal,4.4.5.8,tag
+Scenery,Junctions,4,Large,Scenery > Junctions > Roundabout > Large,4.4.5.8,tag
+Scenery,Junctions,4,Double,Scenery > Junctions > Roundabout > Double,4.4.5.8,tag
+Scenery,Junctions,3,Intersection,Scenery > Junctions > Intersection,4.4.5.8,tag
+Scenery,Junctions,4,Signalized,Scenery > Junctions > Intersection > (each child) Signalized,4.4.5.8,modifier of each child
+Scenery,Junctions,4,Non-signalized,Scenery > Junctions > Intersection > (each child) Non-signalized,4.4.5.8,modifier of each child
+Scenery,Junctions,4,T-junction,Scenery > Junctions > Intersection > T-junction,4.4.5.8,tag
+Scenery,Junctions,4,Y-junction,Scenery > Junctions > Intersection > Y-junction,4.4.5.8,tag
+Scenery,Junctions,4,Crossroad,Scenery > Junctions > Intersection > Crossroad,4.4.5.8,tag
+Scenery,Junctions,4,Staggered,Scenery > Junctions > Intersection > Staggered,4.4.5.8,tag
+Scenery,Junctions,4,Grade separated,Scenery > Junctions > Intersection > Grade separated,4.4.5.8,tag
+Scenery,Junctions,4,Other,Scenery > Junctions > Intersection > Other,4.4.5.8,tag
+Scenery,Special structures,2,Special structures,Scenery > Special structures,4.4.5.9,tag
+Scenery,Special structures,3,Automatic access control,Scenery > Special structures > Automatic access control,4.4.5.9,tag
+Scenery,Special structures,3,Bridge,Scenery > Special structures > Bridge,4.4.5.9,tag
+Scenery,Special structures,3,Pedestrian crossing,Scenery > Special structures > Pedestrian crossing,4.4.5.9,tag
+Scenery,Special structures,3,Rail crossing,Scenery > Special structures > Rail crossing,4.4.5.9,tag
+Scenery,Special structures,3,Tunnel,Scenery > Special structures > Tunnel,4.4.5.9,tag
+Scenery,Special structures,3,Toll plaza,Scenery > Special structures > Toll plaza,4.4.5.9,tag
+Scenery,Special structures,3,Parking area,Scenery > Special structures > Parking area,4.4.5.9,tag
+Scenery,Special structures,3,Parking garage,Scenery > Special structures > Parking garage,4.4.5.9,tag
+Scenery,Special structures,3,Skyway,Scenery > Special structures > Skyway,4.4.5.9,tag
+Scenery,Special structures,3,Ferry drive-aboard ramp,Scenery > Special structures > Ferry drive-aboard ramp,4.4.5.9,tag
+Scenery,Basic road structure,2,Basic road structure,Scenery > Basic road structure,4.4.5.10,tag
+Scenery,Basic road structure,3,Building,Scenery > Basic road structure > Building,4.4.5.10,tag
+Scenery,Basic road structure,3,Streetlight,Scenery > Basic road structure > Streetlight,4.4.5.10,tag
+Scenery,Basic road structure,3,Street furniture (e.g. bollards),Scenery > Basic road structure > Street furniture (e.g. bollards),4.4.5.10,tag
+Scenery,Basic road structure,3,Vegetation,Scenery > Basic road structure > Vegetation,4.4.5.10,tag
+Scenery,Temporary road structure,2,Temporary road structure,Scenery > Temporary road structure,4.4.5.11,tag
+Scenery,Temporary road structure,3,Construction site detour,Scenery > Temporary road structure > Construction site detour,4.4.5.11,tag
+Scenery,Temporary road structure,3,Road work,Scenery > Temporary road structure > Road work,4.4.5.11,tag
+Scenery,Temporary road structure,3,Road signage,Scenery > Temporary road structure > Road signage,4.4.5.11,tag
+Scenery,Temporary road structure,3,Emergency corridor,Scenery > Temporary road structure > Emergency corridor,4.4.5.11,tag
+Scenery,Geographic area,2,Geographic area,Scenery > Geographic area,4.4.5.12,tag
+Scenery,Geographic area,3,"Continent / country / administrative division (free values: province, state, district, region)","Scenery > Geographic area > Continent / country / administrative division (free values: province, state, district, region)",4.4.5.12,tag
+Environment conditions,,1,Environment conditions,Environment conditions,4.4.6,tag
+Environment conditions,Weather,2,Weather,Environment conditions > Weather,4.4.6.1,tag
+Environment conditions,Weather,3,Wind,Environment conditions > Weather > Wind,4.4.6.1,tag
+Environment conditions,Weather,4,No constant wind/no gust,Environment conditions > Weather > Wind > (each child) No constant wind/no gust,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Calm,Environment conditions > Weather > Wind > (each child) Calm,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Light air,Environment conditions > Weather > Wind > (each child) Light air,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Light breeze,Environment conditions > Weather > Wind > (each child) Light breeze,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Gentle breeze,Environment conditions > Weather > Wind > (each child) Gentle breeze,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Moderate breeze,Environment conditions > Weather > Wind > (each child) Moderate breeze,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Fresh breeze,Environment conditions > Weather > Wind > (each child) Fresh breeze,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Strong breeze,Environment conditions > Weather > Wind > (each child) Strong breeze,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Near gale,Environment conditions > Weather > Wind > (each child) Near gale,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Gale,Environment conditions > Weather > Wind > (each child) Gale,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Strong gale,Environment conditions > Weather > Wind > (each child) Strong gale,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Storm,Environment conditions > Weather > Wind > (each child) Storm,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Violent storm,Environment conditions > Weather > Wind > (each child) Violent storm,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Hurricane force,Environment conditions > Weather > Wind > (each child) Hurricane force,4.4.6.1,modifier of each child
+Environment conditions,Weather,4,Constant wind,Environment conditions > Weather > Wind > Constant wind,4.4.6.1,tag
+Environment conditions,Weather,4,Gust,Environment conditions > Weather > Wind > Gust,4.4.6.1,tag
+Environment conditions,Weather,3,Precipitation,Environment conditions > Weather > Precipitation,4.4.6.1,tag
+Environment conditions,Weather,4,Rainfall,Environment conditions > Weather > Precipitation > Rainfall,4.4.6.1,tag
+Environment conditions,Weather,5,No rain,Environment conditions > Weather > Precipitation > Rainfall > No rain,4.4.6.1,tag
+Environment conditions,Weather,5,Light rain,Environment conditions > Weather > Precipitation > Rainfall > Light rain,4.4.6.1,tag
+Environment conditions,Weather,5,Moderate rain,Environment conditions > Weather > Precipitation > Rainfall > Moderate rain,4.4.6.1,tag
+Environment conditions,Weather,5,Heavy rain,Environment conditions > Weather > Precipitation > Rainfall > Heavy rain,4.4.6.1,tag
+Environment conditions,Weather,5,Violent rain,Environment conditions > Weather > Precipitation > Rainfall > Violent rain,4.4.6.1,tag
+Environment conditions,Weather,5,Cloudburst,Environment conditions > Weather > Precipitation > Rainfall > Cloudburst,4.4.6.1,tag
+Environment conditions,Weather,4,Snowfall,Environment conditions > Weather > Precipitation > Snowfall,4.4.6.1,tag
+Environment conditions,Weather,5,No snowfall,Environment conditions > Weather > Precipitation > Snowfall > No snowfall,4.4.6.1,tag
+Environment conditions,Weather,5,Light snow,Environment conditions > Weather > Precipitation > Snowfall > Light snow,4.4.6.1,tag
+Environment conditions,Weather,5,Moderate snow,Environment conditions > Weather > Precipitation > Snowfall > Moderate snow,4.4.6.1,tag
+Environment conditions,Weather,5,Heavy snow,Environment conditions > Weather > Precipitation > Snowfall > Heavy snow,4.4.6.1,tag
+Environment conditions,Weather,5,Heaviest snow,Environment conditions > Weather > Precipitation > Snowfall > Heaviest snow,4.4.6.1,tag
+Environment conditions,Weather,4,Freezing rain,Environment conditions > Weather > Precipitation > Freezing rain,4.4.6.1,tag
+Environment conditions,Weather,5,Sleet,Environment conditions > Weather > Precipitation > Freezing rain > Sleet,4.4.6.1,tag
+Environment conditions,Weather,5,Graupel,Environment conditions > Weather > Precipitation > Freezing rain > Graupel,4.4.6.1,tag
+Environment conditions,Weather,5,Hail,Environment conditions > Weather > Precipitation > Freezing rain > Hail,4.4.6.1,tag
+Environment conditions,Particulates,2,Particulates,Environment conditions > Particulates,4.4.6.2,tag
+Environment conditions,Particulates,3,Non-precipitating water droplets (i.e. mist/fog),Environment conditions > Particulates > Non-precipitating water droplets (i.e. mist/fog),4.4.6.2,tag
+Environment conditions,Particulates,3,Sand and dust,Environment conditions > Particulates > Sand and dust,4.4.6.2,tag
+Environment conditions,Particulates,3,Smoke and pollution,Environment conditions > Particulates > Smoke and pollution,4.4.6.2,tag
+Environment conditions,Particulates,3,Volcanic ash,Environment conditions > Particulates > Volcanic ash,4.4.6.2,tag
+Environment conditions,Particulates,3,Water spray,Environment conditions > Particulates > Water spray,4.4.6.2,tag
+Environment conditions,Particulates,3,Blowing debris,Environment conditions > Particulates > Blowing debris,4.4.6.2,tag
+Environment conditions,Illumination,2,Illumination,Environment conditions > Illumination,4.4.6.3,tag
+Environment conditions,Illumination,3,Time of the day,Environment conditions > Illumination > Time of the day,4.4.6.3,tag
+Environment conditions,Illumination,4,Daytime,Environment conditions > Illumination > Time of the day > Daytime,4.4.6.3,tag
+Environment conditions,Illumination,4,Night time,Environment conditions > Illumination > Time of the day > Night time,4.4.6.3,tag
+Environment conditions,Illumination,4,Low-ambient lighting condition,Environment conditions > Illumination > Time of the day > Low-ambient lighting condition,4.4.6.3,tag
+Environment conditions,Illumination,3,Cloudiness,Environment conditions > Illumination > Cloudiness,4.4.6.3,tag
+Environment conditions,Illumination,4,Clear,Environment conditions > Illumination > Cloudiness > Clear,4.4.6.3,tag
+Environment conditions,Illumination,4,Partly cloudy,Environment conditions > Illumination > Cloudiness > Partly cloudy,4.4.6.3,tag
+Environment conditions,Illumination,4,Overcast,Environment conditions > Illumination > Cloudiness > Overcast,4.4.6.3,tag
+Environment conditions,Illumination,3,Artificial illumination,Environment conditions > Illumination > Artificial illumination,4.4.6.3,tag
+Environment conditions,Illumination,4,Streetlight,Environment conditions > Illumination > Artificial illumination > Streetlight,4.4.6.3,tag
+Environment conditions,Illumination,4,Oncoming vehicle light,Environment conditions > Illumination > Artificial illumination > Oncoming vehicle light,4.4.6.3,tag
+Environment conditions,Illumination,4,Indoor light (e.g. parking facilities),Environment conditions > Illumination > Artificial illumination > Indoor light (e.g. parking facilities),4.4.6.3,tag
+Environment conditions,Illumination,4,Other,Environment conditions > Illumination > Artificial illumination > Other,4.4.6.3,tag
+Environment conditions,Illumination,3,Direct sun glare,Environment conditions > Illumination > Direct sun glare,4.4.6.3,tag
+Environment conditions,Connectivity,2,Connectivity,Environment conditions > Connectivity,4.4.6.4,tag
+Environment conditions,Connectivity,3,Communication,Environment conditions > Connectivity > Communication,4.4.6.4,tag
+Environment conditions,Connectivity,4,"Cellular (e.g. 2G, 2.5G, 3G, 4G, 5G)","Environment conditions > Connectivity > Communication > (each child) Cellular (e.g. 2G, 2.5G, 3G, 4G, 5G)",4.4.6.4,modifier of each child
+Environment conditions,Connectivity,4,Satellite,Environment conditions > Connectivity > Communication > (each child) Satellite,4.4.6.4,modifier of each child
+Environment conditions,Connectivity,4,802.11p-based Wi-Fi,Environment conditions > Connectivity > Communication > (each child) 802.11p-based Wi-Fi,4.4.6.4,modifier of each child
+Environment conditions,Connectivity,4,"Short range communication (e.g. DSRC, ITS-G5, Sidelink PC5)","Environment conditions > Connectivity > Communication > (each child) Short range communication (e.g. DSRC, ITS-G5, Sidelink PC5)",4.4.6.4,modifier of each child
+Environment conditions,Connectivity,4,Vehicle to Vehicle communication (V2V),Environment conditions > Connectivity > Communication > Vehicle to Vehicle communication (V2V),4.4.6.4,tag
+Environment conditions,Connectivity,4,Vehicle to Infrastructure communication (V2I),Environment conditions > Connectivity > Communication > Vehicle to Infrastructure communication (V2I),4.4.6.4,tag
+Environment conditions,Connectivity,4,Vehicle to Pedestrian communication (V2P),Environment conditions > Connectivity > Communication > Vehicle to Pedestrian communication (V2P),4.4.6.4,tag
+Environment conditions,Connectivity,4,Vehicle to Network communication (V2N),Environment conditions > Connectivity > Communication > Vehicle to Network communication (V2N),4.4.6.4,tag
+Environment conditions,Connectivity,4,Vehicle to Others communication (V2O),Environment conditions > Connectivity > Communication > Vehicle to Others communication (V2O),4.4.6.4,tag
+Environment conditions,Connectivity,3,Positioning,Environment conditions > Connectivity > Positioning,4.4.6.4,tag
+Environment conditions,Connectivity,4,Galileo,Environment conditions > Connectivity > Positioning > Galileo,4.4.6.4,tag
+Environment conditions,Connectivity,4,GLObal Navigation Satellite System (GLONASS),Environment conditions > Connectivity > Positioning > GLObal Navigation Satellite System (GLONASS),4.4.6.4,tag
+Environment conditions,Connectivity,4,Global Positioning System (GPS),Environment conditions > Connectivity > Positioning > Global Positioning System (GPS),4.4.6.4,tag
+Environment conditions,Connectivity,4,RTK,Environment conditions > Connectivity > Positioning > RTK,4.4.6.4,tag
+Environment conditions,Connectivity,4,BeiDou Navigation Satellite System (BDS),Environment conditions > Connectivity > Positioning > BeiDou Navigation Satellite System (BDS),4.4.6.4,tag
+Environment conditions,Connectivity,4,Quasi-Zenith Satellite System (QZSS),Environment conditions > Connectivity > Positioning > Quasi-Zenith Satellite System (QZSS),4.4.6.4,tag
+Environment conditions,Traffic density,2,Traffic density,Environment conditions > Traffic density,4.4.6.5,tag
+Environment conditions,Traffic density,3,Low traffic density,Environment conditions > Traffic density > Low traffic density,4.4.6.5,tag
+Environment conditions,Traffic density,3,Medium traffic density,Environment conditions > Traffic density > Medium traffic density,4.4.6.5,tag
+Environment conditions,Traffic density,3,High traffic density,Environment conditions > Traffic density > High traffic density,4.4.6.5,tag
+Additional information,,1,Additional information,Additional information,4.4.7,tag
+Additional information,Scenario usage,2,Scenario usage,Additional information > Scenario usage,4.4.7.1,tag
+Additional information,Scenario usage,3,Safety,Additional information > Scenario usage > Safety,4.4.7.1,tag
+Additional information,Scenario usage,4,Functional safety,Additional information > Scenario usage > Safety > Functional safety,4.4.7.1,tag
+Additional information,Scenario usage,4,SOTIF,Additional information > Scenario usage > Safety > SOTIF,4.4.7.1,tag
+Additional information,Scenario usage,4,Behavioural safety,Additional information > Scenario usage > Safety > Behavioural safety,4.4.7.1,tag
+Additional information,Scenario usage,4,Post-crash behaviour and risk minimal state,Additional information > Scenario usage > Safety > Post-crash behaviour and risk minimal state,4.4.7.1,tag
+Additional information,Scenario usage,4,Passive safety,Additional information > Scenario usage > Safety > Passive safety,4.4.7.1,tag
+Additional information,Scenario usage,4,Cybersecurity,Additional information > Scenario usage > Safety > Cybersecurity,4.4.7.1,tag
+Additional information,Scenario usage,3,Quality,Additional information > Scenario usage > Quality,4.4.7.1,tag
+Additional information,Scenario usage,4,Comfortability,Additional information > Scenario usage > Quality > Comfortability,4.4.7.1,tag
+Additional information,Scenario usage,4,Availability,Additional information > Scenario usage > Quality > Availability,4.4.7.1,tag
+Additional information,Scenario usage,4,Reliability,Additional information > Scenario usage > Quality > Reliability,4.4.7.1,tag
+Additional information,Scenario usage,4,Efficiency,Additional information > Scenario usage > Quality > Efficiency,4.4.7.1,tag
+Additional information,Scenario usage,4,Other,Additional information > Scenario usage > Quality > Other,4.4.7.1,tag
+Additional information,Scenario usage,3,Correctness of functionality,Additional information > Scenario usage > Correctness of functionality,4.4.7.1,tag
+Additional information,Scenario usage,3,Virtual test platform verification (e.g. ISO 19365),Additional information > Scenario usage > Virtual test platform verification (e.g. ISO 19365),4.4.7.1,tag
+Additional information,Scenario source,2,Scenario source,Additional information > Scenario source,4.4.7.2,tag
+Additional information,Scenario source,3,"Laws, regulations, and standards","Additional information > Scenario source > Laws, regulations, and standards",4.4.7.2,tag
+Additional information,Scenario source,4,UNECE regulation,"Additional information > Scenario source > Laws, regulations, and standards > UNECE regulation",4.4.7.2,tag
+Additional information,Scenario source,4,National law,"Additional information > Scenario source > Laws, regulations, and standards > National law",4.4.7.2,tag
+Additional information,Scenario source,4,International standard,"Additional information > Scenario source > Laws, regulations, and standards > International standard",4.4.7.2,tag
+Additional information,Scenario source,4,National standard,"Additional information > Scenario source > Laws, regulations, and standards > National standard",4.4.7.2,tag
+Additional information,Scenario source,3,Field Operational Test (FOT) data,Additional information > Scenario source > Field Operational Test (FOT) data,4.4.7.2,tag
+Additional information,Scenario source,3,Crash data,Additional information > Scenario source > Crash data,4.4.7.2,tag
+Additional information,Scenario source,3,Consumer protection test,Additional information > Scenario source > Consumer protection test,4.4.7.2,tag
+Additional information,Scenario source,3,Manually created,Additional information > Scenario source > Manually created,4.4.7.2,tag
+Additional information,Scenario source,3,Automatically created,Additional information > Scenario source > Automatically created,4.4.7.2,tag
+Additional information,Scenario source,3,Proprietary,Additional information > Scenario source > Proprietary,4.4.7.2,tag
+Additional information,Scenario source,3,Unknown,Additional information > Scenario source > Unknown,4.4.7.2,tag
+Additional information,Intended execution platform,2,Intended execution platform,Additional information > Intended execution platform,4.4.7.3,tag
+Additional information,Intended execution platform,3,Virtual test platform,Additional information > Intended execution platform > Virtual test platform,4.4.7.3,tag
+Additional information,Intended execution platform,3,X-in-the-loop (XiL) test platform,Additional information > Intended execution platform > X-in-the-loop (XiL) test platform,4.4.7.3,tag
+Additional information,Intended execution platform,4,Model in the Loop (MiL),Additional information > Intended execution platform > X-in-the-loop (XiL) test platform > Model in the Loop (MiL),4.4.7.3,tag
+Additional information,Intended execution platform,4,Software in the Loop (SiL),Additional information > Intended execution platform > X-in-the-loop (XiL) test platform > Software in the Loop (SiL),4.4.7.3,tag
+Additional information,Intended execution platform,4,Hardware in the Loop (HiL),Additional information > Intended execution platform > X-in-the-loop (XiL) test platform > Hardware in the Loop (HiL),4.4.7.3,tag
+Additional information,Intended execution platform,4,Driver in the Loop (DiL),Additional information > Intended execution platform > X-in-the-loop (XiL) test platform > Driver in the Loop (DiL),4.4.7.3,tag
+Additional information,Intended execution platform,4,Vehicle in the Loop (ViL),Additional information > Intended execution platform > X-in-the-loop (XiL) test platform > Vehicle in the Loop (ViL),4.4.7.3,tag
+Additional information,Intended execution platform,3,Proving ground test,Additional information > Intended execution platform > Proving ground test,4.4.7.3,tag
+Additional information,Intended execution platform,3,Public road test,Additional information > Intended execution platform > Public road test,4.4.7.3,tag
+Additional information,Indicator,2,Indicator,Additional information > Indicator,4.4.7.4,tag
+Additional information,Indicator,3,Safety,Additional information > Indicator > Safety,4.4.7.4,tag
+Additional information,Indicator,4,Time-to-collision (TTC),Additional information > Indicator > Safety > Time-to-collision (TTC),4.4.7.4,tag
+Additional information,Indicator,4,Time headway (THW),Additional information > Indicator > Safety > Time headway (THW),4.4.7.4,tag
+Additional information,Indicator,4,Distance,Additional information > Indicator > Safety > Distance,4.4.7.4,tag
+Additional information,Indicator,4,Post-encroachment time (PET),Additional information > Indicator > Safety > Post-encroachment time (PET),4.4.7.4,tag
+Additional information,Indicator,3,Comfort,Additional information > Indicator > Comfort,4.4.7.4,tag
+Additional information,Indicator,4,Longitudinal acceleration,Additional information > Indicator > Comfort > Longitudinal acceleration,4.4.7.4,tag
+Additional information,Indicator,4,Longitudinal jerk,Additional information > Indicator > Comfort > Longitudinal jerk,4.4.7.4,tag
+Additional information,Indicator,4,Lateral acceleration,Additional information > Indicator > Comfort > Lateral acceleration,4.4.7.4,tag
+Additional information,Indicator,4,Lateral jerk,Additional information > Indicator > Comfort > Lateral jerk,4.4.7.4,tag
+Additional information,Indicator,3,Efficiency,Additional information > Indicator > Efficiency,4.4.7.4,tag
+Additional information,Indicator,4,Time,Additional information > Indicator > Efficiency > Time,4.4.7.4,tag
+Additional information,Indicator,4,Energy,Additional information > Indicator > Efficiency > Energy,4.4.7.4,tag
+Additional information,Indicator,4,Emission,Additional information > Indicator > Efficiency > Emission,4.4.7.4,tag
+Additional information,Abstraction level,2,Abstraction level,Additional information > Abstraction level,4.4.7.5,tag
+Additional information,Abstraction level,3,Functional,Additional information > Abstraction level > Functional,4.4.7.5,tag
+Additional information,Abstraction level,3,Abstract,Additional information > Abstraction level > Abstract,4.4.7.5,tag
+Additional information,Abstraction level,3,Logical,Additional information > Abstraction level > Logical,4.4.7.5,tag
+Additional information,Abstraction level,3,Concrete,Additional information > Abstraction level > Concrete,4.4.7.5,tag
+Additional information,Scenario type,2,Scenario type,Additional information > Scenario type,4.4.7.6,tag
+Additional information,Scenario type,3,Nominal,Additional information > Scenario type > Nominal,4.4.7.6,tag
+Additional information,Scenario type,3,Critical,Additional information > Scenario type > Critical,4.4.7.6,tag
+Additional information,Scenario type,3,Failure,Additional information > Scenario type > Failure,4.4.7.6,tag
+Intended test usage,,1,Intended test usage,Intended test usage,4.4.8,tag
+Intended test usage,"(prefix: any content tag from 4.4.4-4.4.6 placed under it marks intended test usage, not scenario content)",2,"(prefix: any content tag from 4.4.4-4.4.6 placed under it marks intended test usage, not scenario content)","Intended test usage > (prefix: any content tag from 4.4.4-4.4.6 placed under it marks intended test usage, not scenario content)",4.4.8,tag

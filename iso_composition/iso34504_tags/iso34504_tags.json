@@ -1,0 +1,2454 @@
+[
+ {
+  "tag": "Dynamic entity",
+  "clause": "4.4.4",
+  "children": [
+   {
+    "tag": "Road user type",
+    "clause": "4.4.4.1",
+    "children": [
+     {
+      "tag": "Vehicle",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Passenger car",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Bus",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "School bus",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Truck",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Tram",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Goods vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Dangerous goods vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Long, large vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle transporting protruding cargo",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle towing trailers",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle towing combination trailers",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Special convoy, slow-moving vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Caravan/recreational vehicle, including towing trailers",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Agricultural vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Fire truck",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Ambulance",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Police vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Rescue vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Street sweeper",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Road sprinkler",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Training car",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Crane, Non-Road Mobile Machinery (NRMM)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Other automated/connected (V2V) vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Disabled (broken-down) vehicle",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Pedestrian",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Child",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Adult",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Person with disabilities",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Hearing-impaired pedestrian",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Visually-impaired pedestrian",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Road-works crew",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Police officer (on foot)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Person directing traffic",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Person pushing stroller",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Person in wheelchair",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Motorists on the roadside (e.g. person next to stranded vehicle, changing tire)",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Cyclist",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Bicyclist",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "e-Bike user",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Skater (roller, skateboard)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Motorcycle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Moped/scooter",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Powered three-wheeler",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Quadricycle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Self-balancing scooter",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Animal",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Small size animal",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Medium size animal",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Large size animal",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Inanimate obstacle",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Stationary vehicle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Debris",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Construction equipment",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Moving obstacle",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Longitudinal action",
+    "clause": "4.4.4.2",
+    "children": [
+     {
+      "tag": "Standing still",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Driving forward",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Decelerating",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Keeping speed",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Accelerating",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Reversing",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Decelerating",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Keeping speed",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Accelerating",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Lateral action",
+    "clause": "4.4.4.3",
+    "children": [
+     {
+      "tag": "Following lane",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Changing lane",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Left",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Right",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Double left",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Double right",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Turning",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Left",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Right",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Left U-turn",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Right U-turn",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Swerving",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Left",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Right",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Other",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Mixed action",
+    "clause": "4.4.4.4",
+    "children": [
+     {
+      "tag": "Parking manoeuvre",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "State or initial state",
+    "clause": "4.4.4.5",
+    "children": [
+     {
+      "tag": "(Initial) longitudinal position",
+      "clause": "",
+      "children": [
+       {
+        "tag": "In front of the subject vehicle(s)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Beside the subject vehicle(s)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Behind the subject vehicle(s)",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "(Initial) lateral position",
+      "clause": "",
+      "children": [
+       {
+        "tag": "In the same lane as the subject vehicle(s)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "To the left of the subject vehicle(s)",
+        "clause": "",
+        "children": [
+         {
+          "tag": "In the adjacent lane",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Next to the adjacent lane",
+          "clause": "",
+          "children": []
+         }
+        ]
+       },
+       {
+        "tag": "To the right of the subject vehicle(s)",
+        "clause": "",
+        "children": [
+         {
+          "tag": "In the adjacent lane",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Next to the adjacent lane",
+          "clause": "",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "(Initial) direction",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Similar to the subject vehicle(s)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Oncoming",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Crossing",
+        "clause": "",
+        "children": [
+         {
+          "tag": "From left",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "From right",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "From far side",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "From near side",
+          "clause": "",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "(Initial) relative speed",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Similar to the subject vehicle(s)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Faster",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Slower",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Role with respect to the subject vehicle",
+    "clause": "4.4.4.6",
+    "children": [
+     {
+      "tag": "Leading",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Following",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Yielding",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Prioritized",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "No role",
+      "clause": "",
+      "children": []
+     }
+    ],
+    "modifiers": [
+     "Initial role",
+     "Intermediate role",
+     "Final role"
+    ]
+   },
+   {
+    "tag": "Enhancing conspicuity",
+    "clause": "4.4.4.7",
+    "children": [
+     {
+      "tag": "Light",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Headlight low beam",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Headlight high beam",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Taillight",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Fog light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Brake light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Hazard light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Left signal light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Right signal light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Emergency signal light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Reverse driving light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Beacon light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Interior light",
+        "clause": "",
+        "children": []
+       }
+      ],
+      "modifiers": [
+       "On",
+       "Off",
+       "Broken",
+       "Erroneous"
+      ]
+     },
+     {
+      "tag": "Sound",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Horn",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Police whistle",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Police siren",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Ambulance siren",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Fire fighter siren",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Other",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Gesture",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Indicate turning left",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indicate turning right",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indicate stopping",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indicate slowing down",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indicate yielding",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indicate going through",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indicate changing lane",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Other",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Visibility",
+    "clause": "4.4.4.8",
+    "children": [
+     {
+      "tag": "Fully in view",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Partially blocked from view",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Fully blocked from view",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Collision information",
+    "clause": "4.4.4.9",
+    "children": [
+     {
+      "tag": "Collided",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Did not collide",
+      "clause": "",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tag": "Scenery",
+  "clause": "4.4.5",
+  "children": [
+   {
+    "tag": "Drivable area type",
+    "clause": "4.4.5.1",
+    "children": [
+     {
+      "tag": "Motorway, highway, or interstate",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Primary road (e.g. dual-carriage way, single carriage way)",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Radial road",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Distributor road",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Minor or local road",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Slip road or off-ramp",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Parking space",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Shared space",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Driveway",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Drivable area geometry",
+    "clause": "4.4.5.2",
+    "children": [
+     {
+      "tag": "Horizontal plane",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Straight",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Curved",
+        "clause": "",
+        "children": [
+         {
+          "tag": "Left",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Right",
+          "clause": "",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "Transverse plane",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Divided",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Undivided",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Pavements",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Barriers on road edges",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Types of lanes together",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Superelevation/banking",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Vertical plane",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Up-slope",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Down-slope",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Level plane",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Lane specification",
+    "clause": "4.4.5.3",
+    "children": [
+     {
+      "tag": "Lane type",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Normal",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "High-Occupancy Vehicle (HOV)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Bidirectional",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Biking",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Border",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Bus",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Connecting ramp",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Curb",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Driving",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Entry",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Exit",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Median",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Off-ramp",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "On-ramp",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Parking",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Rail",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Restricted",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Road works",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Shoulder",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Sidewalk",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Stop",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Taxi",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Tram",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Number of lanes",
+      "clause": "",
+      "children": [
+       {
+        "tag": "1 lane",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "2 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "3 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "4 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "5 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "6 lanes",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Minimum number of lanes",
+      "clause": "",
+      "children": [
+       {
+        "tag": "1 lane",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "2 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "3 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "4 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "5 lanes",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "6 lanes",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Traffic direction",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Right-hand traffic",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Left-hand traffic",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Restriction",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Height restriction",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Weight restriction",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Width restriction",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle type restriction",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Drivable area signs",
+    "clause": "4.4.5.4",
+    "children": [
+     {
+      "tag": "Information sign",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Regulatory sign",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Warning sign",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Supplementary sign",
+      "clause": "",
+      "children": []
+     }
+    ],
+    "modifiers": [
+     "Variable",
+     "Uniform",
+     "Full-time",
+     "Temporary",
+     "Corrupted",
+     "Blurred",
+     "Local specific"
+    ]
+   },
+   {
+    "tag": "Drivable area edge",
+    "clause": "4.4.5.5",
+    "children": [
+     {
+      "tag": "Line markers",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Permanent",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Temporary",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Shoulder",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Paved",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Gravel",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Grass",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Snowbanks",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Covered by snow",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Solid barriers (e.g. grating, rails, curb, cones)",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Grating",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Rails",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Curb",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Cones",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Barrels",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "No edge",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Unstructured",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Road surface marking",
+    "clause": "4.4.5.6",
+    "children": [
+     {
+      "tag": "Line marker",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Permanent",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Temporary",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Line type",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Solid",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Broken",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Botts dots",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Line colour",
+      "clause": "",
+      "children": [
+       {
+        "tag": "White",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Yellow",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Red",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Green",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Blue",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Orange",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Quality",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Missing",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Poor quality",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Good quality",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Marker type",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Mechanical",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Paint",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Stones",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Thermoplastic",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Polymer tape",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Epoxy",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Drivable area surface",
+    "clause": "4.4.5.7",
+    "children": [
+     {
+      "tag": "Drivable area surface type",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Loose (e.g. gravel, earth, sand, snow)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Segmented (e.g. concrete slabs, granite setts, cobblestones)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Uniform (e.g. asphalt)",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Drivable area surface features",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Crack",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Pothole",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Rut",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Swell",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Raised manhole cover",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Drivable area induced surface condition",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Icy",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Flooded",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Standing water",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Snow on surface",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Wet",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Surface contamination",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Junctions",
+    "clause": "4.4.5.8",
+    "children": [
+     {
+      "tag": "Roundabout",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Mini",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Compact",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Normal",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Large",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Double",
+        "clause": "",
+        "children": []
+       }
+      ],
+      "modifiers": [
+       "Signalized",
+       "Non-signalized, modern roundabout",
+       "Non-signalized, nonconforming traffic circle"
+      ]
+     },
+     {
+      "tag": "Intersection",
+      "clause": "",
+      "children": [
+       {
+        "tag": "T-junction",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Y-junction",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Crossroad",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Staggered",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Grade separated",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Other",
+        "clause": "",
+        "children": []
+       }
+      ],
+      "modifiers": [
+       "Signalized",
+       "Non-signalized"
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Special structures",
+    "clause": "4.4.5.9",
+    "children": [
+     {
+      "tag": "Automatic access control",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Bridge",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Pedestrian crossing",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Rail crossing",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Tunnel",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Toll plaza",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Parking area",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Parking garage",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Skyway",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Ferry drive-aboard ramp",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Basic road structure",
+    "clause": "4.4.5.10",
+    "children": [
+     {
+      "tag": "Building",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Streetlight",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Street furniture (e.g. bollards)",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Vegetation",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Temporary road structure",
+    "clause": "4.4.5.11",
+    "children": [
+     {
+      "tag": "Construction site detour",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Road work",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Road signage",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Emergency corridor",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Geographic area",
+    "clause": "4.4.5.12",
+    "children": [
+     {
+      "tag": "Continent / country / administrative division (free values: province, state, district, region)",
+      "clause": "",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tag": "Environment conditions",
+  "clause": "4.4.6",
+  "children": [
+   {
+    "tag": "Weather",
+    "clause": "4.4.6.1",
+    "children": [
+     {
+      "tag": "Wind",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Constant wind",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Gust",
+        "clause": "",
+        "children": []
+       }
+      ],
+      "modifiers": [
+       "No constant wind/no gust",
+       "Calm",
+       "Light air",
+       "Light breeze",
+       "Gentle breeze",
+       "Moderate breeze",
+       "Fresh breeze",
+       "Strong breeze",
+       "Near gale",
+       "Gale",
+       "Strong gale",
+       "Storm",
+       "Violent storm",
+       "Hurricane force"
+      ]
+     },
+     {
+      "tag": "Precipitation",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Rainfall",
+        "clause": "",
+        "children": [
+         {
+          "tag": "No rain",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Light rain",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Moderate rain",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Heavy rain",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Violent rain",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Cloudburst",
+          "clause": "",
+          "children": []
+         }
+        ]
+       },
+       {
+        "tag": "Snowfall",
+        "clause": "",
+        "children": [
+         {
+          "tag": "No snowfall",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Light snow",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Moderate snow",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Heavy snow",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Heaviest snow",
+          "clause": "",
+          "children": []
+         }
+        ]
+       },
+       {
+        "tag": "Freezing rain",
+        "clause": "",
+        "children": [
+         {
+          "tag": "Sleet",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Graupel",
+          "clause": "",
+          "children": []
+         },
+         {
+          "tag": "Hail",
+          "clause": "",
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Particulates",
+    "clause": "4.4.6.2",
+    "children": [
+     {
+      "tag": "Non-precipitating water droplets (i.e. mist/fog)",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Sand and dust",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Smoke and pollution",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Volcanic ash",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Water spray",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Blowing debris",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Illumination",
+    "clause": "4.4.6.3",
+    "children": [
+     {
+      "tag": "Time of the day",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Daytime",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Night time",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Low-ambient lighting condition",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Cloudiness",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Clear",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Partly cloudy",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Overcast",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Artificial illumination",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Streetlight",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Oncoming vehicle light",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Indoor light (e.g. parking facilities)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Other",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Direct sun glare",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Connectivity",
+    "clause": "4.4.6.4",
+    "children": [
+     {
+      "tag": "Communication",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Vehicle to Vehicle communication (V2V)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle to Infrastructure communication (V2I)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle to Pedestrian communication (V2P)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle to Network communication (V2N)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle to Others communication (V2O)",
+        "clause": "",
+        "children": []
+       }
+      ],
+      "modifiers": [
+       "Cellular (e.g. 2G, 2.5G, 3G, 4G, 5G)",
+       "Satellite",
+       "802.11p-based Wi-Fi",
+       "Short range communication (e.g. DSRC, ITS-G5, Sidelink PC5)"
+      ]
+     },
+     {
+      "tag": "Positioning",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Galileo",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "GLObal Navigation Satellite System (GLONASS)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Global Positioning System (GPS)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "RTK",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "BeiDou Navigation Satellite System (BDS)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Quasi-Zenith Satellite System (QZSS)",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Traffic density",
+    "clause": "4.4.6.5",
+    "children": [
+     {
+      "tag": "Low traffic density",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Medium traffic density",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "High traffic density",
+      "clause": "",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tag": "Additional information",
+  "clause": "4.4.7",
+  "children": [
+   {
+    "tag": "Scenario usage",
+    "clause": "4.4.7.1",
+    "children": [
+     {
+      "tag": "Safety",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Functional safety",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "SOTIF",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Behavioural safety",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Post-crash behaviour and risk minimal state",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Passive safety",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Cybersecurity",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Quality",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Comfortability",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Availability",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Reliability",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Efficiency",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Other",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Correctness of functionality",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Virtual test platform verification (e.g. ISO 19365)",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Scenario source",
+    "clause": "4.4.7.2",
+    "children": [
+     {
+      "tag": "Laws, regulations, and standards",
+      "clause": "",
+      "children": [
+       {
+        "tag": "UNECE regulation",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "National law",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "International standard",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "National standard",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Field Operational Test (FOT) data",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Crash data",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Consumer protection test",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Manually created",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Automatically created",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Proprietary",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Unknown",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Intended execution platform",
+    "clause": "4.4.7.3",
+    "children": [
+     {
+      "tag": "Virtual test platform",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "X-in-the-loop (XiL) test platform",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Model in the Loop (MiL)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Software in the Loop (SiL)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Hardware in the Loop (HiL)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Driver in the Loop (DiL)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Vehicle in the Loop (ViL)",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Proving ground test",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Public road test",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Indicator",
+    "clause": "4.4.7.4",
+    "children": [
+     {
+      "tag": "Safety",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Time-to-collision (TTC)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Time headway (THW)",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Distance",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Post-encroachment time (PET)",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Comfort",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Longitudinal acceleration",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Longitudinal jerk",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Lateral acceleration",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Lateral jerk",
+        "clause": "",
+        "children": []
+       }
+      ]
+     },
+     {
+      "tag": "Efficiency",
+      "clause": "",
+      "children": [
+       {
+        "tag": "Time",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Energy",
+        "clause": "",
+        "children": []
+       },
+       {
+        "tag": "Emission",
+        "clause": "",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "Abstraction level",
+    "clause": "4.4.7.5",
+    "children": [
+     {
+      "tag": "Functional",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Abstract",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Logical",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Concrete",
+      "clause": "",
+      "children": []
+     }
+    ]
+   },
+   {
+    "tag": "Scenario type",
+    "clause": "4.4.7.6",
+    "children": [
+     {
+      "tag": "Nominal",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Critical",
+      "clause": "",
+      "children": []
+     },
+     {
+      "tag": "Failure",
+      "clause": "",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tag": "Intended test usage",
+  "clause": "4.4.8",
+  "children": [
+   {
+    "tag": "(prefix: any content tag from 4.4.4-4.4.6 placed under it marks intended test usage, not scenario content)",
+    "clause": "",
+    "children": []
+   }
+  ]
+ }
+]
