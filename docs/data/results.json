@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-03",
-  "status": "Training in progress: 100% data and the random 10/20/30% runs. No selection method has been evaluated yet; every number below is pending.",
+  "status": "Work in progress. The protocol was revised (budget in total frames, continual training), so no number below belongs to the final protocol yet. Earlier single-seed runs under a superseded design (random 10/20/30%, full data) exist but are not reported here; no selection method has been evaluated yet.",
   "budgets_windows": {
     "10": 8011,
     "20": 16021,

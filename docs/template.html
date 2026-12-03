@@ -34,7 +34,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 
 <section><h2>Task and protocol</h2>
 <p><b>Task.</b> Input: three consecutive frames. Output: a risk tube (2.0&nbsp;s, 8 steps) per object. Metric: Risk-IoU. Model: V-JEPA&nbsp;2.1 ViT-B/16 with LoRA.</p>
-<p><b>Selection.</b> The unit is a complete scenario of variable length. The budget is the total number of three-frame windows (10%, 20%, 30% of the training windows: 8,011 / 16,021 / 24,032), and a scenario is never cut. Round 1 is a shared random set; later rounds use each method&rsquo;s criterion with the model trained on the previous round. Labels of unselected scenarios are never used.</p>
+<p><b>Selection.</b> The unit is a complete scenario of variable length. The budget is the total number of frames (10%, 20%, 30% of the 88,735 training frames: 8,874 / 17,747 / 26,620), and a scenario is never cut. Each round continues training from the previous round; the number of three-frame windows actually used is reported as an auxiliary statistic. Round 1 is a shared random set; later rounds use each method&rsquo;s criterion with the model trained on the previous round. Labels of unselected scenarios are never used.</p>
 <p><b>Data.</b> RiskBench, split by map as in the BP/BCP baselines: train = other maps (4,314 labelled scenarios, 80,107 windows), validation = map 5 (1,086 scenarios), test = maps 10, A6, B3 (1,633 scenarios, 30,877 windows). Hyper-parameters of our method are tuned on validation only.</p></section>
 
 <section><h2>Results</h2>
