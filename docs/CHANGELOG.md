@@ -1,6 +1,10 @@
 # Changelog (newest first)
 
-## 2026-12-03
+## 2026-12-03 (design revision 2)
+- Budget unit changed from windows to TOTAL FRAMES (F_i = windows_i + 2; constraint sum F_i <= B, longest ranked prefix that fits). Windows are recorded as an auxiliary statistic. B = 8,874 / 17,747 / 26,620 frames (10/20/30% of 88,735).
+- Training strategy changed to continual training: each round starts from the previous round's weights (fresh optimizer, 7,500 updates on the cumulative labelled set). The earlier independent-from-pretrained runs (ns_rand10/20/30, ns_full, ns_coreset20) are kept as an ablation.
+- First results (seed 0, from pretrained, window budget): random 10/20/30% Risk-IoU 0.305 / 0.316 / 0.324; 100% data (0.75 epoch) 0.315.
+- Stage-2 driver `pipeline/ns_stage2.py` (extract features of the previous model, select with a baseline up to the budget).
 - VAAL now runs the official VAE, discriminator, sampler and objective on frames (faithful adaptation; official defaults at tiny scale do not separate labelled/unlabelled data, see `selection/official/README_vaal.md`).
 - Final experiment design fixed: complete-scenario selection, fixed total 3-frame-window budget (`pipeline/ns_budget.py`).
 - BP/BCP map split adopted for all four interaction types (`pipeline/split_bp.py`, `ns_build.py`); validation roots added for development.

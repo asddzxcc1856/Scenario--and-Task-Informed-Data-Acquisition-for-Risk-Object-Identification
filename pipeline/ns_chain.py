@@ -13,6 +13,8 @@ for it in sys.argv[2:]:
         time.sleep(20)
         N.evaluate(rest, gpu)
     else:
-        run, f = rest.split(':', 1)
-        N.train(run, json.load(open(f)), gpu)
+        parts = rest.split(':')
+        run, f = parts[0], parts[1]
+        init = parts[2] if len(parts) > 2 else None   # run:<run>:<names.json>[:<init_run>] = continue training from <init_run>'s last weights (fresh optimizer)
+        N.train(run, json.load(open(f)), gpu, init_from=init)
         N.evaluate(run, gpu)

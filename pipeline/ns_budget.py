@@ -1,4 +1,5 @@
-"""Final experiment design (user 12-03): selection unit = complete scenario, budget unit = 3-frame windows (stride 1), fixed total windows,
+"""[12-03 later: budget unit changed to TOTAL FRAMES, see below]
+Final experiment design (user 12-03): selection unit = complete scenario, budget unit = 3-frame windows (stride 1), fixed total windows,
 scenario integrity preserved (a scenario is taken whole or not at all), scenario length variable.
 B_p = round(p% x total train windows) = 8,011 / 16,021 / 24,032 windows (p = 10/20/30; total 80,107 over the 4,314 labelled train scenarios).
 Whole scenarios cannot hit B exactly: the chosen set is the ranked prefix whose total is NEAREST to B (|total - B| <= half the longest scenario,
@@ -46,3 +47,31 @@ if __name__ == '__main__':
         json.dump(sorted(s), open(O + '/sel/random_s0_%d.json' % p, 'w'))
         print('S%d' % p, len(s), win(s), 'B', BUDGET[p], 'dev %.3f%%' % (100 * (win(s) - BUDGET[p]) / BUDGET[p]))
     assert set(s10) <= set(s20) <= set(s30)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Budget unit = total FRAMES (user 12-03, second revision).  F_i = number of frames of scenario i = windows_i + 2 (3-frame windows, stride 1);
+# the constraint is  sum_{selected} F_i <= B_p  with B_p = round(p% x total train frames); windows are recorded as an auxiliary statistic only.
+# The chosen set is the longest ranked prefix that still satisfies the constraint (never above B).
+FR = {n: POOL[n]['windows'] + 2 for n in POOL}
+TOTAL_F = sum(FR[n] for n in TRAIN)
+BUDGET_F = {p: int(round(TOTAL_F * p / 100.0)) for p in (10, 20, 30)}
+
+
+def frames(names):
+    return sum(FR[n] for n in names)
+
+
+def prefix_leq(order, B, start=()):
+    """Extend `start` with scenarios from `order` (priority order) while the total number of frames stays <= B; stop at the first scenario that does not fit."""
+    chosen = list(start)
+    cum = frames(chosen)
+    seen = set(chosen)
+    for n in order:
+        if n in seen:
+            continue
+        if cum + FR[n] > B:
+            break
+        chosen.append(n)
+        cum += FR[n]
+    return chosen
