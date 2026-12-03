@@ -1,0 +1,18 @@
+"""python ns_chain.py <gpu> wait:<run> run:<run>:<names.json> ...
+wait: block until runs/<run>/step7500.pt exists (the run is being trained by another process), then evaluate it on this GPU.
+run: train (7,500 updates) + evaluate."""
+import sys, os, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ns_run as N
+gpu = int(sys.argv[1])
+for it in sys.argv[2:]:
+    kind, rest = it.split(':', 1)
+    if kind == 'wait':
+        while not os.path.exists(os.path.join(N.VJ, 'runs', rest, 'step7500.pt')):
+            time.sleep(30)
+        time.sleep(20)
+        N.evaluate(rest, gpu)
+    else:
+        run, f = rest.split(':', 1)
+        N.train(run, json.load(open(f)), gpu)
+        N.evaluate(run, gpu)
