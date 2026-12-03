@@ -244,7 +244,7 @@ def build_story():
         elif m.group(1) and m.group(1).startswith('sec:'):
             LABELS[m.group(1)] = cur
     story = []
-    title = grab(body, 'title')[0][0][0]
+    title = grab(SRC, 'title')[0][0][0]
     story.append(Paragraph(tex2rl(title).replace('\u00a0', ' '), ST['title']))
     story.append(Paragraph('<font color="%s">[Authors] [Affiliations]</font>' % RED, ST['auth']))
     ab = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', body, re.S).group(1)

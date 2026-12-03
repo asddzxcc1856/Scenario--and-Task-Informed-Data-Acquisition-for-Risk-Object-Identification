@@ -1,6 +1,8 @@
 # Changelog (newest first)
 
 ## 2026-12-03 (design revision 2)
+- Paper switched to the IEEE ITSS conference template (`paper/template/`, `[conference]` IEEEtran 1.6b; the class file is copied next to `main.tex`). Preview PDF `paper/pdf/2026-12-03_4.pdf`.
+- Added `.github/workflows/paper.yml`: cloud compile of `paper/main.tex` with TeX Live (Overleaf-style); NOT pushed yet.
 - Project page moved from `project_page/` to `docs/` so GitHub Pages can serve it; `build_page.py` copies the newest preview PDF into `docs/paper/latest.pdf`.
 - Paper title set to "Scenario- and Task-Informed Data Acquisition for Risk Object Identification" (paper, project page, README, PDF metadata). Dated PDF: `paper/pdf/2026-12-03_3.pdf`.
 - Convergence study started (validation maps only): updates vs. Risk-IoU for random 10% / 30% / 100%; per-round update count is undecided until it finishes.

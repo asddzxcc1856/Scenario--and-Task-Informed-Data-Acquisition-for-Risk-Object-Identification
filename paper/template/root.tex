@@ -1,0 +1,83 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts    % to override locked commands
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% REQUIRED PACKAGES %
+\usepackage{multirow}
+\usepackage{lipsum}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{graphicx}
+\graphicspath{{./Figures/}}
+%\usepackage[hidelinks]{hyperref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{\LARGE \bf Your Paper Title Here}
+
+% author names and affiliations
+
+% \author{
+% 	\parbox{\textwidth}{%
+% 		\centering
+% 		First Author$^{1}$, Second Author$^{1}$, Third Author$^{2}$%
+% 	}%
+% 	\thanks{$^{1}$Affiliation 1, City, Country
+% 		{\tt\small email1@example.com, email2@example.com}}%
+% 	\thanks{$^{2}$Affiliation 2, City, Country
+% 		{\tt\small email3@example.com}}%
+% }
+
+\hyphenation{tem-por-ary}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+	
+	\maketitle
+	\thispagestyle{empty}
+	\pagestyle{empty}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{abstract}
+		% Replace with your abstract
+		\lipsum[1]
+	\end{abstract}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Introduction}
+	\label{sec:introduction}
+	% Replace with your introduction
+	\lipsum[2-3] \cite{example2025keypaper}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Design and Implementation}
+	\label{sec:designandimplementation}
+	% Replace with your content
+	\lipsum[4-6]
+	
+	\subsection{Subsection Heading}
+	% Example subsection content
+	\lipsum[7]
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Summary and Conclusions}
+	\label{sec:conclusion}
+	% Replace with your conclusions
+	\lipsum[10]
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section*{ACKNOWLEDGMENTS}
+	% Replace with acknowledgments or remove if none
+	The authors would like to thank [Funding Agency/Person] for support.
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%\addtolength{\textheight}{-12cm}
+	%\vspace{10mm}
+	\bibliographystyle{IEEEtran}
+	% Your .bib file here
+	\bibliography{root} 
+	
+\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

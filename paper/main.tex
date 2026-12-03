@@ -1,10 +1,16 @@
-% IEEE journal format (IEEEtran). Works for IEEE T-ITS and IEEE T-IV submissions; the target special issue / venue is NOT fixed yet (see README_paper.md).
+% IEEE ITSS conference template (paper/template/root.tex, IEEEtran 1.6b, [conference]). The class file is kept next to this file so it compiles offline.
 % Red text = placeholder or number that is not available yet. Nothing in red may be submitted as is.
-\documentclass[journal]{IEEEtran}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{graphicx}
-\usepackage{booktabs}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts    % to override locked commands
+
+% REQUIRED PACKAGES (the template's list plus the ones this paper needs)
 \usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{graphicx}
+\graphicspath{{./Figures/}}
+\usepackage{booktabs}
 \usepackage{array}
 \usepackage{cite}
 \usepackage[table]{xcolor}
@@ -13,14 +19,24 @@
 \newcommand{\riou}{\mathrm{RIoU}}
 \newcommand{\win}{\mathrm{win}}
 
+\title{\LARGE \bf Scenario- and Task-Informed Data Acquisition for Risk Object Identification}
+
+% author names and affiliations (template style)
+\author{
+	\parbox{\textwidth}{%
+		\centering
+		\todo{Author names}%
+	}%
+	\thanks{\todo{Affiliations, city, country, e-mail}}%
+}
+
+\hyphenation{tem-por-ary}
+
 \begin{document}
 
-\title{Scenario- and Task-Informed Data Acquisition for Risk Object Identification}
-
-\author{\IEEEauthorblockN{\todo{Author names}}
-\IEEEauthorblockA{\todo{Affiliations}}}
-
 \maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
 
 \begin{abstract}
 Risk identification models for automated driving learn from video scenarios whose risk intervals and risk objects must be annotated by hand, so labelling cost grows with every scenario added to the training pool.
@@ -37,7 +53,7 @@ Active learning, data selection, risk identification, autonomous driving, scenar
 
 %=====================================================================
 \section{Introduction}
-\IEEEPARstart{R}{isk} identification asks an automated vehicle to decide, from recent camera frames, which road users will become risky and for how long.
+Risk identification asks an automated vehicle to decide, from recent camera frames, which road users will become risky and for how long.
 Benchmarks built from simulated scenarios, such as RiskBench~\cite{kung2024riskbench}, provide per-object risk intervals, but producing these labels for new scenarios is the expensive step in extending a training set.
 Data selection reduces this cost by labelling only a subset of an unlabelled pool.
 
