@@ -137,6 +137,19 @@ def selections():
     return out
 
 
+def sched():
+    try:
+        d = json.load(open(os.path.join(O, 'sched', 'status.json')))
+        d['tasks'] = [dict(t, label=NM.display(t['id'].split(':')[1]) if t['id'].split(':')[0] in ('train', 'eval', 'extract') else t['id']) for t in d['tasks']]
+        try:
+            d['log'] = open(os.path.join(O, 'sched', 'sched.log')).read().splitlines()[-8:]
+        except Exception:
+            d['log'] = []
+        return d
+    except Exception:
+        return None
+
+
 def log_tail():
     try:
         return open(os.path.join(O, 'ns_run.log')).read().splitlines()[-14:]
@@ -145,7 +158,7 @@ def log_tail():
 
 
 def status():
-    return dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), gpus=cached('gpu', 5, gpus), runs=all_runs(), selections=cached('sel', 30, selections), log=log_tail(),
+    return dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), gpus=cached('gpu', 5, gpus), runs=all_runs(), selections=cached('sel', 30, selections), log=log_tail(), sched=cached('sched', 10, sched),
                 budget=dict(frames=BU.BUDGET_F, total_frames=BU.TOTAL_F))
 
 
@@ -166,6 +179,7 @@ th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white
 <h2>Risk-IoU (finished evaluations only; mean over test / validation scenarios with risk objects)</h2><div class="tw"><table id="res"></table></div>
 <h2>All runs</h2><div class="tw"><table id="runs"></table></div>
 <h2>Stage-2 selections (round 1, budget in frames)</h2><div class="tw"><table id="sel"></table></div>
+<h2>Scheduler (all machines: s25 GPU 0/1, s15, cp14)</h2><div class="sub" id="schedinfo"></div><div class="tw"><table id="sched"></table></div><pre id="schedlog"></pre>
 <h2>Run log</h2><pre id="log"></pre>
 <div class="sub" style="margin-top:14px">Read-only page. Refreshes every 15 s. Validation = map 5 (development); test = maps 10, A6, B3 (final table only; old-design runs are an ablation). Single seed: differences below ~0.01 are not interpretable.</div></div>
 <script>
@@ -180,7 +194,10 @@ const ev=d.runs.filter(r=>r.val||r.test).sort((a,b)=>a.run<b.run?-1:1);
 document.getElementById('res').innerHTML='<tr><th>run</th><th>scen</th><th>frames</th><th>updates</th><th>VAL Risk-IoU</th><th>VAL FA</th><th>TEST Risk-IoU</th><th>TEST FA</th><th>TEST coll/inter/obst</th></tr>'+ev.map(r=>`<tr><td>${r.label||r.run}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.target??''}</td><td>${f(r.val?.riou,4)}</td><td>${f(r.val?.fa,3)}</td><td>${f(r.test?.riou,4)}</td><td>${f(r.test?.fa,3)}</td><td>${r.test?['collision','interactive','obstacle'].map(k=>f(r.test.by[k],3)).join(' / '):''}</td></tr>`).join('');
 document.getElementById('runs').innerHTML='<tr><th>run</th><th>status</th><th>scen</th><th>frames</th><th>windows</th><th>updates</th><th>last train loss</th><th>evaluated</th></tr>'+d.runs.map(r=>`<tr><td>${r.label||r.run}</td><td class="${r.status=='queued'?'':r.status}">${r.status}${r.host?' @'+r.host:''}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.windows?.toLocaleString()??''}</td><td>${r.step??r.target??''}${r.status=='running'?' / '+r.target:''}</td><td>${f(r.loss_avg5)}</td><td>${[r.val?'val':'',r.test?'test':''].filter(x=>x).join(', ')}</td></tr>`).join('');
 document.getElementById('sel').innerHTML='<tr><th>method</th><th>round</th><th>scenarios</th><th>added</th><th>frames</th><th>budget</th><th>under %</th><th>windows</th><th>selected with</th></tr>'+(d.selections||[]).map(s=>`<tr><td>${s.method}</td><td>${s.p}%</td><td>${s.scenarios}</td><td>${s.added}</td><td>${s.frames?.toLocaleString()}</td><td>${s.budget_frames?.toLocaleString()}</td><td>${f(s.under_pct,3)}</td><td>${s.windows?.toLocaleString()}</td><td>${s.prev_run}</td></tr>`).join('');
-document.getElementById('log').textContent=d.log.join('\n');}catch(e){document.getElementById('t').textContent='error: '+e}}
+document.getElementById('log').textContent=d.log.join('\n');
+if(d.sched){const T=d.sched.tasks;const n=k=>T.filter(t=>t.kind==k);document.getElementById('schedinfo').textContent='updates per round '+d.sched.updates+' | cp14 max '+d.sched.cp14_max+' | done '+T.filter(t=>t.done).length+' / '+T.length+' tasks | running '+T.filter(t=>t.status=='running'&&!t.done).length;
+document.getElementById('sched').innerHTML='<tr><th>task</th><th>kind</th><th>machine</th><th>state</th></tr>'+T.filter(t=>t.done||t.status).map(t=>`<tr><td>${t.label||t.id}</td><td>${t.kind}</td><td>${t.pool||''}</td><td class="${t.done?'done':t.status=='failed'?'failed':'run'}">${t.done?'done':t.status}${t.fails?' (fails '+t.fails+')':''}</td></tr>`).join('');
+document.getElementById('schedlog').textContent=(d.sched.log||[]).join('\n');}}catch(e){document.getElementById('t').textContent='error: '+e}}
 go();setInterval(go,15000);
 </script></body></html>'''
 

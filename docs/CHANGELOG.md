@@ -1,5 +1,10 @@
 # Changelog (newest first)
 
+## 2026-12-04
+- One scheduler for all machines (`pipeline/ns_sched.py`: s25 GPU 0/1, s15, cp14 through Slurm); HPC executor `pipeline/ns_hpc.py` (the HPC home is very slow for small files: env and data are unpacked into the node's tmpfs per job). Equivalence of the hosts: `docs/EQUIVALENCE.md`.
+- Dataset enumeration made order-independent (sorted scenarios) so every host builds the same windows.
+- Convergence study (validation): 7,500 updates is enough (10%: 7,500->15,000 = +0.007; 30%: 7,500->22,500 = -0.007; 2,500 is too few). 7,500 updates per round.
+
 ## 2026-12-03 (design revision 2)
 - Live monitor page (`pipeline/ns_monitor.py`, port 8790, read-only) and load sharing with the lab workstation s15 (`pipeline/ns_s15.py` submit/pull, `pipeline/s15/ns_worker.py`); methods and run ids use the papers' official names (`pipeline/ns_names.py`).
 - Real LaTeX build of this version: `paper/pdf/2026-12-03_latex_2.pdf` (4 pages, 0 LaTeX errors).

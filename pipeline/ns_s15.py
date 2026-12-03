@@ -69,8 +69,9 @@ def pull_once(state):
         json.dump(sorted(job['names']), open(os.path.join(N.O, 'data_%s.json' % run), 'w'))
         N.log('pulled from s15', run, job['updates'], 'updates')
         state['pulled'].add(run)
-        evaluate_async(run, job.get('eval', 'test'), state['gpu'] % 2)
-        state['gpu'] += 1
+        if job.get('eval'):                 # jobs submitted by ns_sched.py have eval=None (the scheduler evaluates them itself)
+            evaluate_async(run, job['eval'], state['gpu'] % 2)
+            state['gpu'] += 1
 
 
 STATUS_PY = r'''

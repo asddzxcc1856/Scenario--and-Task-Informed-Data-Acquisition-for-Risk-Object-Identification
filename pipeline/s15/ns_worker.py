@@ -1,15 +1,20 @@
 """Worker on s15 (RTX 4090): trains the jobs that s25 submits (jobs/<run>.json), same recipe as vjepa_risk/ns_run.train on s25:
 V-JEPA 2.1 ViT-B/16 + LoRA (configs/vitb_lora.yaml), 8 windows per update, <updates> updates, from the pretrained encoder or --init_from a previous round's weights.
 job = {"run":..., "names":[scenario names], "updates":7500, "init_from": null | "<run>"(weights in ns/ckpt/<run>.pt), "eval": "test"|"val"}
-usage: python3 ns_worker.py <k concurrent>        restart-safe; stops when ns/STOP exists.   Output: ns/out/<run>.pt + <run>.done (or <run>.failed)"""
+usage: python3 ns_worker.py <k concurrent>        daemon (s15): restart-safe; stops when ns/STOP exists.
+       python3 ns_worker.py --run <run>           one job, then exit (Slurm job on the HPC; NS_W / NS_PY point at the HPC layout)
+Output: ns/out/<run>.pt + <run>.done (or <run>.failed)"""
 import glob, json, os, shutil, subprocess, sys, threading, time
-W = '/media/hcis-s15/ssd24/wang_carla10/fulltrain'
+W = os.environ.get('NS_W', '/media/hcis-s15/ssd24/wang_carla10/fulltrain')      # base dir; same layout on s15 and on the HPC: vjepa_risk/, data/NSPOOL/train, ns/{jobs,out,logs,ckpt}
 VJ = W + '/vjepa_risk'
-PY = W + '/env/bin/python'
+PY = os.environ.get('NS_PY', W + '/env/bin/python')
+DATA = os.environ.get('NS_DATA', W + '/data/NSPOOL/train')      # HPC: the per-job copy in /tmp
+NSROOT = os.environ.get('NS_ROOT', W + '/data/NS')
 JOBS, OUT, LOG, CK = W + '/ns/jobs', W + '/ns/out', W + '/ns/logs', W + '/ns/ckpt'
 for d in (JOBS, OUT, LOG, CK):
     os.makedirs(d, exist_ok=True)
-K = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+ONE = sys.argv[1] == '--run' if len(sys.argv) > 1 else False
+K = 1 if ONE else (int(sys.argv[1]) if len(sys.argv) > 1 else 1)
 busy, lock = set(), threading.Lock()
 
 
@@ -19,12 +24,12 @@ def log(*a):
 
 
 def materialize(run, names):
-    root = '%s/data/NS/%s/train' % (W, run)
+    root = '%s/%s/train' % (NSROOT, run)
     os.makedirs(root, exist_ok=True)
     for n in names:
         p = '%s/%s' % (root, n)
         if not os.path.lexists(p):
-            os.symlink('%s/data/NSPOOL/train/%s' % (W, n), p)
+            os.symlink('%s/%s' % (DATA, n), p)
     return root
 
 
@@ -52,6 +57,12 @@ def train(job):
         with lock:
             busy.discard(run)
 
+
+if ONE:
+    _job = json.load(open('%s/%s.json' % (JOBS, sys.argv[2])))
+    busy.add(_job['run'])
+    train(_job)
+    sys.exit(0 if os.path.exists('%s/%s.done' % (OUT, _job['run'])) else 1)
 
 while not os.path.exists(W + '/ns/STOP'):
     for f in sorted(glob.glob(JOBS + '/*.json'), key=os.path.getmtime):

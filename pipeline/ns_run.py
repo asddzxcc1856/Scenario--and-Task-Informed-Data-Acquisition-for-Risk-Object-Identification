@@ -34,6 +34,12 @@ def materialize(run, names):
     return dst
 
 
+def _last_ckpt(run):
+    import glob, re
+    fs = glob.glob(os.path.join(VJ, 'runs', run, 'step*.pt'))
+    return max(fs, key=lambda f: int(re.search(r'step(\d+)\.pt', f).group(1)))
+
+
 def train(run, names, gpu, updates=7500, init_from=None):
     if os.path.exists(os.path.join(VJ, 'runs', run, 'step%d.pt' % updates)):
         return
@@ -41,7 +47,7 @@ def train(run, names, gpu, updates=7500, init_from=None):
     log('train start', run, 'GPU', gpu, len(names), 'scenarios', updates, 'updates', ('init_from ' + init_from) if init_from else 'from pretrained')
     with open(O + '/logs/train_%s.log' % run, 'a') as fh:
         rc = subprocess.call([VPY, 'train.py', '--config', 'configs/vitb_lora.yaml', '--train_root', root + '/', '--id', run,
-                              '--set', 'per_gpu_batch_size=8', 'grad_accum=1', 'updates=%d' % updates, 'num_workers=5'] + (['--init_from', os.path.join(VJ, 'runs', init_from, 'step7500.pt')] if init_from else []),
+                              '--set', 'per_gpu_batch_size=8', 'grad_accum=1', 'updates=%d' % updates, 'num_workers=5'] + (['--init_from', _last_ckpt(init_from)] if init_from else []),
                              cwd=VJ, env=env(gpu), stdout=fh, stderr=subprocess.STDOUT)
     log('train done', run, 'exit', rc)
     if rc:
