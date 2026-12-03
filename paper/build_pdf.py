@@ -1,7 +1,7 @@
 """Preview PDF of main.tex WITHOUT a TeX engine (none is installed on the build machine).
 Parses the subset of LaTeX used in main.tex and lays it out with reportlab (single column); equations are rendered with matplotlib mathtext.
 This is a progress-tracking preview, NOT the IEEEtran typesetting: fonts, numbering and layout differ from a real LaTeX build.
-    /usr/bin/python3 build_pdf.py            -> pdf/<YYYY-MM-DD>[_n].pdf and pdf/latest.pdf (a build never overwrites an older dated file)
+    /usr/bin/python3 build_pdf.py            -> pdf/<YYYY-MM-DD>_<n>.pdf and pdf/latest_preview.pdf (a build never overwrites an older dated file)
 """
 import datetime, hashlib, os, re, shutil, sys
 
@@ -369,7 +369,7 @@ def main():
     story = build_story()
     story += references()
     doc.build(story)
-    shutil.copyfile(path, os.path.join(outdir, 'latest.pdf'))
+    shutil.copyfile(path, os.path.join(outdir, 'latest_preview.pdf'))   # latest.pdf is reserved for the real LaTeX build (cloud workflow)
     print('wrote', path, os.path.getsize(path) // 1024, 'KB;', len(CITES), 'references')
 
 

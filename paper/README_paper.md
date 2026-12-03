@@ -10,3 +10,7 @@
 `/usr/bin/python3 build_pdf.py` parses main.tex and writes `pdf/<YYYY-MM-DD>[_n].pdf` (never overwrites an older dated file) and `pdf/latest.pdf`.
 It is a **preview build** (reportlab single column, equations via matplotlib mathtext): fonts, numbering and layout differ from IEEEtran. For the camera-ready PDF compile `main.tex` with a real LaTeX engine.
 Run it after every change of main.tex / refs.bib.
+
+## Real LaTeX build (Overleaf-style, in the cloud)
+`.github/workflows/paper.yml` compiles `paper/main.tex` with TeX Live (pdfLaTeX + BibTeX, IEEE ITSS conference template, IEEEtranBST2 bibliography) on every push that touches `paper/`.
+`./fetch_cloud_pdf.sh` downloads the newest successful run to `pdf/<date>_latex[_n].pdf` and `pdf/latest.pdf` (the reportlab preview now writes `pdf/latest_preview.pdf`).
