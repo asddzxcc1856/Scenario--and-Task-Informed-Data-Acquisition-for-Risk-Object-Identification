@@ -1,6 +1,8 @@
 # Changelog (newest first)
 
 ## 2026-12-03 (design revision 2)
+- Bibliography: IEEEtranBST2 (IEEEtran.bst 1.12 + IEEEabrv.bib, `paper/template/IEEEtranBST2/`, copies next to `main.tex`); `refs.bib` uses the IEEEabrv macro `IEEE_J_ITS`.
+- Workflow: non-interactive apt, 25-minute timeout (the first runs hung/failed); preview PDF `2026-12-03_5.pdf`.
 - Paper switched to the IEEE ITSS conference template (`paper/template/`, `[conference]` IEEEtran 1.6b; the class file is copied next to `main.tex`). Preview PDF `paper/pdf/2026-12-03_4.pdf`.
 - Added `.github/workflows/paper.yml`: cloud compile of `paper/main.tex` with TeX Live (Overleaf-style); NOT pushed yet.
 - Project page moved from `project_page/` to `docs/` so GitHub Pages can serve it; `build_page.py` copies the newest preview PDF into `docs/paper/latest.pdf`.

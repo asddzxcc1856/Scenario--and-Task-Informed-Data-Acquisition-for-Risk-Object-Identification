@@ -24,6 +24,9 @@ RED = '#C00000'
 SRC = open(os.path.join(HERE, 'main.tex'), encoding='utf-8').read()
 SRC = re.sub(r'(?m)(?<!\\)%.*$', '', SRC)
 BIB = open(os.path.join(HERE, 'refs.bib'), encoding='utf-8').read()
+STRINGS = {}
+for _m in re.finditer(r'@STRING\{\s*(\w+)\s*=\s*"(.*?)"\s*\}', open(os.path.join(HERE, 'IEEEabrv.bib'), encoding='utf-8').read(), re.S):
+    STRINGS[_m.group(1)] = _m.group(2)
 
 
 # ------------------------------------------------------------------ helpers
@@ -321,6 +324,9 @@ def bib_entries():
         f = {}
         for k, v in re.findall(r'(\w+)\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}', m.group(3)):
             f[k] = v
+        for k, v in re.findall(r'(\w+)\s*=\s*([A-Za-z_]\w*)\s*,?\s*$', m.group(3), re.M):
+            if v in STRINGS:
+                f[k] = STRINGS[v]
         out[m.group(2)] = (m.group(1), f)
     return out
 
