@@ -1,0 +1,34 @@
+# V-JEPA 2.1 ViT-BASE risk-tube model, adaptation = full  (hardware spec 11-26: 2 x 24 GB, DDP, bf16)
+backbone: vjepa2_1_vit_base_384
+adaptation: full            # frozen | lora | full
+input_hw: [256, 640]         # the existing frames, unchanged (16 x 40 patches; no resize, no aspect change)
+input_frames: 3              # the existing 3-frame windows (first frame repeated -> 4 frames for tubelet 2, see vjrisk/encoder.py)
+prediction_horizon: 8
+precision: bf16
+per_gpu_batch_size: 1
+grad_accum: 4
+num_gpus: 2
+distributed_backend: nccl
+grad_checkpointing: true
+updates: 12000               # optimizer updates (same budget for every data subset / mode)
+seed: 0
+num_workers: 6
+log_every: 20
+save_every: 1000
+model:
+  rope: interpolate          # official interpolate_rope=True; 'native' = raw patch indices
+  d: 256
+  num_box: 40                # same 40 object slots as the DET / RSI runs
+  dec_layers: 2
+  dec_heads: 8
+  dec_ff: 512
+  roi: 4
+  lora_r: 16
+  lora_alpha: 32
+  lora_targets: [attn.qkv, attn.proj]
+optim:
+  lr_head: 1.0e-4
+  lr_encoder: 1.0e-5
+  weight_decay: 0.05
+  warmup_updates: 500
+  clip: 1.0
