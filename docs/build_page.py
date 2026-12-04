@@ -42,6 +42,8 @@ res += '</tbody></table></div>'
 for sp in ('test', 'val'):
     if os.path.exists(os.path.join(H, 'assets', 'bars_%s.png' % sp)):
         res += '<figure><img src="assets/bars_%s.png" alt="Risk-IoU bars (%s)" loading="lazy"><figcaption>Risk-IoU (%s): bar = mean over seeds, error bar = standard deviation, dots = individual seeds, dashed line = Stage 1.</figcaption></figure>' % (sp, sp, sp)
+if os.path.exists(os.path.join(H, 'assets', 'budget_curves.png')):
+    res += '<figure><img src="assets/budget_curves.png" alt="Risk-IoU versus data budget" loading="lazy"><figcaption>Risk-IoU at 10%, 20% and 30% of the training frames (mean and standard deviation over finished seeds) against models trained on 100% of the data: dash-dotted = 22,500 updates (as many cumulative updates as the 30% runs), dotted = 7,500 updates. Left column: continued from the random round-1 model; right column: continued from the SCC round-1 model.</figcaption></figure>'
 res += '</section>'
 res += '<section><h2>Results by scenario type (test maps)</h2><p>The four RiskBench scenario types, with the metrics of the CRTP paper: Coverage (share of ground-truth risk objects whose risk interval is fully covered), Tube Volume (TV, lower = tighter), Temporal Consistency (TC), Boundary Alignment (BA) and Risk-IoU. Per object the metric is averaged over windows, then over the objects of a scenario, then over the scenarios of the type, then over seeds (mean &plusmn; std). <b>Our TV is the mean number of predicted risky steps per window (0-8), not on the scale of the paper&rsquo;s TV, so absolute TV values are not comparable with the paper.</b> Non-interactive scenarios contain no risk object, so only the false-alarm tube volume (lower = fewer false alarms) is defined for them.</p>'
 for key, name in TY:
@@ -54,6 +56,21 @@ for key, name in TY:
         res += '<tr%s><td>%s</td>%s</tr>' % (' class="ours"' if r['level'].startswith('Ours') else '', html.escape(r['method']), ''.join(ms(t['20'][m[0]]) + ms(t['30'][m[0]]) for m in mets))
     res += '</tbody></table></div>'
 res += '<p class="todo" style="font-size:14px">Subset Selection is not yet run. Our method is not yet evaluated.</p></section>'
+# ---- which scenarios does each strategy select (ns_topk_viz.py)
+tk = os.path.join(H, 'data', 'topk_table.json')
+if os.path.exists(tk) and os.path.exists(os.path.join(H, 'assets', 'topk_types.png')):
+    T = json.load(open(tk))
+    res += '<section><h2>Which scenarios does each strategy select?</h2><p>For every strategy, the scenarios it added in round 1 (10%% &rarr; 20%%) and round 2 (20%% &rarr; 30%%), shown for seed %d, against the training pool. &ldquo;none or untagged&rdquo; is a scenario without a risk object or without an ISO risk-object type tag.</p>' % T['seed']
+    for f, cap in (('topk_types.png', 'Scenario type of the added frames.'), ('topk_objects.png', 'Risk-object type of the added frames (heatmap, darker = larger share).'), ('topk_length.png', 'Length and number of the added scenarios.')):
+        res += '<figure><img src="assets/%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (f, cap, cap)
+    res += '<h3>Most-selected compositions (share of the added frames)</h3><div class="tw"><table><thead><tr><th>Strategy</th><th>Top 5 scenario condition compositions (risk object | behaviour | junction)</th></tr></thead><tbody>'
+    pool_row = ', '.join('%s (%.0f%%)' % (x['c'].replace('|', ' | '), 100 * x['share']) for x in T['table']['_pool'])
+    res += '<tr class="ref"><td>Training pool</td><td style="text-align:left;white-space:normal">%s</td></tr>' % html.escape(pool_row)
+    for k, v in T['table'].items():
+        if k == '_pool':
+            continue
+        res += '<tr><td>%s</td><td style="text-align:left;white-space:normal">%s</td></tr>' % (html.escape(k), html.escape(', '.join('%s (%.0f%%, %d scen.)' % (x['c'].replace('|', ' | '), 100 * x['share'], x['scenarios']) for x in v)))
+    res += '</tbody></table></div></section>'
 page = open(os.path.join(H, 'template.html')).read()
 page = page.replace('{{RESULTS}}', res)
 for k, v in {'{{DEMOS}}': demos, '{{PDF}}': pdf_btn, '{{UPDATED}}': R['updated'], '{{STATUS}}': html.escape(R['status'])}.items():

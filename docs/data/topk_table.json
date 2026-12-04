@@ -1,0 +1,216 @@
+{
+ "seed": 0,
+ "table": {
+  "Random": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.1986706472145553,
+    "scenarios": 141
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.09485720723258041,
+    "scenarios": 77
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.07091759139300399,
+    "scenarios": 50
+   },
+   {
+    "c": "no risk object|-|Crossroad",
+    "share": 0.04703430406128541,
+    "scenarios": 38
+   },
+   {
+    "c": "Construction equipment|Static|No junction, straight",
+    "share": 0.0411198107362136,
+    "scenarios": 38
+   }
+  ],
+  "Core-Set": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.17041420118343195,
+    "scenarios": 129
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.09721048182586645,
+    "scenarios": 63
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.09163144547759933,
+    "scenarios": 79
+   },
+   {
+    "c": "Construction equipment|Static|T-junction",
+    "share": 0.04930966469428008,
+    "scenarios": 44
+   },
+   {
+    "c": "no risk object|-|Crossroad",
+    "share": 0.047900817131586365,
+    "scenarios": 37
+   }
+  ],
+  "ActiveFT": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.12078382791823863,
+    "scenarios": 102
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.093698969536573,
+    "scenarios": 90
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.06571315952474802,
+    "scenarios": 64
+   },
+   {
+    "c": "Construction equipment|Static|No junction, straight",
+    "share": 0.054958049439720706,
+    "scenarios": 50
+   },
+   {
+    "c": "Construction equipment|Static|T-junction",
+    "share": 0.052987217748747116,
+    "scenarios": 49
+   }
+  ],
+  "KECOR": [
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.0948304989300597,
+    "scenarios": 77
+   },
+   {
+    "c": "Construction equipment|Static|Crossroad",
+    "share": 0.0851447235048992,
+    "scenarios": 83
+   },
+   {
+    "c": "Construction equipment|Static|T-junction",
+    "share": 0.08193490257911927,
+    "scenarios": 77
+   },
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.07968239666629125,
+    "scenarios": 63
+   },
+   {
+    "c": "Construction equipment|Static|No junction, straight",
+    "share": 0.06453429440252281,
+    "scenarios": 57
+   }
+  ],
+  "VAAL": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.21319882777276827,
+    "scenarios": 147
+   },
+   {
+    "c": "no risk object|-|Y-junction",
+    "share": 0.08357754733994589,
+    "scenarios": 71
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.0650360685302074,
+    "scenarios": 45
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.06447249774571687,
+    "scenarios": 52
+   },
+   {
+    "c": "Construction equipment|Static|T-junction",
+    "share": 0.05382100991884581,
+    "scenarios": 41
+   }
+  ],
+  "SEAD": [
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.13739081431389125,
+    "scenarios": 57
+   },
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.1322626091856861,
+    "scenarios": 73
+   },
+   {
+    "c": "Truck|Other|No junction, unspecified",
+    "share": 0.08086785009861933,
+    "scenarios": 51
+   },
+   {
+    "c": "Child|Static|No junction, unspecified",
+    "share": 0.07207664130741054,
+    "scenarios": 32
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.07151310228233305,
+    "scenarios": 41
+   }
+  ],
+  "SEAD-mean": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.08782300287113663,
+    "scenarios": 71
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.07177841580814051,
+    "scenarios": 73
+   },
+   {
+    "c": "Construction equipment|Static|Crossroad",
+    "share": 0.07155322862129145,
+    "scenarios": 70
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.06682429769746101,
+    "scenarios": 59
+   },
+   {
+    "c": "Construction equipment|Static|No junction, straight",
+    "share": 0.057704216630073746,
+    "scenarios": 55
+   }
+  ],
+  "_pool": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.18557502676508705
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.07807516763396631
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.07235025638136024
+   },
+   {
+    "c": "no risk object|-|Crossroad",
+    "share": 0.05334986194849834
+   },
+   {
+    "c": "no risk object|-|Y-junction",
+    "share": 0.040874514002366594
+   }
+  ]
+ }
+}
