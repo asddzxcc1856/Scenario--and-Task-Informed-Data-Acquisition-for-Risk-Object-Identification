@@ -1,148 +1,142 @@
 {
-  "updated": "2026-12-03",
-  "status": "Work in progress. The protocol was revised (budget in total frames, continual training), so no number below belongs to the final protocol yet. Earlier single-seed runs under a superseded design (random 10/20/30%, full data) exist but are not reported here; no selection method has been evaluated yet.",
-  "budgets_windows": {
-    "10": 8011,
-    "20": 16021,
-    "30": 24032,
-    "100": 80107
+ "updated": "2026-12-04",
+ "status": "Single seed (0). Stage 1 (shared random 10% set) and Stage 2 (each method selects the next 10% twice, retraining each round, 7,500 updates per round) are complete for all baselines. Differences of about 0.01-0.02 Risk-IoU are within the run-to-run noise we have seen, so no ranking is claimed yet. Our method and the 100% reference are not evaluated yet.",
+ "budgets_windows": {
+  "10": 8011,
+  "20": 16021,
+  "30": 24032,
+  "100": 80107
+ },
+ "rows": [
+  {
+   "method": "Proposed (initial version)",
+   "level": "Ours",
+   "riou": {
+    "10": null,
+    "20": null,
+    "30": null
+   },
+   "windows": {
+    "10": null,
+    "20": null,
+    "30": null
+   }
   },
-  "rows": [
-    {
-      "method": "Random",
-      "level": "Original",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "Core-Set",
-      "level": "Official",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "SIFT",
-      "level": "Official",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "KECOR",
-      "level": "Official (selector)",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "VAAL",
-      "level": "Faithful adaptation",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "SEAD",
-      "level": "Reconstruction",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "Subset selection",
-      "level": "Reconstruction",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "Proposed (initial version)",
-      "level": "Ours",
-      "riou": {
-        "10": null,
-        "20": null,
-        "30": null
-      },
-      "windows": {
-        "10": null,
-        "20": null,
-        "30": null
-      }
-    },
-    {
-      "method": "Full training set (100%)",
-      "level": "-",
-      "riou": {
-        "100": null
-      },
-      "windows": {
-        "100": 80107
-      }
-    }
-  ],
-  "demos": [
-    {
-      "file": "demo_10_t1-2_0_b_u_r_0_MidRainyNoon_mid_.gif",
-      "caption": "Obstacle scenario (map 10). Ground truth, not model output."
-    },
-    {
-      "file": "demo_10_t1-5_0_p_c_r_1_0_WetNoon_mid_.gif",
-      "caption": "Collision scenario (map 10). Ground truth, not model output."
-    },
-    {
-      "file": "demo_10_t2-3_3_f_sl_HardRainNoon_mid_.gif",
-      "caption": "Interactive scenario (map 10). Ground truth, not model output."
-    }
-  ]
+  {
+   "method": "Full training set (100%)",
+   "level": "-",
+   "riou": {
+    "100": null
+   },
+   "windows": {
+    "100": 80107
+   }
+  }
+ ],
+ "demos": [
+  {
+   "file": "demo_10_t1-2_0_b_u_r_0_MidRainyNoon_mid_.gif",
+   "caption": "Obstacle scenario (map 10). Ground truth, not model output."
+  },
+  {
+   "file": "demo_10_t1-5_0_p_c_r_1_0_WetNoon_mid_.gif",
+   "caption": "Collision scenario (map 10). Ground truth, not model output."
+  },
+  {
+   "file": "demo_10_t2-3_3_f_sl_HardRainNoon_mid_.gif",
+   "caption": "Interactive scenario (map 10). Ground truth, not model output."
+  }
+ ],
+ "stage1": {
+  "run": "Random_10_s0",
+  "frames": 8856,
+  "test": 0.3047,
+  "val": 0.2857
+ },
+ "stage2": [
+  {
+   "method": "Random",
+   "level": "Original",
+   "test": {
+    "20": 0.3205,
+    "30": 0.3267
+   },
+   "val": {
+    "20": 0.3235,
+    "30": 0.3174
+   }
+  },
+  {
+   "method": "Core-Set",
+   "level": "Official",
+   "test": {
+    "20": 0.3247,
+    "30": 0.3249
+   },
+   "val": {
+    "20": 0.316,
+    "30": 0.3305
+   }
+  },
+  {
+   "method": "SIFT",
+   "level": "Official",
+   "test": {
+    "20": 0.312,
+    "30": 0.3159
+   },
+   "val": {
+    "20": 0.3179,
+    "30": 0.3164
+   }
+  },
+  {
+   "method": "KECOR",
+   "level": "Official (selector)",
+   "test": {
+    "20": 0.3188,
+    "30": 0.3244
+   },
+   "val": {
+    "20": 0.2863,
+    "30": 0.3028
+   }
+  },
+  {
+   "method": "VAAL",
+   "level": "Faithful adaptation",
+   "test": {
+    "20": 0.2985,
+    "30": 0.3113
+   },
+   "val": {
+    "20": 0.2966,
+    "30": 0.2969
+   }
+  },
+  {
+   "method": "SEAD",
+   "level": "Reconstruction",
+   "test": {
+    "20": 0.2957,
+    "30": 0.3192
+   },
+   "val": {
+    "20": 0.2836,
+    "30": 0.3154
+   }
+  },
+  {
+   "method": "SEAD-mean",
+   "level": "Reconstruction (length-normalised variant)",
+   "test": {
+    "20": 0.3068,
+    "30": 0.3055
+   },
+   "val": {
+    "20": 0.3069,
+    "30": 0.3145
+   }
+  }
+ ]
 }
