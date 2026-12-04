@@ -1,13 +1,13 @@
 """Proposed method, initial version (paper Sec. Methodology).  Same budget rule as the baselines: whole scenarios, total frames <= B_p, cumulative 10% -> 20% -> 30%.
-Stage 1  (ISO-aware initialisation):  water-filling of the frame budget over the ISO 34504 compositions c = (D1 risk-object type | D2 behaviour | D3 junction)
+Stage 1  (SCC initialisation (Scenario Condition Compositions)):  water-filling of the frame budget over the ISO 34504 compositions c = (D1 risk-object type | D2 behaviour | D3 junction)
          with equal weights: repeatedly take the composition with the fewest selected frames and add one random scenario of it that still fits.
 Stage 2  (evaluation-guided acquisition, 'ours'):  the model of the previous round is evaluated per composition on the VALIDATION maps (map 5, labelled development set);
          weakness  w_c = 1 - Risk-IoU_c  (shrunk towards the mean of its risk-object type with pseudo-count K=3; compositions without a validation scenario
          and the no-risk-object compositions get the overall mean weakness; floor 0.05).  The same water-filling is run with weights: the composition minimising
          selected_frames_c / w_c gets the next scenario, so weak compositions receive proportionally more frames.  Scenario inside a composition: random.
-         ('isorand' = same Stage 1, Stage 2 adds random scenarios: ablation that isolates the effect of the evaluation guidance.)
+         ('sccrand' = same Stage 1, Stage 2 adds random scenarios: ablation that isolates the effect of the evaluation guidance.)
 NOTE: 'ours' uses validation labels to steer the acquisition (the baselines use none); validation scenarios are never trained on.
-    python ns_ours.py stage1 <seed>                       -> sel/ours_s<seed>_10.json  (= sel/isorand_s<seed>_10.json)
+    python ns_ours.py stage1 <seed>                       -> sel/ours_s<seed>_10.json  (= sel/sccrand_s<seed>_10.json)
     select(method, p, prev_run, prev_set, seed)           -> sel/<method>_s<seed>_<p>.json"""
 import json, os, sys
 import numpy as np
@@ -48,7 +48,7 @@ def waterfill(B, start, weights, rng):
 def stage1(seed):
     rng = np.random.RandomState(seed)
     names = waterfill(BU.BUDGET_F[10], [], {}, rng)
-    for m in ('ours', 'isorand'):
+    for m in ('ours', 'sccrand'):
         json.dump(sorted(names), open(os.path.join(SEL, '%s_s%d_10.json' % (m, seed)), 'w'))
     return names
 
@@ -83,7 +83,7 @@ def select(method, p, prev_run, prev_set, seed=0, device=None):
     B = BU.BUDGET_F[p]
     if method in ('ours', 'evalguided'):
         W = weakness(prev_run)
-    else:                                                        # isorand: random continuation of the ISO-initialised set
+    else:                                                        # sccrand: random continuation of the SCC-initialised set
         W = None
     if W is None:
         perm = [BU.TRAIN[i] for i in rng.permutation(len(BU.TRAIN))]

@@ -33,3 +33,4 @@
 
 ## 2026-12-04 (naming)
 - The method of Hübotter et al. (ICLR 2025, `activeft` library) is called **ActiveFT** in the paper, page and monitor (user decision). Run ids and checkpoints keep the prefix `SIFT_` so that finished runs are not lost; labels are mapped to ActiveFT.
+- Naming (user): the composition-based method is called **Scenario Condition Compositions (SCC)**, not ISO. Methods continued from the SCC round-1 model carry the suffix `-SCC` (Core-Set-SCC, ActiveFT-SCC, KECOR-SCC, VAAL-SCC, SEAD-SCC, SEAD-mean-SCC, SCC-Random); `Ours` = SCC round 1 + evaluation-guided Stage 2; `Eval-Guided` = random round 1 + evaluation-guided Stage 2. Round-1 model of SCC keeps the run id `Ours_10_s<k>`.

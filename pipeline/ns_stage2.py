@@ -75,11 +75,11 @@ def _order(method, S, labeled, n, seed, device):
 
 
 def select(method, p, prev_run, prev_set, seed=0, device='cuda:0'):
-    if method in ('ours', 'isorand', 'evalguided'):
+    if method in ('ours', 'sccrand', 'evalguided'):
         import ns_ours
         return ns_ours.select(method, p, prev_run, prev_set, seed)
-    key = method                                   # '<m>_iso' = the same selector on the ISO-initialised model; files keep the full key
-    method = method[:-4] if method.endswith('_iso') else method
+    key = method                                   # '<m>_scc' = the same selector on the SCC-initialised model; files keep the full key
+    method = method[:-4] if method.endswith('_scc') else method
     prev = json.load(open(prev_set))
     lab = np.array(sorted(IDX[n] for n in prev))
     B = BU.BUDGET_F[p]

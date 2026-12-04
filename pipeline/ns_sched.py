@@ -72,12 +72,12 @@ def plan():
                 add(id='select:%s:20:s%d' % (m, sd), kind='select', method=m, p=20, prev_run=B0, prev_set=os.path.join(SEL, 'random_s%d_10.json' % sd), deps=['extract:' + B0], prio=0, seed=sd)
             add(id='extract:' + r20, kind='extract', run=r20, deps=['train:' + r20], prio=0)
             add(id='select:%s:30:s%d' % (m, sd), kind='select', method=m, p=30, prev_run=r20, prev_set=os.path.join(SEL, '%s_s%d_20.json' % (m, sd)), deps=['extract:' + r20], prio=0, seed=sd)
-      # ---- proposed method (initial version) and its ablation: shared ISO-initialised Stage-1 model, then 20% and 30%
+      # ---- proposed method (initial version) and its ablation: shared SCC-initialised Stage-1 model, then 20% and 30%
       I0 = NM.run_id('ours', 10, sd)
       add(id='train:' + I0, kind='train', run=I0, names=os.path.join(SEL, 'ours_s%d_10.json' % sd), init=None, deps=[], prio=2, seed=sd)
       for sp in ('test', 'val'):
           add(id='eval:%s:%s' % (I0, sp), kind='eval', run=I0, split=sp, deps=['train:' + I0], prio=-1)
-      for m in ('ours', 'isorand'):
+      for m in ('ours', 'sccrand'):
           prev_run, prev_set = I0, os.path.join(SEL, 'ours_s%d_10.json' % sd)
           for p in (20, 30):
               r = rid(m, p, sd)
@@ -87,7 +87,7 @@ def plan():
               for sp in ('test', 'val'):
                   add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=-1)
               prev_run, prev_set = r, os.path.join(SEL, '%s_s%d_%d.json' % (m, sd, p))
-      # ---- full grid (user 12-04): from round 2 every selector, and our evaluation-guided Stage 2, continues from BOTH round-1 models (random and ISO composition)
+      # ---- full grid (user 12-04): from round 2 every selector, and our evaluation-guided Stage 2, continues from BOTH round-1 models (random and SCC (Scenario Condition Compositions))
       def chain(mkey, B0, set0, kind):
           prev_run, prev_set = B0, set0
           for p in (20, 30):
@@ -102,7 +102,7 @@ def plan():
               prev_run, prev_set = r, os.path.join(SEL, '%s_s%d_%d.json' % (mkey, sd, p))
       chain('evalguided', B0, os.path.join(SEL, 'random_s%d_10.json' % sd), 'eval')
       for m in METHODS:
-          chain(m + '_iso', I0, os.path.join(SEL, 'ours_s%d_10.json' % sd), 'feat')
+          chain(m + '_scc', I0, os.path.join(SEL, 'ours_s%d_10.json' % sd), 'feat')
     return T
 
 

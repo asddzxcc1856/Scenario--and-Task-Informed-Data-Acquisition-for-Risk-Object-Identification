@@ -48,7 +48,7 @@ Risk identification models for automated driving learn from video scenarios whos
 Existing active-learning methods for driving select individual frames or boxes, or are designed for planning or 3D detection, and they are rarely compared under a protocol that fixes the \emph{annotation budget in the unit that is actually labelled}.
 We study data selection for risk-object identification with a risk-tube predictor on RiskBench.
 We select \emph{complete scenarios} under a fixed total number of frames, follow a two-stage protocol (an initial set, then progressive acquisition with retraining), and reproduce six representative selection methods and a random baseline under this shared protocol, stating for each whether it runs the official code, a faithful adaptation, or a reconstruction from the paper.
-We then propose a scenario-aware method that initialises the first stage from ISO~34504 scenario-condition compositions and guides later acquisition by interaction-aware analysis of the current model \todo{final form of the method to be fixed after the validation experiments}.
+We then propose a scenario-aware method that initialises the first stage from Scenario Condition Compositions (SCC, from ISO~34504) and guides later acquisition by interaction-aware analysis of the current model \todo{final form of the method to be fixed after the validation experiments}.
 \todo{Main quantitative result: Risk-IoU of the proposed method versus the best baseline at 10\%, 20\% and 30\% of the training windows, with mean and standard deviation over seeds. NOT AVAILABLE YET.}
 \end{abstract}
 
@@ -72,7 +72,7 @@ We address these problems with the following contributions.
 \begin{itemize}
 \item \textbf{A budget-fair two-stage protocol.} Selection unit: complete scenario. Budget unit: total frames, with a fixed total number of frames, the scenario never cut, and continual training between rounds (Sec.~\ref{sec:protocol}). All methods share the same first-stage set, the same retraining and the same test maps.
 \item \textbf{Baselines with stated evidence levels.} Six selection methods and a random baseline are run under this protocol; each is labelled \emph{official}, \emph{faithful adaptation} or \emph{reconstruction}, and the changes to the original interface are listed (Sec.~\ref{sec:baselines}).
-\item \textbf{A scenario-aware method.} ISO~34504-based composition initialisation followed by evaluation-guided acquisition (Sec.~\ref{sec:method}). \todo{Contribution wording depends on the final method and on the results; do not claim improvement before Table~\ref{tab:main} is filled.}
+\item \textbf{A scenario-aware method.} Scenario Condition Compositions (SCC, from ISO~34504) initialisation followed by evaluation-guided acquisition (Sec.~\ref{sec:method}). \todo{Contribution wording depends on the final method and on the results; do not claim improvement before Table~\ref{tab:main} is filled.}
 \end{itemize}
 
 %=====================================================================
@@ -122,8 +122,8 @@ Following the progressive acquisition of ActiveAD~\cite{lu2024activead}, selecti
 All baselines use a shared random Stage~1 set, so differences come only from the Stage~2 criterion. Labels of unselected scenarios are never used.
 
 \subsection{Proposed method \todo{initial version, to be revised after the validation experiments}}
-\paragraph{ISO-aware initialisation (Stage 1)}
-Each scenario has a composition $c=(d_1,d_2,d_3)$: object type (12 values), object behaviour (6) and junction (6), from ISO~34504~\cite{iso34504}. Of the $432$ possible compositions RiskBench covers $92$ ($21.3\%$). The initial budget is allocated over compositions by water-filling,
+\paragraph{SCC initialisation (Stage 1)}
+A \emph{Scenario Condition Composition} (SCC) describes the conditions of a scenario in ISO~34504 terms. Each scenario has a composition $c=(d_1,d_2,d_3)$: object type (12 values), object behaviour (6) and junction (6), from ISO~34504~\cite{iso34504}. Of the $432$ possible compositions RiskBench covers $92$ ($21.3\%$). The initial budget is allocated over compositions by water-filling,
 \begin{equation}
 q_c=\min\!\big(a_c,\;\lambda\,W_c\big),\qquad \sum_c q_c=B_{10},
 \label{eq:quota}
@@ -215,7 +215,7 @@ Full training set (100\%) & \multicolumn{3}{c}{\TBD} & \multicolumn{3}{c}{80{,}1
 \label{sec:ablation}
 \todo{Planned ablations; all pending.}
 \begin{itemize}
-\item Stage~1: random initialisation versus ISO-composition initialisation, with the same Stage~2.
+\item Stage~1: random initialisation versus SCC initialisation, with the same Stage~2.
 \item Stage~2: no guidance (equal weights) versus the evaluation-guided weights, with the same Stage~1.
 \item Budget accounting: scenario-count budget versus window budget.
 \item Training length: fixed updates versus fixed epochs; convergence check on the validation maps.

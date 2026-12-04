@@ -69,40 +69,40 @@
    "level": "Reconstruction (length-normalised variant)"
   },
   {
-   "method": "ISO-Random",
-   "level": "Ours (ablation: ISO round 1, random Stage 2)"
+   "method": "SCC-Random",
+   "level": "Ours (ablation: SCC round 1, random Stage 2)"
   },
   {
    "method": "Ours",
-   "level": "Ours (ISO round 1 + evaluation-guided Stage 2)"
+   "level": "Ours (SCC round 1 + evaluation-guided Stage 2)"
   },
   {
    "method": "Eval-Guided",
    "level": "Ours (ablation: random round 1 + evaluation-guided Stage 2)"
   },
   {
-   "method": "Core-Set-ISO",
-   "level": "Official, from ISO round-1 model"
+   "method": "Core-Set-SCC",
+   "level": "Official, from SCC round-1 model"
   },
   {
-   "method": "ActiveFT-ISO",
-   "level": "Official, from ISO round-1 model"
+   "method": "ActiveFT-SCC",
+   "level": "Official, from SCC round-1 model"
   },
   {
-   "method": "KECOR-ISO",
-   "level": "Official (selector), from ISO round-1 model"
+   "method": "KECOR-SCC",
+   "level": "Official (selector), from SCC round-1 model"
   },
   {
-   "method": "VAAL-ISO",
-   "level": "Faithful adaptation, from ISO round-1 model"
+   "method": "VAAL-SCC",
+   "level": "Faithful adaptation, from SCC round-1 model"
   },
   {
-   "method": "SEAD-ISO",
-   "level": "Reconstruction, from ISO round-1 model"
+   "method": "SEAD-SCC",
+   "level": "Reconstruction, from SCC round-1 model"
   },
   {
-   "method": "SEAD-mean-ISO",
-   "level": "Reconstruction, from ISO round-1 model"
+   "method": "SEAD-mean-SCC",
+   "level": "Reconstruction, from SCC round-1 model"
   }
  ],
  "seeds": [
@@ -425,7 +425,7 @@
      }
     }
    },
-   "ISO-Random": {
+   "SCC-Random": {
     "test": {
      "20": {
       "n": 0,
@@ -515,7 +515,7 @@
      }
     }
    },
-   "Core-Set-ISO": {
+   "Core-Set-SCC": {
     "test": {
      "20": {
       "n": 0,
@@ -545,7 +545,7 @@
      }
     }
    },
-   "ActiveFT-ISO": {
+   "ActiveFT-SCC": {
     "test": {
      "20": {
       "n": 0,
@@ -575,7 +575,7 @@
      }
     }
    },
-   "KECOR-ISO": {
+   "KECOR-SCC": {
     "test": {
      "20": {
       "n": 0,
@@ -605,7 +605,7 @@
      }
     }
    },
-   "VAAL-ISO": {
+   "VAAL-SCC": {
     "test": {
      "20": {
       "n": 0,
@@ -635,7 +635,7 @@
      }
     }
    },
-   "SEAD-ISO": {
+   "SEAD-SCC": {
     "test": {
      "20": {
       "n": 0,
@@ -665,7 +665,7 @@
      }
     }
    },
-   "SEAD-mean-ISO": {
+   "SEAD-mean-SCC": {
     "test": {
      "20": {
       "n": 0,
@@ -1336,7 +1336,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "coverage": {
         "n": 0,
@@ -1534,7 +1534,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -1600,7 +1600,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -1666,7 +1666,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -1732,7 +1732,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -1798,7 +1798,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -1864,7 +1864,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -2569,7 +2569,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "coverage": {
         "n": 0,
@@ -2767,7 +2767,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -2833,7 +2833,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -2899,7 +2899,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -2965,7 +2965,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -3031,7 +3031,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -3097,7 +3097,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -3802,7 +3802,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4000,7 +4000,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4066,7 +4066,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4132,7 +4132,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4198,7 +4198,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4264,7 +4264,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4330,7 +4330,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -4558,7 +4558,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "tv": {
         "n": 0,
@@ -4612,7 +4612,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -4630,7 +4630,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -4648,7 +4648,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -4666,7 +4666,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -4684,7 +4684,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -4702,7 +4702,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -5361,7 +5361,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "coverage": {
         "n": 0,
@@ -5559,7 +5559,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -5625,7 +5625,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -5691,7 +5691,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -5757,7 +5757,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -5823,7 +5823,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -5889,7 +5889,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -6594,7 +6594,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "coverage": {
         "n": 0,
@@ -6792,7 +6792,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -6858,7 +6858,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -6924,7 +6924,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -6990,7 +6990,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -7056,7 +7056,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -7122,7 +7122,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -7827,7 +7827,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8025,7 +8025,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8091,7 +8091,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8157,7 +8157,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8223,7 +8223,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8289,7 +8289,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8355,7 +8355,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "coverage": {
         "n": 0,
@@ -8497,11 +8497,12 @@
      "KECOR": {
       "20": {
        "tv": {
-        "n": 2,
-        "mean": 0.15434513916136955,
-        "std": 0.02254885523138941,
+        "n": 3,
+        "mean": 0.14871206155287775,
+        "std": 0.018692782728982716,
         "values": [
          0.13840069071926034,
+         0.1374459063358941,
          0.17028958760347876
         ]
        }
@@ -8583,7 +8584,7 @@
        }
       }
      },
-     "ISO-Random": {
+     "SCC-Random": {
       "20": {
        "tv": {
         "n": 0,
@@ -8637,7 +8638,7 @@
        }
       }
      },
-     "Core-Set-ISO": {
+     "Core-Set-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -8655,7 +8656,7 @@
        }
       }
      },
-     "ActiveFT-ISO": {
+     "ActiveFT-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -8673,7 +8674,7 @@
        }
       }
      },
-     "KECOR-ISO": {
+     "KECOR-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -8691,7 +8692,7 @@
        }
       }
      },
-     "VAAL-ISO": {
+     "VAAL-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -8709,7 +8710,7 @@
        }
       }
      },
-     "SEAD-ISO": {
+     "SEAD-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -8727,7 +8728,7 @@
        }
       }
      },
-     "SEAD-mean-ISO": {
+     "SEAD-mean-SCC": {
       "20": {
        "tv": {
         "n": 0,
@@ -8748,7 +8749,7 @@
     }
    }
   },
-  "stage1_iso": {
+  "stage1_scc": {
    "test": {
     "n": 0,
     "mean": null,
@@ -8762,7 +8763,7 @@
     "values": []
    }
   },
-  "stage1_iso_types": {
+  "stage1_scc_types": {
    "test": {
     "collision": {
      "coverage": {
