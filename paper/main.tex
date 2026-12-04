@@ -47,7 +47,7 @@
 Risk identification models for automated driving learn from video scenarios whose risk intervals and risk objects must be annotated by hand, so labelling cost grows with every scenario added to the training pool.
 Existing active-learning methods for driving select individual frames or boxes, or are designed for planning or 3D detection, and they are rarely compared under a protocol that fixes the \emph{annotation budget in the unit that is actually labelled}.
 We study data selection for risk-object identification with a risk-tube predictor on RiskBench.
-We select \emph{complete scenarios} under a fixed total number of three-frame windows, follow a two-stage protocol (an initial set, then progressive acquisition with retraining), and reproduce six representative selection methods and a random baseline under this shared protocol, stating for each whether it runs the official code, a faithful adaptation, or a reconstruction from the paper.
+We select \emph{complete scenarios} under a fixed total number of frames, follow a two-stage protocol (an initial set, then progressive acquisition with retraining), and reproduce six representative selection methods and a random baseline under this shared protocol, stating for each whether it runs the official code, a faithful adaptation, or a reconstruction from the paper.
 We then propose a scenario-aware method that initialises the first stage from ISO~34504 scenario-condition compositions and guides later acquisition by interaction-aware analysis of the current model \todo{final form of the method to be fixed after the validation experiments}.
 \todo{Main quantitative result: Risk-IoU of the proposed method versus the best baseline at 10\%, 20\% and 30\% of the training windows, with mean and standard deviation over seeds. NOT AVAILABLE YET.}
 \end{abstract}
@@ -70,7 +70,7 @@ Third, papers rarely state whether a baseline is the original code or a re-imple
 
 We address these problems with the following contributions.
 \begin{itemize}
-\item \textbf{A budget-fair two-stage protocol.} Selection unit: complete scenario. Budget unit: three-frame windows, with a fixed total number of windows and the scenario never cut (Sec.~\ref{sec:protocol}). All methods share the same first-stage set, the same retraining and the same test maps.
+\item \textbf{A budget-fair two-stage protocol.} Selection unit: complete scenario. Budget unit: total frames, with a fixed total number of frames, the scenario never cut, and continual training between rounds (Sec.~\ref{sec:protocol}). All methods share the same first-stage set, the same retraining and the same test maps.
 \item \textbf{Baselines with stated evidence levels.} Six selection methods and a random baseline are run under this protocol; each is labelled \emph{official}, \emph{faithful adaptation} or \emph{reconstruction}, and the changes to the original interface are listed (Sec.~\ref{sec:baselines}).
 \item \textbf{A scenario-aware method.} ISO~34504-based composition initialisation followed by evaluation-guided acquisition (Sec.~\ref{sec:method}). \todo{Contribution wording depends on the final method and on the results; do not claim improvement before Table~\ref{tab:main} is filled.}
 \end{itemize}
@@ -97,12 +97,12 @@ ISO~34504~\cite{iso34504} categorises scenarios by conditions such as road users
 \section{Methodology}
 \label{sec:method}
 \subsection{Problem formulation}
-Let $\mathcal P=\{s_i\}_{i=1}^{N}$ be a pool of unlabelled scenarios. Scenario $s_i$ has $T_i$ three-frame windows (stride one frame; $T_i$ varies from $3$ to $56$ in our pool). A selection $\mathcal S\subseteq\mathcal P$ is feasible for budget $B$ when it contains complete scenarios and
+Let $\mathcal P=\{s_i\}_{i=1}^{N}$ be a pool of unlabelled scenarios. Scenario $s_i$ has $T_i$ three-frame windows (stride one frame; $T_i$ varies from $3$ to $56$ in our pool) and therefore costs $F_i=T_i+2$ frames. A selection $\mathcal S\subseteq\mathcal P$ is feasible for budget $B$ (in frames) when it contains complete scenarios and
 \begin{equation}
-\Big|\sum_{s_i\in\mathcal S} T_i - B\Big|\;\le\;\tfrac12\max_i T_i ,
+\sum_{s_i\in\mathcal S} F_i \;\le\; B ,
 \label{eq:budget}
 \end{equation}
-i.e.\ the nearest achievable total to $B$ windows. The objective is the Risk-IoU $\riou(f_{\mathcal S})$ on held-out maps, where $f_{\mathcal S}$ is the model trained on the labels of $\mathcal S$.
+where the longest feasible ranked prefix is kept; the number of windows is reported as an auxiliary statistic. The objective is the Risk-IoU $\riou(f_{\mathcal S})$ on held-out maps, where $f_{\mathcal S}$ is the model trained on the labels of $\mathcal S$.
 
 \subsection{Risk-tube model}
 We follow the risk-tube formulation of CRTP~\cite{fu2026crtp}. The predictor takes three consecutive frames and, for every object, outputs a risk tube: the risk probability at each of $H=8$ future steps ($2.0$~s). We use the V-JEPA~2.1 ViT-B/16 encoder~\cite{assran2025vjepa2} adapted with LoRA~\cite{hu2022lora} (rank 16, on the attention projections) and a two-layer decoder over per-object queries. The loss is the per-step binary cross-entropy over valid objects; there is no explicit temporal term.
@@ -117,7 +117,7 @@ where $\mathrm{IoU}=|\hat I\cap I^*|/|\hat I\cup I^*|$, $\mathrm{TC}=1-|\mathrm{
 
 \subsection{Two-stage selection protocol}
 \label{sec:protocol}
-Following the progressive acquisition of ActiveAD~\cite{lu2024activead}, selection proceeds in rounds with budgets $B_{10}<B_{20}<B_{30}$ (10\%, 20\%, 30\% of the training windows).
+Following the progressive acquisition of ActiveAD~\cite{lu2024activead}, selection proceeds in rounds with budgets $B_{10}<B_{20}<B_{30}$ (10\%, 20\%, 30\% of the training frames).
 \emph{Stage~1} builds the initial set $\mathcal S_{10}$ without a task model. \emph{Stage~2} trains $f_{\mathcal S_{10}}$, scores the remaining pool, selects scenarios until the total reaches $B_{20}$, retrains, and repeats for $B_{30}$.
 All baselines use a shared random Stage~1 set, so differences come only from the Stage~2 criterion. Labels of unselected scenarios are never used.
 
@@ -148,10 +148,12 @@ Test (maps 10, A6, B3) & 1{,}633 & 30{,}877\\\bottomrule
 \end{table}
 
 \subsection{Budgets and protocol}
-Budgets are $10$, $20$ and $30\%$ of the training windows: $B_{10}=8{,}011$, $B_{20}=16{,}021$, $B_{30}=24{,}032$. Selection returns complete scenarios whose total is the nearest to $B$ (Eq.~\eqref{eq:budget}); the achieved total is always reported. The random Stage~1 sets are nested; for seed 0 they contain $7{,}994$, $16{,}012$ and $24{,}027$ windows ($-0.21\%$, $-0.06\%$, $-0.02\%$ from the budget).
+The selection unit is a complete scenario, which is never truncated or split (3--56 windows, mean 18.6). The budget is measured in \emph{total frames}: a scenario with $W$ three-frame windows (stride 1) costs $F=W+2$ frames, and the selected set $\mathcal S$ must satisfy $\sum_{s\in\mathcal S}F_s\le B$. The cumulative budgets are $10$, $20$ and $30\%$ of the $88{,}735$ training frames, i.e.\ $B_{10}=8{,}874$, $B_{20}=17{,}747$ and $B_{30}=26{,}620$ frames. Scenarios are taken in ranking order and the longest feasible ranked prefix is kept, so each round adds approximately $10\%$ of the frames and never exceeds the budget; the number of selected windows is reported only as an auxiliary statistic.
+
+In Stage~1 a random $10\%$ subset is sampled and a model is trained once from the pretrained encoder (\texttt{Random\_10\_s$k$}); it is the common starting point of all methods for seed $k$. In Stage~2 each method independently adds approximately $10\%$ of the frames per round ($10\%\to20\%\to30\%$), scoring the pool with the model of the preceding round. Labels of unselected scenarios are not accessed during selection.
 
 \subsection{Training and evaluation}
-Every model is trained from the pretrained encoder with 7{,}500 updates of batch size 8 and evaluated at the last checkpoint on the test maps. Because the number of updates is fixed, the models see $7.5$, $3.7$ and $2.5$ epochs of their data at 10, 20 and 30\%, and $0.75$ epoch for 100\%; comparisons across methods at the same budget are therefore compute-matched, whereas comparisons across budgets also reflect training length. Hyper-parameters of our method are tuned on the validation maps only; the test maps are used once for the final table. \todo{Number of seeds: currently one (seed 0); three planned.}
+Training is continual: each round starts from the weights of the previous round with a newly initialised optimizer and runs $7{,}500$ updates of $8$ windows, with $500$ warm-up updates followed by cosine decay, in bf16. The number of updates comes from a convergence study on the validation maps ($2{,}500$ updates were not converged; $15{,}000$ and $22{,}500$ gave no clear further gain). Validation (map~5) is used for development; the test maps are used for the final table only. Hyper-parameters of our method are tuned on validation only. We run three seeds (0, 1, 2); each seed has its own random Stage~1 set and model, training seed and Stage~2 selections, and we report the mean and the sample standard deviation over seeds. Differences below about $0.01$--$0.02$ Risk-IoU are treated as inconclusive. All machines (two GPUs on one workstation, one GPU on another) use the same code, data and sorted scenario order; minor numerical differences between GPUs are expected.
 
 \subsection{Baselines}
 \label{sec:baselines}
