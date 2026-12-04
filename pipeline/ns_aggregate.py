@@ -10,8 +10,8 @@ except ImportError:
     M = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, '..', '..', '..', 'risk-scenario-selection', 'docs')
-METH = [('random', 'Random'), ('coreset', 'Core-Set'), ('sift', 'SIFT'), ('kecor', 'KECOR'), ('vaal', 'VAAL'), ('sead', 'SEAD'), ('sead_mean', 'SEAD-mean'), ('isorand', 'ISO-Random'), ('ours', 'Ours'),
-        ('evalguided', 'Eval-Guided'), ('coreset_iso', 'Core-Set-ISO'), ('sift_iso', 'SIFT-ISO'), ('kecor_iso', 'KECOR-ISO'), ('vaal_iso', 'VAAL-ISO'), ('sead_iso', 'SEAD-ISO'), ('sead_mean_iso', 'SEAD-mean-ISO')]
+METH = [('random', 'Random'), ('coreset', 'Core-Set'), ('sift', 'ActiveFT'), ('kecor', 'KECOR'), ('vaal', 'VAAL'), ('sead', 'SEAD'), ('sead_mean', 'SEAD-mean'), ('isorand', 'ISO-Random'), ('ours', 'Ours'),
+        ('evalguided', 'Eval-Guided'), ('coreset_iso', 'Core-Set-ISO'), ('sift_iso', 'ActiveFT-ISO'), ('kecor_iso', 'KECOR-ISO'), ('vaal_iso', 'VAAL-ISO'), ('sead_iso', 'SEAD-ISO'), ('sead_mean_iso', 'SEAD-mean-ISO')]
 SEEDS = [int(x) for x in os.environ.get('NS_SEEDS', '0,1,2').split(',')]
 
 
@@ -66,9 +66,9 @@ def main():
     json.dump(out, open(os.path.join(HERE, 'out', 'newsplit', 'agg.json'), 'w'), indent=1)
     docs = os.path.join(DOCS, 'data', 'results.json')
     R = json.load(open(docs))
-    LV = {'Random': 'Original', 'Core-Set': 'Official', 'SIFT': 'Official', 'KECOR': 'Official (selector)', 'VAAL': 'Faithful adaptation', 'SEAD': 'Reconstruction',
+    LV = {'Random': 'Original', 'Core-Set': 'Official', 'ActiveFT': 'Official', 'KECOR': 'Official (selector)', 'VAAL': 'Faithful adaptation', 'SEAD': 'Reconstruction',
           'SEAD-mean': 'Reconstruction (length-normalised variant)', 'ISO-Random': 'Ours (ablation: ISO round 1, random Stage 2)', 'Ours': 'Ours (ISO round 1 + evaluation-guided Stage 2)',
-          'Eval-Guided': 'Ours (ablation: random round 1 + evaluation-guided Stage 2)', 'Core-Set-ISO': 'Official, from ISO round-1 model', 'SIFT-ISO': 'Official, from ISO round-1 model',
+          'Eval-Guided': 'Ours (ablation: random round 1 + evaluation-guided Stage 2)', 'Core-Set-ISO': 'Official, from ISO round-1 model', 'ActiveFT-ISO': 'Official, from ISO round-1 model',
           'KECOR-ISO': 'Official (selector), from ISO round-1 model', 'VAAL-ISO': 'Faithful adaptation, from ISO round-1 model', 'SEAD-ISO': 'Reconstruction, from ISO round-1 model',
           'SEAD-mean-ISO': 'Reconstruction, from ISO round-1 model'}
     R['stage2'] = [dict(method=n, level=LV[n]) for _, n in METH]

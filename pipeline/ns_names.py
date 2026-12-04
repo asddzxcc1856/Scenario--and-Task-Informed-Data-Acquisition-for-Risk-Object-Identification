@@ -48,4 +48,4 @@ def display(run):
     m = re.match(r'cv_(full)_u(\d+)$', run)
     if m:
         return 'Convergence: full set, %s updates' % format(int(m.group(2)), ',')
-    return run.replace('_', ' ')
+    return re.sub(r'^SIFT', 'ActiveFT', run).replace('_', ' ')   # run ids keep 'SIFT' (checkpoints), the paper name is ActiveFT (user 12-04)

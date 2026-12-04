@@ -52,6 +52,10 @@ def plan():
         add(id='train:' + B0, kind='train', run=B0, names=os.path.join(SEL, 'random_s%d_10.json' % sd), init=None, deps=[], prio=3, seed=sd)
         for sp in ('test', 'val'):
             add(id='eval:%s:%s' % (B0, sp), kind='eval', run=B0, split=sp, deps=['train:' + B0], prio=-1)
+      if not sd:                                     # seed 0's round-1 random model was trained before the scheduler existed: its evaluations are already done, listed so that dependencies resolve
+        for sp in ('test', 'val'):
+            add(id='eval:%s:%s' % (B0, sp), kind='eval', run=B0, split=sp, deps=[], prio=-1)
+        add(id='train:' + B0, kind='train', run=B0, names=os.path.join(SEL, 'random_s0_10.json'), init=None, deps=[], prio=2, seed=0)
       for m in METHODS + ['random']:
         r20, r30 = rid(m, 20, sd), rid(m, 30, sd)
         mid = m if m != 'random' else 'random'

@@ -49,7 +49,7 @@
    "level": "Official"
   },
   {
-   "method": "SIFT",
+   "method": "ActiveFT",
    "level": "Official"
   },
   {
@@ -70,11 +70,39 @@
   },
   {
    "method": "ISO-Random",
-   "level": "Ours (ablation: ISO Stage 1, random Stage 2)"
+   "level": "Ours (ablation: ISO round 1, random Stage 2)"
   },
   {
    "method": "Ours",
-   "level": "Ours (initial version)"
+   "level": "Ours (ISO round 1 + evaluation-guided Stage 2)"
+  },
+  {
+   "method": "Eval-Guided",
+   "level": "Ours (ablation: random round 1 + evaluation-guided Stage 2)"
+  },
+  {
+   "method": "Core-Set-ISO",
+   "level": "Official, from ISO round-1 model"
+  },
+  {
+   "method": "ActiveFT-ISO",
+   "level": "Official, from ISO round-1 model"
+  },
+  {
+   "method": "KECOR-ISO",
+   "level": "Official (selector), from ISO round-1 model"
+  },
+  {
+   "method": "VAAL-ISO",
+   "level": "Faithful adaptation, from ISO round-1 model"
+  },
+  {
+   "method": "SEAD-ISO",
+   "level": "Reconstruction, from ISO round-1 model"
+  },
+  {
+   "method": "SEAD-mean-ISO",
+   "level": "Reconstruction, from ISO round-1 model"
   }
  ],
  "seeds": [
@@ -203,7 +231,7 @@
      }
     }
    },
-   "SIFT": {
+   "ActiveFT": {
     "test": {
      "20": {
       "n": 1,
@@ -244,11 +272,12 @@
    "KECOR": {
     "test": {
      "20": {
-      "n": 2,
-      "mean": 0.3113838587851755,
-      "std": 0.0104850213882172,
+      "n": 3,
+      "mean": 0.3121160279264527,
+      "std": 0.0075217053724539,
       "values": [
        0.3187978885096699,
+       0.31358036620900714,
        0.30396982906068115
       ]
      },
@@ -263,11 +292,12 @@
     },
     "val": {
      "20": {
-      "n": 2,
-      "mean": 0.3075990044988717,
-      "std": 0.030184703751176593,
+      "n": 3,
+      "mean": 0.30748415223558756,
+      "std": 0.021344735730392438,
       "values": [
        0.28625519578830766,
+       0.30725444770901944,
        0.32894281320943564
       ]
      },
@@ -426,6 +456,216 @@
     }
    },
    "Ours": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "Eval-Guided": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "Core-Set-ISO": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "ActiveFT-ISO": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "KECOR-ISO": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "VAAL-ISO": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "SEAD-ISO": {
+    "test": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    },
+    "val": {
+     "20": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     },
+     "30": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "values": []
+     }
+    }
+   },
+   "SEAD-mean-ISO": {
     "test": {
      "20": {
       "n": 0,
@@ -656,7 +896,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "coverage": {
         "n": 1,
@@ -745,47 +985,52 @@
      "KECOR": {
       "20": {
        "coverage": {
-        "n": 2,
-        "mean": 0.21336413586413586,
-        "std": 0.01518753292396476,
+        "n": 3,
+        "mean": 0.22166789704460935,
+        "std": 0.017949594072994342,
         "values": [
          0.2241033433841653,
+         0.2382754194055564,
          0.20262492834410642
         ]
        },
        "tv": {
-        "n": 2,
-        "mean": 1.790772138820084,
-        "std": 0.061390923931707635,
+        "n": 3,
+        "mean": 1.8071213958542724,
+        "std": 0.05182969599857065,
         "values": [
          1.747362200204666,
+         1.8398199099226498,
          1.834182077435502
         ]
        },
        "tc": {
-        "n": 2,
-        "mean": 0.8873761238218185,
-        "std": 0.00047606493547995793,
+        "n": 3,
+        "mean": 0.8872763517920075,
+        "std": 0.0003783943514307119,
         "values": [
          0.8877127525659816,
+         0.8870768077323852,
          0.8870394950776556
         ]
        },
        "ba": {
-        "n": 2,
-        "mean": 0.5131385560231214,
-        "std": 0.0021849145535327245,
+        "n": 3,
+        "mean": 0.5110039897658923,
+        "std": 0.004006999516174493,
         "values": [
          0.5115935881260052,
+         0.5067348572514341,
          0.5146835239202375
         ]
        },
        "riou": {
-        "n": 2,
-        "mean": 0.2519482296436742,
-        "std": 0.0006652667478669847,
+        "n": 3,
+        "mean": 0.24792345968741236,
+        "std": 0.006986959963059209,
         "values": [
          0.25241864427238886,
+         0.2398739197748887,
          0.2514778150149595
         ]
        }
@@ -1222,6 +1467,468 @@
         "values": []
        }
       }
+     },
+     "Eval-Guided": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
      }
     },
     "interactive": {
@@ -1422,7 +2129,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "coverage": {
         "n": 1,
@@ -1511,47 +2218,52 @@
      "KECOR": {
       "20": {
        "coverage": {
-        "n": 2,
-        "mean": 0.18358448498506189,
-        "std": 0.019508779513886878,
+        "n": 3,
+        "mean": 0.1940706161740955,
+        "std": 0.02280730323825231,
         "values": [
          0.1973792752720045,
+         0.21504287855216261,
          0.16978969469811928
         ]
        },
        "tv": {
-        "n": 2,
-        "mean": 2.6607980034709664,
-        "std": 0.0468182578833633,
+        "n": 3,
+        "mean": 2.677269088455352,
+        "std": 0.04370199717753268,
         "values": [
          2.6939035111036334,
+         2.7102112584241222,
          2.6276924958383
         ]
        },
        "tc": {
-        "n": 2,
-        "mean": 0.8917267098334678,
-        "std": 0.000685326447088397,
+        "n": 3,
+        "mean": 0.8923991790966608,
+        "std": 0.0012615390994166382,
         "values": [
          0.8912421108554052,
+         0.8937441176230465,
          0.8922113088115305
         ]
        },
        "ba": {
-        "n": 2,
-        "mean": 0.5063350620736466,
-        "std": 0.010777338948440168,
+        "n": 3,
+        "mean": 0.5116963622220364,
+        "std": 0.012012748863110226,
         "values": [
          0.5139557915272346,
+         0.522418962518816,
          0.4987143326200587
         ]
        },
        "riou": {
-        "n": 2,
-        "mean": 0.2982477376028223,
-        "std": 0.015597134946878862,
+        "n": 3,
+        "mean": 0.30501918120465293,
+        "std": 0.016099461315022098,
         "values": [
          0.30927657749084203,
+         0.31856206840831414,
          0.2872188977148026
         ]
        }
@@ -1988,6 +2700,468 @@
         "values": []
        }
       }
+     },
+     "Eval-Guided": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
      }
     },
     "obstacle": {
@@ -2188,7 +3362,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "coverage": {
         "n": 1,
@@ -2277,47 +3451,52 @@
      "KECOR": {
       "20": {
        "coverage": {
-        "n": 2,
-        "mean": 0.32498334764345604,
-        "std": 0.031488900639224944,
+        "n": 3,
+        "mean": 0.3190419011660827,
+        "std": 0.024529121273783268,
         "values": [
          0.3472493628175614,
+         0.307159008211336,
          0.3027173324693507
         ]
        },
        "tv": {
-        "n": 2,
-        "mean": 3.2639212773348474,
-        "std": 0.16886988513288212,
+        "n": 3,
+        "mean": 3.253503468792532,
+        "std": 0.12076469375139998,
         "values": [
          3.383330318250502,
+         3.2326678517079013,
          3.1445122364191933
         ]
        },
        "tc": {
-        "n": 2,
-        "mean": 0.9266338474604849,
-        "std": 0.0012869452746481595,
+        "n": 3,
+        "mean": 0.927051977103383,
+        "std": 0.0011630181704426767,
         "values": [
          0.9275438551912046,
+         0.9278882363891792,
          0.9257238397297652
         ]
        },
        "ba": {
-        "n": 2,
-        "mean": 0.6026213821155811,
-        "std": 0.009092758435630458,
+        "n": 3,
+        "mean": 0.599939730780858,
+        "std": 0.007931764597328278,
         "values": [
          0.6090509332651066,
+         0.594576428111412,
          0.5961918309660557
         ]
        },
        "riou": {
-        "n": 2,
-        "mean": 0.40586875945343837,
-        "std": 0.014761767671418834,
+        "n": 3,
+        "mean": 0.4031278010062835,
+        "std": 0.011467059432110842,
         "values": [
          0.416306905476199,
+         0.3976458841119737,
          0.39543061343067776
         ]
        }
@@ -2754,6 +3933,468 @@
         "values": []
        }
       }
+     },
+     "Eval-Guided": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
      }
     },
     "non-interactive": {
@@ -2806,7 +4447,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "tv": {
         "n": 1,
@@ -2936,6 +4577,132 @@
       }
      },
      "Ours": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Eval-Guided": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
       "20": {
        "tv": {
         "n": 0,
@@ -3154,7 +4921,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "coverage": {
         "n": 1,
@@ -3243,47 +5010,52 @@
      "KECOR": {
       "20": {
        "coverage": {
-        "n": 2,
-        "mean": 0.16385047565603122,
-        "std": 0.06264933692231202,
+        "n": 3,
+        "mean": 0.1453294355527471,
+        "std": 0.054695123072583535,
         "values": [
          0.11955070468142365,
+         0.10828735534617887,
          0.2081502466306388
         ]
        },
        "tv": {
-        "n": 2,
-        "mean": 1.5451086888178391,
-        "std": 0.38765379167761527,
+        "n": 3,
+        "mean": 1.4846843919011674,
+        "std": 0.2934127094633739,
         "values": [
          1.2709960639699203,
+         1.3638357980678242,
          1.8192213136657582
         ]
        },
        "tc": {
-        "n": 2,
-        "mean": 0.8770524399434299,
-        "std": 0.00664723656087439,
+        "n": 3,
+        "mean": 0.8745792686696827,
+        "std": 0.0063594500859724705,
         "values": [
          0.8723521338950844,
+         0.8696329261221887,
          0.8817527459917752
         ]
        },
        "ba": {
-        "n": 2,
-        "mean": 0.43337832816043687,
-        "std": 0.0009408503068918227,
+        "n": 3,
+        "mean": 0.422461260106179,
+        "std": 0.01892061638408962,
         "values": [
          0.43404360979252155,
+         0.40062712399766337,
          0.43271304652835224
         ]
        },
        "riou": {
-        "n": 2,
-        "mean": 0.13969395438998083,
-        "std": 0.01503696224492208,
+        "n": 3,
+        "mean": 0.12462123679497872,
+        "std": 0.028188926263227283,
         "values": [
          0.12906121641815033,
+         0.09447580160497449,
          0.15032669236181131
         ]
        }
@@ -3720,6 +5492,468 @@
         "values": []
        }
       }
+     },
+     "Eval-Guided": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
      }
     },
     "interactive": {
@@ -3920,7 +6154,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "coverage": {
         "n": 1,
@@ -4009,47 +6243,52 @@
      "KECOR": {
       "20": {
        "coverage": {
-        "n": 2,
-        "mean": 0.29236846224277824,
-        "std": 0.04501914389071311,
+        "n": 3,
+        "mean": 0.3021554069325687,
+        "std": 0.03606541996718491,
         "values": [
          0.26053512031444204,
+         0.32172929631214964,
          0.3242018041711144
         ]
        },
        "tv": {
-        "n": 2,
-        "mean": 3.396763460149728,
-        "std": 0.16799306324315527,
+        "n": 3,
+        "mean": 3.441576663423989,
+        "std": 0.14189962724408386,
         "values": [
          3.2779744259381927,
+         3.5312030699725097,
          3.515552494361264
         ]
        },
        "tc": {
-        "n": 2,
-        "mean": 0.9190779144584122,
-        "std": 0.006305875041011764,
+        "n": 3,
+        "mean": 0.9169564434447531,
+        "std": 0.005777884370755034,
         "values": [
          0.9146189874555978,
+         0.9127135014174348,
          0.9235368414612266
         ]
        },
        "ba": {
-        "n": 2,
-        "mean": 0.5588277868479027,
-        "std": 0.02914105068657283,
+        "n": 3,
+        "mean": 0.5663931179590568,
+        "std": 0.02441931862323138,
         "values": [
          0.5382219522965261,
+         0.5815237801813652,
          0.5794336213992792
         ]
        },
        "riou": {
-        "n": 2,
-        "mean": 0.3726182002260812,
-        "std": 0.04016936799192584,
+        "n": 3,
+        "mean": 0.38049031258273364,
+        "std": 0.03150713445082963,
         "values": [
          0.3442141677230126,
+         0.39623453729603836,
          0.40102223272914983
         ]
        }
@@ -4486,6 +6725,468 @@
         "values": []
        }
       }
+     },
+     "Eval-Guided": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
      }
     },
     "obstacle": {
@@ -4686,7 +7387,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "coverage": {
         "n": 1,
@@ -4775,47 +7476,52 @@
      "KECOR": {
       "20": {
        "coverage": {
-        "n": 2,
-        "mean": 0.43583044374279034,
-        "std": 0.02690082817223033,
+        "n": 3,
+        "mean": 0.4509959586019326,
+        "std": 0.03243155563651747,
         "values": [
          0.41680868572267216,
+         0.48132698832021725,
          0.4548522017629085
         ]
        },
        "tv": {
-        "n": 2,
-        "mean": 3.3960168547107816,
-        "std": 0.1100480552957611,
+        "n": 3,
+        "mean": 3.5101949893272715,
+        "std": 0.21252112015207636,
         "values": [
          3.318201128554757,
+         3.738551258560251,
          3.4738325808668065
         ]
        },
        "tc": {
-        "n": 2,
-        "mean": 0.9031009576546991,
-        "std": 0.007441967695770206,
+        "n": 3,
+        "mean": 0.9076721252413472,
+        "std": 0.009506742917956152,
         "values": [
          0.8978386918316488,
+         0.9168144604146433,
          0.9083632234777494
         ]
        },
        "ba": {
-        "n": 2,
-        "mean": 0.645211653979749,
-        "std": 0.029730174704976735,
+        "n": 3,
+        "mean": 0.6490709830665096,
+        "std": 0.02205957631039106,
         "values": [
          0.6241892458399992,
+         0.6567896412400306,
          0.6662340621194989
         ]
        },
        "riou": {
-        "n": 2,
-        "mean": 0.41521844315326234,
-        "std": 0.03224858699267899,
+        "n": 3,
+        "mean": 0.4206172576220006,
+        "std": 0.024646039732901602,
         "values": [
          0.39241524860705473,
+         0.4314148865594771,
          0.43802163769946995
         ]
        }
@@ -5252,6 +7958,468 @@
         "values": []
        }
       }
+     },
+     "Eval-Guided": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
+      "20": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "coverage": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "tc": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "ba": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       },
+       "riou": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
      }
     },
     "non-interactive": {
@@ -5304,7 +8472,7 @@
        }
       }
      },
-     "SIFT": {
+     "ActiveFT": {
       "20": {
        "tv": {
         "n": 1,
@@ -5434,6 +8602,132 @@
       }
      },
      "Ours": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Eval-Guided": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "Core-Set-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "ActiveFT-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "KECOR-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "VAAL-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-ISO": {
+      "20": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      },
+      "30": {
+       "tv": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "values": []
+       }
+      }
+     },
+     "SEAD-mean-ISO": {
       "20": {
        "tv": {
         "n": 0,

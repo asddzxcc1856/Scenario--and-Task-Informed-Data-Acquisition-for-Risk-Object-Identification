@@ -86,7 +86,7 @@ These criteria depend on classes, LiDAR or a planner, so applying them to a came
 
 \subsection{Task-agnostic selection and foundation-model embeddings}
 Core-Set~\cite{sener2018coreset} selects a k-centre cover of the feature space, and VAAL~\cite{sinha2019vaal} trains a variational auto-encoder and a latent discriminator to pick samples that look unlabelled.
-Recent work selects subsets with foundation-model embeddings: SIFT~\cite{huebotter2025sift} greedily maximises information gain under a kernel, and a driving-dataset study~\cite{keser2025subset} fine-tunes a vision foundation model contrastively and clusters the embeddings.
+Recent work selects subsets with foundation-model embeddings: ActiveFT~\cite{huebotter2025sift} (the SIFT algorithm of the activeft library) greedily maximises information gain under a kernel, and a driving-dataset study~\cite{keser2025subset} fine-tunes a vision foundation model contrastively and clusters the embeddings.
 
 \subsection{Risk identification and scenario taxonomies}
 RiskBench~\cite{kung2024riskbench} defines risk-object identification on CARLA scenarios of four interaction types. CRTP~\cite{fu2026crtp} models the uncertainty of risk jointly over space and time as a risk tube and calibrates it with conformal prediction, which is the output representation we use.
@@ -165,7 +165,7 @@ Table~\ref{tab:baselines} lists the baselines and the implementation status of e
 \toprule Method & Selection mechanism & Implementation status & Adaptations\\\midrule
 Random & Uniform random sampling over scenarios & Original & None\\
 Core-Set~\cite{sener2018coreset} & Greedy k-centre selection on embedding distances & Official & NumPy~2 compatibility fix (one print statement); see Notes\\
-SIFT~\cite{huebotter2025sift} & Greedy variance reduction with a kernel & Official & Applied to the unlabelled pool only; see Notes\\
+ActiveFT~\cite{huebotter2025sift} & Greedy variance reduction with a kernel & Official & Applied to the unlabelled pool only; see Notes\\
 KECOR~\cite{luo2023kecor} & Greedy maximum-determinant selection with the NTK of a proxy network & Official (selector) & Proxy network regresses the model's own risk outputs\\
 VAAL~\cite{sinha2019vaal} & Discriminator-based selection on VAE latents & Faithful adaptation & Frame-level inputs; scenario score is the mean over its frames; see Notes\\
 SEAD~\cite{jiang2025sead} & Earth mover's distance between consecutive scene embeddings & Reconstruction & Object-level decoder queries and scene-level encoder tokens; see Notes\\
@@ -187,7 +187,7 @@ ActiveAD~\cite{lu2024activead} is not used as a baseline because its criteria (e
 Method & 10\% & 20\% & 30\% & 10\% & 20\% & 30\% & \\\midrule
 Random & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
 Core-Set & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-SIFT & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
+ActiveFT & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
 KECOR & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
 VAAL & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
 SEAD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
@@ -232,7 +232,7 @@ We proposed a budget-fair two-stage protocol for selecting complete scenarios fo
 \begin{itemize}
 \item \textbf{Single backbone and simulator.} All experiments use one risk-tube model on CARLA scenarios; conclusions may not transfer to real driving data or other backbones.
 \item \textbf{Seeds.} The first results use one seed; selection methods such as KECOR are sensitive to the seed, so rankings need several seeds.
-\item \textbf{Adapted baselines.} Only Core-Set, SIFT and the KECOR selector run official code. VAAL is adapted to frames, and SEAD and subset selection are reconstructions with choices the papers do not state. Results for them show the behaviour of our port, not necessarily of the original systems.
+\item \textbf{Adapted baselines.} Only Core-Set, ActiveFT and the KECOR selector run official code. VAAL is adapted to frames, and SEAD and subset selection are reconstructions with choices the papers do not state. Results for them show the behaviour of our port, not necessarily of the original systems.
 \item \textbf{Fixed training updates.} Models at different budgets see different numbers of epochs, and the full-data model sees less than one epoch.
 \item \textbf{Dataset count.} Our copy has 7{,}217 scenarios against 6{,}916 reported by the authors, and 184 training scenarios have no derived labels.
 \item \textbf{Composition labels.} Pedestrian behaviour labels in our ISO tags are affected by a missing speed field (pedestrians are tagged as static), which changes the behaviour dimension of the composition. \todo{Fix and re-run before using compositions in the final method.}
