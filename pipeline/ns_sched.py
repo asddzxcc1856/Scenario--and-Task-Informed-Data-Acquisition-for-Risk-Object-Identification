@@ -43,6 +43,8 @@ def plan():
     T = {}
 
     def add(**t):
+        if t.get('kind') == 'train':                   # seed-major order: all runs of seed 0 first, then seed 1, ...
+            t['prio'] = t['prio'] + 10 * t.get('seed', 0)
         T[t['id']] = t
     for sd in SEEDS:
       B0 = base(sd)
@@ -81,6 +83,22 @@ def plan():
               for sp in ('test', 'val'):
                   add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=-1)
               prev_run, prev_set = r, os.path.join(SEL, '%s_s%d_%d.json' % (m, sd, p))
+      # ---- full grid (user 12-04): from round 2 every selector, and our evaluation-guided Stage 2, continues from BOTH round-1 models (random and ISO composition)
+      def chain(mkey, B0, set0, kind):
+          prev_run, prev_set = B0, set0
+          for p in (20, 30):
+              r = rid(mkey, p, sd)
+              dep = {'feat': ['extract:' + prev_run], 'eval': ['eval:%s:val' % prev_run]}[kind]
+              if kind == 'feat':
+                  add(id='extract:' + prev_run, kind='extract', run=prev_run, deps=['train:' + prev_run], prio=0, seed=sd)
+              add(id='select:%s:%d:s%d' % (mkey, p, sd), kind='select', method=mkey, p=p, prev_run=prev_run, prev_set=prev_set, deps=dep, prio=0, seed=sd)
+              add(id='train:' + r, kind='train', run=r, names=os.path.join(SEL, '%s_s%d_%d.json' % (mkey, sd, p)), init=prev_run, deps=['select:%s:%d:s%d' % (mkey, p, sd)], prio=2, seed=sd)
+              for sp in ('test', 'val'):
+                  add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=-1)
+              prev_run, prev_set = r, os.path.join(SEL, '%s_s%d_%d.json' % (mkey, sd, p))
+      chain('evalguided', B0, os.path.join(SEL, 'random_s%d_10.json' % sd), 'eval')
+      for m in METHODS:
+          chain(m + '_iso', I0, os.path.join(SEL, 'ours_s%d_10.json' % sd), 'feat')
     return T
 
 

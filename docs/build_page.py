@@ -29,15 +29,15 @@ def ms(s, d=3):
 
 
 nseed = len(AG['seeds']) if AG else 0
-res = '<section><h2>Stage 1: shared initial set</h2><p>One random 10%% of the training frames per seed, identical for every method of that seed, trained once from the pretrained encoder. All Stage-2 runs of the seed start from this model. Entries are mean &plusmn; sample standard deviation over finished seeds (n = number of seeds finished, target %d).</p>' % nseed
-res += '<div class="tw"><table><thead><tr><th>Model</th><th>Risk-IoU (test)</th><th>Risk-IoU (validation)</th></tr></thead><tbody><tr><td>Random 10%%</td>%s%s</tr></tbody></table></div></section>' % (ms(AG['stage1']['test']), ms(AG['stage1']['val']))
+res = '<section><h2>Stage 1: first round (10%% of the frames)</h2><p>The first round compares two ways of choosing the initial 10%%: <b>random</b> selection and <b>scenario-condition composition</b> selection (ISO 34504 compositions of risk-object type, behaviour and junction, equal share per composition). Each is trained once from the pretrained encoder for every seed. The Stage-2 runs of the baselines start from the random model, those of our method from the composition model. Entries are mean &plusmn; sample standard deviation over finished seeds (n = seeds finished, target %d).</p>' % nseed
+res += '<div class="tw"><table><thead><tr><th>First-round selection</th><th>Risk-IoU (test)</th><th>Risk-IoU (validation)</th></tr></thead><tbody><tr><td>Random 10%%</td>%s%s</tr><tr class="ours"><td>ISO composition 10%%</td>%s%s</tr></tbody></table></div></section>' % (ms(AG['stage1']['test']), ms(AG['stage1']['val']), ms(AG['stage1_iso']['test']), ms(AG['stage1_iso']['val']))
 res += '<section><h2>Stage 2: method-specific acquisition (all scenario types)</h2><p>From the Stage-1 model each method selects the next 10% of the frames (round 1, 20% in total) and trains continually, then selects another 10% with the new model (round 2, 30% in total).</p>'
 res += '<div class="tw"><table><thead><tr><th rowspan="2">Method</th><th rowspan="2">Implementation status</th><th colspan="2">Test</th><th colspan="2">Validation</th></tr><tr><th>20%</th><th>30%</th><th>20%</th><th>30%</th></tr></thead><tbody>'
 for r in R['stage2']:
     n = r['method']
-    res += '<tr><td>%s</td><td>%s</td>%s%s%s%s</tr>' % (html.escape(n), html.escape(r['level']), ms(AG['stage2'][n]['test']['20']), ms(AG['stage2'][n]['test']['30']), ms(AG['stage2'][n]['val']['20']), ms(AG['stage2'][n]['val']['30']))
+    res += '<tr%s><td>%s</td><td>%s</td>%s%s%s%s</tr>' % (' class="ours"' if r['level'].startswith('Ours') else '', html.escape(n), html.escape(r['level']), ms(AG['stage2'][n]['test']['20']), ms(AG['stage2'][n]['test']['30']), ms(AG['stage2'][n]['val']['20']), ms(AG['stage2'][n]['val']['30']))
 for r in R['rows']:
-    res += '<tr class="%s"><td>%s</td><td>%s</td><td colspan="4"><span class="pend">pending</span></td></tr>' % ('ours' if r['level'] == 'Ours' else 'ref', html.escape(r['method']), html.escape(r['level']))
+    res += '<tr class="%s"><td>%s</td><td>%s</td><td colspan="4"><span class="pend">pending</span></td></tr>' % ('ours' if r['level'].startswith('Ours') else 'ref', html.escape(r['method']), html.escape(r['level']))
 res += '</tbody></table></div>'
 for sp in ('test', 'val'):
     if os.path.exists(os.path.join(H, 'assets', 'bars_%s.png' % sp)):
@@ -48,10 +48,10 @@ for key, name in TY:
     mets = [('tv', 'False-alarm TV &darr;')] if key == 'non-interactive' else MN
     n1 = AG['stage1_types']['test'][key]
     res += '<h3>%s</h3><div class="tw"><table><thead><tr><th rowspan="2">Method</th>%s</tr><tr>%s</tr></thead><tbody>' % (name, ''.join('<th colspan="2">%s</th>' % m[1] for m in mets), ''.join('<th>20%</th><th>30%</th>' for _ in mets))
-    res += '<tr class="ref"><td>Stage 1 (random 10%%)</td>%s</tr>' % ''.join('<td colspan="2" style="text-align:center">%s</td>' % re.sub(r'^<td[^>]*>|</td>$', '', ms(n1[m[0]])) for m in mets)
+    res += '<tr class="ref"><td>Round 1: Random 10%%</td>%s</tr><tr class="ref"><td>Round 1: ISO composition 10%%</td>%s</tr>' % (''.join('<td colspan="2" style="text-align:center">%s</td>' % re.sub(r'^<td[^>]*>|</td>$', '', ms(n1[m[0]])) for m in mets), ''.join('<td colspan="2" style="text-align:center">%s</td>' % re.sub(r'^<td[^>]*>|</td>$', '', ms(AG['stage1_iso_types']['test'][key][m[0]])) for m in mets))
     for r in R['stage2']:
         t = AG['types']['test'][key][r['method']]
-        res += '<tr><td>%s</td>%s</tr>' % (html.escape(r['method']), ''.join(ms(t['20'][m[0]]) + ms(t['30'][m[0]]) for m in mets))
+        res += '<tr%s><td>%s</td>%s</tr>' % (' class="ours"' if r['level'].startswith('Ours') else '', html.escape(r['method']), ''.join(ms(t['20'][m[0]]) + ms(t['30'][m[0]]) for m in mets))
     res += '</tbody></table></div>'
 res += '<p class="todo" style="font-size:14px">Subset Selection is not yet run. Our method is not yet evaluated.</p></section>'
 page = open(os.path.join(H, 'template.html')).read()

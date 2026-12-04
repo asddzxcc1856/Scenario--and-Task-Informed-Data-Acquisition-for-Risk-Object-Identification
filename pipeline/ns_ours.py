@@ -81,7 +81,7 @@ def select(method, p, prev_run, prev_set, seed=0, device=None):
     prev = json.load(open(prev_set))
     rng = np.random.RandomState(1000 * seed + p)
     B = BU.BUDGET_F[p]
-    if method == 'ours':
+    if method in ('ours', 'evalguided'):
         W = weakness(prev_run)
     else:                                                        # isorand: random continuation of the ISO-initialised set
         W = None

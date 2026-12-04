@@ -10,7 +10,8 @@ except ImportError:
     M = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, '..', '..', '..', 'risk-scenario-selection', 'docs')
-METH = [('random', 'Random'), ('coreset', 'Core-Set'), ('sift', 'SIFT'), ('kecor', 'KECOR'), ('vaal', 'VAAL'), ('sead', 'SEAD'), ('sead_mean', 'SEAD-mean')]
+METH = [('random', 'Random'), ('coreset', 'Core-Set'), ('sift', 'SIFT'), ('kecor', 'KECOR'), ('vaal', 'VAAL'), ('sead', 'SEAD'), ('sead_mean', 'SEAD-mean'), ('isorand', 'ISO-Random'), ('ours', 'Ours'),
+        ('evalguided', 'Eval-Guided'), ('coreset_iso', 'Core-Set-ISO'), ('sift_iso', 'SIFT-ISO'), ('kecor_iso', 'KECOR-ISO'), ('vaal_iso', 'VAAL-ISO'), ('sead_iso', 'SEAD-ISO'), ('sead_mean_iso', 'SEAD-mean-ISO')]
 SEEDS = [int(x) for x in os.environ.get('NS_SEEDS', '0,1,2').split(',')]
 
 
@@ -59,10 +60,19 @@ def main():
                     runs = [full(NM.run_id(m, p, s), sp) for s in SEEDS]
                     for met in (['tv'] if ty == 'non-interactive' else MET):
                         out['types'].setdefault(sp, {}).setdefault(ty, {}).setdefault(name, {}).setdefault(str(p), {})[met] = stat([r['types'][ty][met] for r in runs if r and ty in r.get('types', {})])
+    out['stage1_iso'] = {sp: stat([get(NM.run_id('ours', 10, s), sp) for s in SEEDS]) for sp in ('test', 'val')}
+    out['stage1_iso_types'] = {sp: {ty: {met: stat([r['types'][ty][met] for r in [full(NM.run_id('ours', 10, s), sp) for s in SEEDS] if r and ty in r.get('types', {})]) for met in (['tv'] if ty == 'non-interactive' else MET)} for ty in TYPES} for sp in ('test', 'val')}
     out['stage1_types'] = {sp: {ty: {met: stat([r['types'][ty][met] for r in [full('ns_rand10_s0' if s == 0 else NM.run_id('random', 10, s), sp) for s in SEEDS] if r and ty in r.get('types', {})]) for met in (['tv'] if ty == 'non-interactive' else MET)} for ty in TYPES} for sp in ('test', 'val')}
     json.dump(out, open(os.path.join(HERE, 'out', 'newsplit', 'agg.json'), 'w'), indent=1)
     docs = os.path.join(DOCS, 'data', 'results.json')
     R = json.load(open(docs))
+    LV = {'Random': 'Original', 'Core-Set': 'Official', 'SIFT': 'Official', 'KECOR': 'Official (selector)', 'VAAL': 'Faithful adaptation', 'SEAD': 'Reconstruction',
+          'SEAD-mean': 'Reconstruction (length-normalised variant)', 'ISO-Random': 'Ours (ablation: ISO round 1, random Stage 2)', 'Ours': 'Ours (ISO round 1 + evaluation-guided Stage 2)',
+          'Eval-Guided': 'Ours (ablation: random round 1 + evaluation-guided Stage 2)', 'Core-Set-ISO': 'Official, from ISO round-1 model', 'SIFT-ISO': 'Official, from ISO round-1 model',
+          'KECOR-ISO': 'Official (selector), from ISO round-1 model', 'VAAL-ISO': 'Faithful adaptation, from ISO round-1 model', 'SEAD-ISO': 'Reconstruction, from ISO round-1 model',
+          'SEAD-mean-ISO': 'Reconstruction, from ISO round-1 model'}
+    R['stage2'] = [dict(method=n, level=LV[n]) for _, n in METH]
+    R['rows'] = [r for r in R.get('rows', []) if r['method'].startswith('Full')]
     R.update(updated=time.strftime('%Y-%m-%d'), seeds=SEEDS, agg=out)
     json.dump(R, open(docs, 'w'), indent=1)
     return out

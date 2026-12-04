@@ -75,9 +75,11 @@ def _order(method, S, labeled, n, seed, device):
 
 
 def select(method, p, prev_run, prev_set, seed=0, device='cuda:0'):
-    if method in ('ours', 'isorand'):
+    if method in ('ours', 'isorand', 'evalguided'):
         import ns_ours
         return ns_ours.select(method, p, prev_run, prev_set, seed)
+    key = method                                   # '<m>_iso' = the same selector on the ISO-initialised model; files keep the full key
+    method = method[:-4] if method.endswith('_iso') else method
     prev = json.load(open(prev_set))
     lab = np.array(sorted(IDX[n] for n in prev))
     B = BU.BUDGET_F[p]
@@ -106,9 +108,9 @@ def select(method, p, prev_run, prev_set, seed=0, device='cuda:0'):
     names = BU.prefix_leq([TRAIN[i] for i in order], B, start=prev)
     assert set(prev) <= set(names) and len(names) == len(set(names))
     os.makedirs(SEL, exist_ok=True)
-    f = os.path.join(SEL, '%s_s%d_%d.json' % (method, seed, p))
+    f = os.path.join(SEL, '%s_s%d_%d.json' % (key, seed, p))
     json.dump(sorted(names), open(f, 'w'))
-    info = dict(method=method, seed=seed, p=p, budget_frames=B, frames=BU.frames(names), under_pct=100.0 * (B - BU.frames(names)) / B, windows=BU.win(names), scenarios=len(names), added=len(names) - len(prev),
+    info = dict(method=key, seed=seed, p=p, budget_frames=B, frames=BU.frames(names), under_pct=100.0 * (B - BU.frames(names)) / B, windows=BU.win(names), scenarios=len(names), added=len(names) - len(prev),
                 prev_run=prev_run, seconds=round(time.time() - t0, 1))
     json.dump(info, open(f.replace('.json', '.info.json'), 'w'), indent=1)
     print(json.dumps(info))
