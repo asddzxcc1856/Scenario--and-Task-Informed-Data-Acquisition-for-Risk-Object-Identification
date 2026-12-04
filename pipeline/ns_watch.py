@@ -55,7 +55,7 @@ while True:
         st = status(); T = st['tasks']
         left = [t for t in T if not t['done'] and t.get('fails', 0) < 2]
         if left and not alive():
-            subprocess.Popen('NS_SEEDS=0,1,2,3,4 NS_UPDATES=7500 NS_CP14_MAX=6 NS_CP14_PENDING_MAX=3 setsid nohup %s ns_sched.py run >> %s/sched.out 2>&1 < /dev/null &' % (PY, SCH), shell=True, cwd=HERE)
+            subprocess.Popen('NS_SEEDS=0,1,2,3,4 NS_UPDATES=7500 NS_CP14_MAX=6 setsid nohup %s ns_sched.py run >> %s/sched.out 2>&1 < /dev/null &' % (PY, SCH), shell=True, cwd=HERE)
             print('WARN scheduler was not running, restarted it (%d tasks left)' % len(left), flush=True)
         for l in open(SCH + '/sched.log').read().splitlines():
             if 'FAILED' in l and l not in seen_fail:

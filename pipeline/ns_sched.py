@@ -49,7 +49,7 @@ def plan():
       if sd:                                     # seeds > 0: own random stage-1 set and model (seed 0 was trained before the scheduler existed)
         add(id='train:' + B0, kind='train', run=B0, names=os.path.join(SEL, 'random_s%d_10.json' % sd), init=None, deps=[], prio=3, seed=sd)
         for sp in ('test', 'val'):
-            add(id='eval:%s:%s' % (B0, sp), kind='eval', run=B0, split=sp, deps=['train:' + B0], prio=1)
+            add(id='eval:%s:%s' % (B0, sp), kind='eval', run=B0, split=sp, deps=['train:' + B0], prio=-1)
       for m in METHODS + ['random']:
         r20, r30 = rid(m, 20, sd), rid(m, 30, sd)
         mid = m if m != 'random' else 'random'
@@ -59,13 +59,28 @@ def plan():
             deps=['select:%s:30:s%d' % (m, sd)] if m != 'random' else ['train:' + r20], prio=2, seed=sd)
         for r in (r20, r30):
             for sp in ('test', 'val'):
-                add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=1)
+                add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=-1)
         if m != 'random':
             if sd:                               # seed 0's 20% sets exist already; other seeds select 20% from their own stage-1 model
                 add(id='extract:' + B0, kind='extract', run=B0, deps=['train:' + B0], prio=0)
                 add(id='select:%s:20:s%d' % (m, sd), kind='select', method=m, p=20, prev_run=B0, prev_set=os.path.join(SEL, 'random_s%d_10.json' % sd), deps=['extract:' + B0], prio=0, seed=sd)
             add(id='extract:' + r20, kind='extract', run=r20, deps=['train:' + r20], prio=0)
             add(id='select:%s:30:s%d' % (m, sd), kind='select', method=m, p=30, prev_run=r20, prev_set=os.path.join(SEL, '%s_s%d_20.json' % (m, sd)), deps=['extract:' + r20], prio=0, seed=sd)
+      # ---- proposed method (initial version) and its ablation: shared ISO-initialised Stage-1 model, then 20% and 30%
+      I0 = NM.run_id('ours', 10, sd)
+      add(id='train:' + I0, kind='train', run=I0, names=os.path.join(SEL, 'ours_s%d_10.json' % sd), init=None, deps=[], prio=2, seed=sd)
+      for sp in ('test', 'val'):
+          add(id='eval:%s:%s' % (I0, sp), kind='eval', run=I0, split=sp, deps=['train:' + I0], prio=-1)
+      for m in ('ours', 'isorand'):
+          prev_run, prev_set = I0, os.path.join(SEL, 'ours_s%d_10.json' % sd)
+          for p in (20, 30):
+              r = rid(m, p, sd)
+              add(id='select:%s:%d:s%d' % (m, p, sd), kind='select', method=m, p=p, prev_run=prev_run, prev_set=prev_set,
+                  deps=['eval:%s:val' % prev_run] if m == 'ours' else ['train:' + prev_run], prio=0, seed=sd)
+              add(id='train:' + r, kind='train', run=r, names=os.path.join(SEL, '%s_s%d_%d.json' % (m, sd, p)), init=prev_run, deps=['select:%s:%d:s%d' % (m, p, sd)], prio=2, seed=sd)
+              for sp in ('test', 'val'):
+                  add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=-1)
+              prev_run, prev_set = r, os.path.join(SEL, '%s_s%d_%d.json' % (m, sd, p))
     return T
 
 
@@ -85,6 +100,10 @@ def done(t):
 def gpu_free():
     out = subprocess.run(['nvidia-smi', '--query-gpu=index,memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout
     return {int(l.split(',')[0]): int(l.split(',')[1]) < 800 for l in out.strip().splitlines()}
+
+
+class HpcDown(RuntimeError):
+    pass
 
 
 class Sched:
@@ -141,23 +160,42 @@ class Sched:
         self.pulled(t)
 
     @staticmethod
-    def hpc(fn, *args):
-        r = subprocess.run(['/usr/bin/python3', os.path.join(HERE, 'ns_hpc.py'), fn, json.dumps(args)], capture_output=True, text=True, timeout=900)
-        if r.returncode:
-            raise RuntimeError('hpc %s failed: %s' % (fn, (r.stderr or r.stdout)[-300:]))
-        return json.loads(r.stdout.strip().splitlines()[-1])
+    def hpc(fn, *args, tries=6):
+        err = ''
+        for k in range(tries):                       # the login node sometimes times out: retry with growing pauses before giving up
+            try:
+                r = subprocess.run(['/usr/bin/python3', os.path.join(HERE, 'ns_hpc.py'), fn, json.dumps(args)], capture_output=True, text=True, timeout=900)
+            except subprocess.TimeoutExpired:
+                err = 'timeout'; continue
+            if not r.returncode:
+                return json.loads(r.stdout.strip().splitlines()[-1])
+            err = (r.stderr or r.stdout)[-300:]
+            time.sleep(30 * (k + 1))
+        raise HpcDown('hpc %s failed after %d tries: %s' % (fn, tries, err))
 
     def exec_cp14(self, t):
         names = json.load(open(t['names']))
         job = dict(run=t['run'], names=names, updates=UPD, init_from=t['init'], eval=None, seed=t.get('seed', 0))
-        if self.hpc('state', t['run']) in ('PENDING', 'RUNNING', 'COMPLETED'):
+        st0 = None
+        for _ in range(20):                          # wait out a login-node outage (up to ~1 h) instead of failing the task
+            try:
+                st0 = self.hpc('state', t['run']); break
+            except HpcDown:
+                self.log('hpc unreachable before submit', t['run']); time.sleep(120)
+        else:
+            raise HpcDown('hpc unreachable for 1 h')
+        if st0 in ('PENDING', 'RUNNING', 'COMPLETED'):
             self.log('adopt existing cp14 job', t['run'])
         else:
             jid = self.hpc('submit', job, ckpt(t['init']))
             self.log('sbatch', t['run'], jid)
         while True:
             time.sleep(60)
-            st = self.hpc('state', t['run'])
+            try:
+                st = self.hpc('state', t['run'])
+            except HpcDown as e:                     # an outage of the login node is not a failure of the job: keep waiting
+                self.log('hpc unreachable while polling', t['run'])
+                continue
             self.run[t['id']]['hpc_state'] = st
             if st == 'COMPLETED':
                 break
@@ -215,10 +253,15 @@ class Sched:
         try:
             if 'x' in S15.sh('test -e %s/ns/logs/%s.started && ! test -e %s/ns/out/%s.done && ! test -e %s/ns/out/%s.failed && echo x' % ((S15.W, run) * 3)):
                 return 's15'
-            if self.hpc('state', run) in ('PENDING', 'RUNNING'):
+            if self.hpc('state', run, tries=1) in ('PENDING', 'RUNNING'):
                 return 'cp14'
         except Exception:
-            pass
+            try:                                     # HPC unreachable: if this run was submitted and never finished, it is still there
+                lg = open(self.log_f).read()
+                if re.search(r'sbatch %s \d+' % re.escape(run), lg) and not os.path.exists(os.path.join(N.VJ, 'runs', run, 'step%d.pt' % UPD)):
+                    return 'cp14'
+            except Exception:
+                pass
         return None
 
     def eval_gpu(self):
@@ -233,10 +276,11 @@ class Sched:
         return sum(1 for r in self.run.values() if r['pool'] == pool and r['status'] == 'running')
 
     def tick(self):
-        global CP14_MAX, S15_MAX                       # pool sizes can be changed while running: write {"cp14": 6, "s15": 1} to sched/pools.json
+        global CP14_MAX, S15_MAX, CP14_PENDING_MAX                       # pool sizes can be changed while running: write {"cp14": 6, "s15": 1} to sched/pools.json
         try:
             pl = json.load(open(os.path.join(STATE, 'pools.json')))
             CP14_MAX, S15_MAX = int(pl.get('cp14', CP14_MAX)), int(pl.get('s15', S15_MAX))
+            CP14_PENDING_MAX = int(pl.get('cp14_pending', CP14_PENDING_MAX))
         except Exception:
             pass
         rd = self.ready()
@@ -256,7 +300,7 @@ class Sched:
                 if self.count('cp14') < CP14_MAX and pend < CP14_PENDING_MAX:      # a job waiting in the Slurm queue must not block the other machines
                     self.start(t, 'cp14')
                 continue
-            if t['kind'] in ('eval', 'extract'):                          # evaluate right after training: share a GPU with a running training (one evaluation per GPU at a time)
+            if t['kind'] in ('eval', 'extract', 'select'):                          # evaluate right after training: share a GPU with a running training (one evaluation per GPU at a time)
                 ev = self.eval_gpu()
                 if ev:
                     self.start(t, ev)

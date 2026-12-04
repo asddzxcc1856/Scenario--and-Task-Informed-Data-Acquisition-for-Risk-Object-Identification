@@ -63,8 +63,8 @@ SBATCH = '''#!/bin/bash
 #SBATCH -q normal
 #SBATCH -w cp14
 #SBATCH --gres=gpu:1
-#SBATCH -c 10
-#SBATCH --mem=48G
+#SBATCH -c 6
+#SBATCH --mem=32G
 #SBATCH -t 08:00:00
 #SBATCH -o {base}/ns/logs/%x_%j.out
 # The home filesystem is very slow for many small files, so the environment and the needed scenarios are unpacked into the node's tmpfs (/tmp, 95 GB) for the job.

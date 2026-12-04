@@ -75,6 +75,9 @@ def _order(method, S, labeled, n, seed, device):
 
 
 def select(method, p, prev_run, prev_set, seed=0, device='cuda:0'):
+    if method in ('ours', 'isorand'):
+        import ns_ours
+        return ns_ours.select(method, p, prev_run, prev_set, seed)
     prev = json.load(open(prev_set))
     lab = np.array(sorted(IDX[n] for n in prev))
     B = BU.BUDGET_F[p]

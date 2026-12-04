@@ -11,6 +11,8 @@ METHODS = {
     'sift':     ('SIFT', 'Huebotter et al., ICLR 2025 (activeft library)'),
     'kecor':    ('KECOR', 'Luo et al., ICCV 2023'),
     'sead':     ('SEAD', 'Jiang et al., 2025 (feature shift summed over a scenario, paper Eq. 3)'),
+    'ours': ('Ours', 'ISO-aware Stage 1 + evaluation-guided Stage 2 (initial version)'),
+    'isorand': ('ISO-Random', 'ISO-aware Stage 1 + random Stage 2 (ablation of Ours)'),
     'sead_mean': ('SEAD-mean', 'SEAD with the feature shift averaged over a scenario (length-normalised variant)'),
     'vfmsel':   ('Subset Selection', 'Keser et al., IEEE IV 2025'),
 }
