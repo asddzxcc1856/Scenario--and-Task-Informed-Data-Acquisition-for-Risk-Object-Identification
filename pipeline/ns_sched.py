@@ -33,6 +33,8 @@ def rid(m, p, seed=0):
 
 
 def ckpt(run, u=None):
+    if run is None:
+        return None
     fs = glob.glob(os.path.join(N.VJ, 'runs', run, 'step*.pt'))
     return max(fs, key=lambda f: int(re.search(r'step(\d+)\.pt', f).group(1))) if fs else None
 
@@ -123,7 +125,10 @@ class Sched:
 
     def exec_s15(self, t):
         names = json.load(open(t['names']))
-        S15.submit(t['run'], names, UPD, t['init'], ev=None, seed=t.get('seed', 0))
+        if 'x' in S15.sh('test -e %s/ns/jobs/%s.json && (test -e %s/ns/logs/%s.started || test -e %s/ns/out/%s.done) && echo x' % ((S15.W, t['run']) * 3)):
+            self.log('adopt existing s15 job', t['run'])
+        else:
+            S15.submit(t['run'], names, UPD, t['init'], ev=None, seed=t.get('seed', 0))
         while True:
             time.sleep(60)
             o = S15.sh('test -f %s/ns/out/%s.done && echo D; test -f %s/ns/out/%s.failed && echo F' % (S15.W, t['run'], S15.W, t['run']))
@@ -145,8 +150,11 @@ class Sched:
     def exec_cp14(self, t):
         names = json.load(open(t['names']))
         job = dict(run=t['run'], names=names, updates=UPD, init_from=t['init'], eval=None, seed=t.get('seed', 0))
-        jid = self.hpc('submit', job, ckpt(t['init']))
-        self.log('sbatch', t['run'], jid)
+        if self.hpc('state', t['run']) in ('PENDING', 'RUNNING', 'COMPLETED'):
+            self.log('adopt existing cp14 job', t['run'])
+        else:
+            jid = self.hpc('submit', job, ckpt(t['init']))
+            self.log('sbatch', t['run'], jid)
         while True:
             time.sleep(60)
             st = self.hpc('state', t['run'])
@@ -169,6 +177,8 @@ class Sched:
                     self.exec_cp14(t)
                 elif pool == 's15':
                     self.exec_s15(t)
+                elif pool == 'local':
+                    N.train(t['run'], json.load(open(t['names'])), 0, UPD, init_from=t['init'], seed=t.get('seed', 0))      # waits for the running process (see ns_run.train)
                 else:
                     self.exec_local(t, int(pool[3:]))
                 r['status'] = 'done'
@@ -196,12 +206,36 @@ class Sched:
         gf = gpu_free()
         return [('gpu%d' % g) for g in (0, 1) if 'gpu%d' % g not in busy and gf.get(g, False)]
 
+    def where_running(self, run):
+        """Pool that already executes this training (after a scheduler restart): local process -> 'local', s15 job started and not finished -> 's15', Slurm job -> 'cp14'."""
+        if subprocess.run(['pgrep', '-f', r'train\.py --config .* --id %s( |$)' % re.escape(run)], capture_output=True).stdout.strip():
+            return 'local'
+        try:
+            if 'x' in S15.sh('test -e %s/ns/logs/%s.started && ! test -e %s/ns/out/%s.done && ! test -e %s/ns/out/%s.failed && echo x' % ((S15.W, run) * 3)):
+                return 's15'
+            if self.hpc('state', run) in ('PENDING', 'RUNNING'):
+                return 'cp14'
+        except Exception:
+            pass
+        return None
+
     def count(self, pool):
         return sum(1 for r in self.run.values() if r['pool'] == pool and r['status'] == 'running')
 
     def tick(self):
+        global CP14_MAX, S15_MAX                       # pool sizes can be changed while running: write {"cp14": 6, "s15": 1} to sched/pools.json
+        try:
+            pl = json.load(open(os.path.join(STATE, 'pools.json')))
+            CP14_MAX, S15_MAX = int(pl.get('cp14', CP14_MAX)), int(pl.get('s15', S15_MAX))
+        except Exception:
+            pass
         rd = self.ready()
         for t in rd:
+            if t['kind'] == 'train' and t['run'] not in getattr(self, 'adopted', set()):
+                where = self.where_running(t['run'])
+                if where:
+                    self.adopted = getattr(self, 'adopted', set()) | {t['run']}
+                    self.start(t, where); continue
             if t['kind'] == 'train':
                 pend = sum(1 for r in self.run.values() if r['pool'] == 'cp14' and r['status'] == 'running' and r.get('hpc_state') in (None, 'PENDING'))
                 if self.count('cp14') < CP14_MAX and pend < CP14_PENDING_MAX:      # a job waiting in the Slurm queue must not block the other machines

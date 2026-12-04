@@ -2,7 +2,7 @@
   python ns_run.py run <run> <gpu> <names.json> [updates]     train (7,500 updates, from the pretrained checkpoint, as every earlier run) then evaluate
   python ns_run.py eval <run> <gpu>                          evaluate only
 names.json = list of variant names (out/newsplit/pool.json 'name').  Rows: rows_ns_vj_<run>_test (risk) / rows_ns_vjni_<run>_test (non-interactive)."""
-import json, os, subprocess, sys, time
+import time, json, os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from capability import P1
 B = '/media/hcis-s25/data/wang/RiskBench'
@@ -41,6 +41,11 @@ def _last_ckpt(run):
 
 
 def train(run, names, gpu, updates=7500, init_from=None, seed=0):
+    if os.path.exists(os.path.join(VJ, 'runs', run, 'step%d.pt' % updates)):
+        return
+    import re as _re
+    while subprocess.run(['pgrep', '-f', r'train\.py --config .* --id %s( |$)' % _re.escape(run)], capture_output=True).stdout.strip():
+        time.sleep(30)                                  # adopt a training that is already running (scheduler restart): wait for it instead of starting a second one
     if os.path.exists(os.path.join(VJ, 'runs', run, 'step%d.pt' % updates)):
         return
     root = materialize(run, names)
