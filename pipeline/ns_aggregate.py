@@ -125,29 +125,47 @@ def plots(out):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     os.makedirs(os.path.join(DOCS, 'assets'), exist_ok=True)
-    names = [n for _, n in METH]
+    fams = [('Random round 1', ['Random', 'Core-Set', 'ActiveFT', 'KECOR', 'VAAL', 'SEAD', 'SEAD-mean', 'Eval-Guided']),
+            ('SCC round 1', ['SCC-Random', 'Core-Set-SCC', 'ActiveFT-SCC', 'KECOR-SCC', 'VAAL-SCC', 'SEAD-SCC', 'SEAD-mean-SCC', 'Ours'])]
     for sp in ('test', 'val'):
-        fig, ax = plt.subplots(figsize=(9, 3.8), dpi=150)
+        have = lambda n: any(out['stage2'][n][sp][p]['n'] for p in ('20', '30'))
+        fams_h = [(fn, [n for n in ns if have(n)]) for fn, ns in fams]
+        fams_h = [(fn, ns) for fn, ns in fams_h if ns]
+        npos = sum(len(ns) for _, ns in fams_h) + max(0, len(fams_h) - 1) * 0.8
+        fig, ax = plt.subplots(figsize=(max(8, 1.05 * npos + 2.2), 5.2), dpi=150)
         w = 0.38
         cols = {'20': '#6f9bd1', '30': '#1f4e8c'}
-        for j, p in enumerate(('20', '30')):
-            st = [out['stage2'][n][sp][p] for n in names]
-            x = np.arange(len(names)) + (j - 0.5) * w
-            mean = [s['mean'] if s['mean'] is not None else 0 for s in st]
-            err = [s['std'] or 0 for s in st]
-            ax.bar(x, mean, w, yerr=err, capsize=3, color=cols[p], label='%s%% of frames' % p)
-            for xi, s in zip(x, st):
-                ax.scatter([xi] * len(s['values']), s['values'], s=9, color='k', zorder=3, alpha=.6)
+        x0, ticks, labels, allv = 0.0, [], [], []
+        for fi, (fn, ns) in enumerate(fams_h):
+            for j, p in enumerate(('20', '30')):
+                st = [out['stage2'][n][sp][p] for n in ns]
+                x = x0 + np.arange(len(ns)) + (j - 0.5) * w
+                mean = [t['mean'] if t['mean'] is not None else 0 for t in st]
+                err = [t['std'] or 0 for t in st]
+                ax.bar(x, mean, w, yerr=err, capsize=3, color=cols[p], label='%s%% of frames' % p if fi == 0 else None)
+                for xi, t in zip(x, st):
+                    ax.scatter([xi] * len(t['values']), t['values'], s=9, color='k', zorder=3, alpha=.6)
+                    allv += t['values']
+            ticks += list(x0 + np.arange(len(ns))); labels += ns
+            ax.text(x0 + (len(ns) - 1) / 2, 1.02, fn, transform=ax.get_xaxis_transform(), ha='center', fontsize=9, color='#52514e')
+            x0 += len(ns) + 0.8
+            if fi < len(fams_h) - 1:
+                ax.axvline(x0 - 0.9, color='#c9c8c2', lw=1)
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(labels, rotation=35, ha='right', fontsize=9)
+        for k in ('Stage 1 random', 'Stage 1 SCC'):
+            pass
         s1 = out['stage1'][sp]
         if s1['mean'] is not None:
-            ax.axhline(s1['mean'], color='#b3261e', ls='--', lw=1, label='Stage 1 (random 10%%), mean n=%d' % s1['n'])
-        ax.set_xticks(np.arange(len(names)))
-        ax.set_xticklabels(names)
-        lo = min([v for n in names for p in ('20', '30') for v in out['stage2'][n][sp][p]['values']] + [s1['mean'] or 1]) - 0.03
+            ax.axhline(s1['mean'], color='#b3261e', ls='--', lw=1, label='Stage 1, random 10%% (mean, n=%d)' % s1['n'])
+        s2 = out.get('stage1_scc', {}).get(sp)
+        if s2 and s2['mean'] is not None:
+            ax.axhline(s2['mean'], color='#7a2a8a', ls=':', lw=1.2, label='Stage 1, SCC 10%% (mean, n=%d)' % s2['n'])
+        lo = min(allv + [s1['mean'] or 1]) - 0.03
         ax.set_ylim(max(0, lo), None)
         ax.set_ylabel('Risk-IoU (%s)' % sp)
-        ax.set_title('Stage 2, %s: mean and standard deviation over seeds (dots = seeds)' % sp, fontsize=10)
-        ax.legend(fontsize=8, loc='lower right')
+        ax.set_title('Stage 2, %s: mean and standard deviation over seeds (dots = seeds)' % sp, fontsize=10, pad=22)
+        ax.legend(fontsize=8, loc='upper right', ncol=2, frameon=False)
         ax.spines[['top', 'right']].set_visible(False)
         fig.tight_layout()
         fig.savefig(os.path.join(DOCS, 'assets', 'bars_%s.png' % sp))
