@@ -60,6 +60,7 @@ def main():
                     runs = [full(NM.run_id(m, p, s), sp) for s in SEEDS]
                     for met in (['tv'] if ty == 'non-interactive' else MET):
                         out['types'].setdefault(sp, {}).setdefault(ty, {}).setdefault(name, {}).setdefault(str(p), {})[met] = stat([r['types'][ty][met] for r in runs if r and ty in r.get('types', {})])
+    out['full'] = {sp: {r: get(r, sp) for r in ('ns_full', 'cv_full_u22500')} for sp in ('test', 'val')}   # 100% references: 7,500 updates (0.75 epoch) and 22,500 updates (= the cumulative updates of the 30% runs)
     out['stage1_scc'] = {sp: stat([get(NM.run_id('ours', 10, s), sp) for s in SEEDS]) for sp in ('test', 'val')}
     out['stage1_scc_types'] = {sp: {ty: {met: stat([r['types'][ty][met] for r in [full(NM.run_id('ours', 10, s), sp) for s in SEEDS] if r and ty in r.get('types', {})]) for met in (['tv'] if ty == 'non-interactive' else MET)} for ty in TYPES} for sp in ('test', 'val')}
     out['stage1_types'] = {sp: {ty: {met: stat([r['types'][ty][met] for r in [full('ns_rand10_s0' if s == 0 else NM.run_id('random', 10, s), sp) for s in SEEDS] if r and ty in r.get('types', {})]) for met in (['tv'] if ty == 'non-interactive' else MET)} for ty in TYPES} for sp in ('test', 'val')}
@@ -76,6 +77,47 @@ def main():
     R.update(updated=time.strftime('%Y-%m-%d'), seeds=SEEDS, agg=out)
     json.dump(R, open(docs, 'w'), indent=1)
     return out
+
+
+def curves(out):
+    """Risk-IoU versus data budget (10 / 20 / 30 %) against the 100% references; one panel per (split, round-1 model)."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    os.makedirs(os.path.join(DOCS, 'assets'), exist_ok=True)
+    fam = {'Random round 1': ['Random', 'Core-Set', 'ActiveFT', 'KECOR', 'VAAL', 'SEAD', 'SEAD-mean', 'Eval-Guided'],
+           'SCC round 1': ['SCC-Random', 'Core-Set-SCC', 'ActiveFT-SCC', 'KECOR-SCC', 'VAAL-SCC', 'SEAD-SCC', 'SEAD-mean-SCC', 'Ours']}
+    col = ['#6b7280', '#2b6cb0', '#2f855a', '#b7791f', '#805ad5', '#c05621', '#0f766e', '#b3261e']
+    fig, axs = plt.subplots(2, 2, figsize=(11, 8.6), dpi=150, sharey='row')
+    for r, sp in enumerate(('test', 'val')):
+        for c, (fn, names) in enumerate(fam.items()):
+            ax = axs[r][c]
+            st1 = out['stage1'][sp] if c == 0 else out['stage1_scc'][sp]
+            for i, n in enumerate(names):
+                pts = [(10, st1)] + [(int(p), out['stage2'][n][sp][p]) for p in ('20', '30')]
+                pts = [(x, s) for x, s in pts if s['n']]
+                if not pts:
+                    continue
+                x = [p[0] for p in pts]; m = [p[1]['mean'] for p in pts]; e = [p[1]['std'] or 0 for p in pts]
+                ours = n in ('Ours', 'Eval-Guided')
+                ax.errorbar(x, m, yerr=e, color=col[i], lw=2.6 if n == 'Ours' else 1.6, ls='-' if n != 'Eval-Guided' else '--', marker='o', ms=4, capsize=2.5, label=n, zorder=5 if ours else 3)
+            for lab, key, ls in (('100% data, 22,500 updates', 'cv_full_u22500', '-.'), ('100% data, 7,500 updates', 'ns_full', ':')):
+                v = out['full'][sp].get(key)
+                if v is not None:
+                    ax.axhline(v, color='k', ls=ls, lw=1.2, label=lab)
+            ax.set_xticks([10, 20, 30]); ax.set_xticklabels(['10%', '20%', '30%'])
+            ax.set_title('%s, %s' % ('Test' if sp == 'test' else 'Validation', fn), fontsize=10)
+            ax.set_ylabel('Risk-IoU' if c == 0 else '')
+            if r == 1:
+                ax.set_xlabel('data budget (cumulative share of the training frames)', fontsize=8)
+                ax.legend(fontsize=7, ncol=4, loc='upper center', bbox_to_anchor=(0.5, -0.2), frameon=False)
+            if not any(len(l.get_xdata()) for l in ax.lines if l.get_marker() == 'o'):
+                ax.text(0.5, 0.5, 'no finished runs yet', transform=ax.transAxes, ha='center', color='#6b7280')
+            ax.spines[['top', 'right']].set_visible(False)
+    fig.suptitle('Risk-IoU at 10%, 20% and 30% of the training frames versus training on 100% (mean and std over seeds)', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.savefig(os.path.join(DOCS, 'assets', 'budget_curves.png'))
+    plt.close(fig)
 
 
 def plots(out):
@@ -114,6 +156,8 @@ def plots(out):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'plot':
-        plots(json.load(open(os.path.join(HERE, 'out', 'newsplit', 'agg.json'))))
+        _a = json.load(open(os.path.join(HERE, 'out', 'newsplit', 'agg.json')))
+        plots(_a)
+        curves(_a)
     else:
         print(json.dumps(main()['stage1']))
