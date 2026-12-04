@@ -179,6 +179,8 @@ class Sched:
                     self.exec_s15(t)
                 elif pool == 'local':
                     N.train(t['run'], json.load(open(t['names'])), 0, UPD, init_from=t['init'], seed=t.get('seed', 0))      # waits for the running process (see ns_run.train)
+                elif pool.startswith('ev'):
+                    self.exec_local(t, int(pool[2:]))
                 else:
                     self.exec_local(t, int(pool[3:]))
                 r['status'] = 'done'
@@ -219,6 +221,14 @@ class Sched:
             pass
         return None
 
+    def eval_gpu(self):
+        busy = {r['pool'] for r in self.run.values() if r['status'] == 'running'}
+        mem = {int(l.split(',')[0]): int(l.split(',')[1]) for l in subprocess.run(['nvidia-smi', '--query-gpu=index,memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip().splitlines()}
+        for g in (1, 0):
+            if 'ev%d' % g not in busy and mem.get(g, 99999) < 15000:
+                return 'ev%d' % g
+        return None
+
     def count(self, pool):
         return sum(1 for r in self.run.values() if r['pool'] == pool and r['status'] == 'running')
 
@@ -237,11 +247,20 @@ class Sched:
                     self.adopted = getattr(self, 'adopted', set()) | {t['run']}
                     self.start(t, where); continue
             if t['kind'] == 'train':
-                pend = sum(1 for r in self.run.values() if r['pool'] == 'cp14' and r['status'] == 'running' and r.get('hpc_state') in (None, 'PENDING'))
-                if self.count('cp14') < CP14_MAX and pend < CP14_PENDING_MAX:      # a job waiting in the Slurm queue must not block the other machines
-                    self.start(t, 'cp14'); continue
+                fl = self.free_local()                                  # order: free local GPU, then s15, then cp14 (whose queue can be long)
+                if fl:
+                    self.start(t, fl[0]); continue
                 if self.count('s15') < S15_MAX:
                     self.start(t, 's15'); continue
+                pend = sum(1 for r in self.run.values() if r['pool'] == 'cp14' and r['status'] == 'running' and r.get('hpc_state') in (None, 'PENDING'))
+                if self.count('cp14') < CP14_MAX and pend < CP14_PENDING_MAX:      # a job waiting in the Slurm queue must not block the other machines
+                    self.start(t, 'cp14')
+                continue
+            if t['kind'] in ('eval', 'extract'):                          # evaluate right after training: share a GPU with a running training (one evaluation per GPU at a time)
+                ev = self.eval_gpu()
+                if ev:
+                    self.start(t, ev)
+                continue
             fl = self.free_local()
             if fl:
                 self.start(t, fl[0])
