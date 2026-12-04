@@ -190,6 +190,33 @@
     "scenarios": 55
    }
   ],
+  "Eval-Guided": [
+   {
+    "c": "Passenger car|Left|Y-junction",
+    "share": 0.0217073445056799,
+    "scenarios": 9
+   },
+   {
+    "c": "no risk object|-|Other",
+    "share": 0.021032504780114723,
+    "scenarios": 5
+   },
+   {
+    "c": "Passenger car|Right|Crossroad",
+    "share": 0.020582611629737936,
+    "scenarios": 18
+   },
+   {
+    "c": "Passenger car|Right|T-junction",
+    "share": 0.02047013834214374,
+    "scenarios": 10
+   },
+   {
+    "c": "Motorcycle|Left|Y-junction",
+    "share": 0.020357665054549546,
+    "scenarios": 10
+   }
+  ],
   "_pool": [
    {
     "c": "no risk object|-|T-junction",

@@ -14,6 +14,7 @@ import ns_names as NM
 VJ = '/media/hcis-s25/data/wang/RiskBench/Brake/vjepa_risk'
 O = os.path.join(HERE, 'out', 'newsplit')
 CACHE = {}
+DOCS_ASSETS = os.path.join(HERE, '..', '..', '..', 'risk-scenario-selection', 'docs', 'assets')
 
 
 def cached(key, ttl, fn):
@@ -190,6 +191,9 @@ table.cfg td{white-space:normal;text-align:left;vertical-align:top}table.cfg td:
 <h2>Running training jobs</h2><div class="g" id="jobs"></div>
 <h2>Stage 1 (first round, 10%): random vs Scenario Condition Compositions (SCC) selection</h2><div class="tw"><table id="st1"></table></div>
 <h2>Stage 2: each method selects the next 10% twice (20%, then 30%), retraining each round</h2><div class="tw"><table id="st2"></table></div>
+<h2>Visualisations (regenerated every 10 min from the finished runs)</h2>
+<div class="sub">Risk-IoU versus data budget against the 100% reference; bars with mean and std over seeds; which scenarios each strategy selects (seed 0).</div>
+<div id="figs"></div>
 <h2>Test results by scenario type (CRTP-paper metrics; mean &plusmn; std over finished seeds)</h2><div class="sub">Coverage = share of GT risk objects fully covered; TV = mean predicted risky steps per window (0-8; not on the scale of the paper's TV); TC, BA, Risk-IoU as in CRTP. Non-interactive has no risk object: only false-alarm TV.</div><div id="types"></div>
 <h2>All evaluated runs (incl. earlier design / convergence study; mean over scenarios with risk objects)</h2><div class="tw"><table id="res"></table></div>
 <h2>All runs</h2><div class="tw"><table id="runs"></table></div>
@@ -221,6 +225,10 @@ const MT=[['coverage','Coverage'],['tv','TV'],['tc','TC'],['ba','BA'],['riou','R
 const aggT=(ids,ty,k)=>{const v=ids.map(i=>byid[i]&&byid[i].test&&byid[i].test.types&&byid[i].test.types[ty]?byid[i].test.types[ty][k]:null).filter(x=>x!=null);if(!v.length)return '<span class="sub">-</span>';const m=v.reduce((a,b)=>a+b,0)/v.length;const sd=v.length>1?Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/(v.length-1)):null;return f(m)+(sd==null?'':' &plusmn; '+f(sd))};
 document.getElementById('types').innerHTML=[['collision','Collision'],['interactive','Interactive'],['obstacle','Obstacle'],['non-interactive','Non-interactive (false alarms)']].map(([ty,nm])=>{const ms=ty=='non-interactive'?[['tv','False-alarm TV']]:MT;
 return '<h3 style="margin:14px 0 4px">'+nm+'</h3><div class="tw"><table><tr><th rowspan="2">method</th>'+ms.map(m=>'<th colspan="2">'+m[1]+'</th>').join('')+'</tr><tr>'+ms.map(_=>'<th>20%</th><th>30%</th>').join('')+'</tr><tr><td>Round 1: Random 10%</td>'+ms.map(m=>'<td colspan="2" style="text-align:center">'+aggT(ids1,ty,m[0])+'</td>').join('')+'</tr><tr><td>Round 1: SCC 10%</td>'+ms.map(m=>'<td colspan="2" style="text-align:center">'+aggT(SD.map(s=>'Ours_10_s'+s),ty,m[0])+'</td>').join('')+'</tr>'+MS.map(mm=>'<tr><td>'+mm+'</td>'+ms.map(m=>'<td>'+aggT(ids(mm,20),ty,m[0])+'</td><td>'+aggT(ids(mm,30),ty,m[0])+'</td>').join('')+'</tr>').join('')+'</table></div>'}).join('');
+const FIGS=[['budget_curves.png','Risk-IoU at 10 / 20 / 30% versus 100% training (mean and std over finished seeds; dash-dotted = 100% data with 22,500 updates, dotted = 7,500 updates)'],['bars_test.png','Stage 2 test Risk-IoU: mean and std over seeds (dots = seeds, dashed = Stage 1)'],['bars_val.png','Stage 2 validation Risk-IoU'],['topk_types.png','Which scenario types does each strategy add (share of the added frames)'],['topk_objects.png','Which risk-object types does each strategy add (heatmap, %)'],['topk_length.png','Length and number of the scenarios each strategy adds']];
+const tk=Math.floor(Date.now()/600000);
+if(!window._figs){window._figs=1;document.getElementById('figs').innerHTML=FIGS.map(([f,c])=>`<figure style="margin:12px 0"><img src="assets/${f}?t=${tk}" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fcfcfb" alt="${c}" onerror="this.style.display='none'"><figcaption class="sub">${c}</figcaption></figure>`).join('')}
+else if(window._figs!=tk){window._figs=tk;document.querySelectorAll('#figs img').forEach(i=>{i.src=i.src.replace(/\?t=\d+/,'?t='+tk)})}
 const ev=d.runs.filter(r=>r.val||r.test).sort((a,b)=>a.run<b.run?-1:1);
 document.getElementById('res').innerHTML='<tr><th>run</th><th>scen</th><th>frames</th><th>updates</th><th>VAL Risk-IoU</th><th>VAL FA</th><th>TEST Risk-IoU</th><th>TEST FA</th><th>TEST coll/inter/obst</th></tr>'+ev.map(r=>`<tr><td>${r.label||r.run}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.target??''}</td><td>${f(r.val?.riou,4)}</td><td>${f(r.val?.fa,3)}</td><td>${f(r.test?.riou,4)}</td><td>${f(r.test?.fa,3)}</td><td>${r.test?['collision','interactive','obstacle'].map(k=>f(r.test.by[k],3)).join(' / '):''}</td></tr>`).join('');
 document.getElementById('runs').innerHTML='<tr><th>run</th><th>status</th><th>scen</th><th>frames</th><th>windows</th><th>updates</th><th>last train loss</th><th>evaluated</th></tr>'+d.runs.map(r=>`<tr><td>${r.label||r.run}</td><td class="${r.status=='queued'?'':r.status}">${r.status}${r.host?' @'+r.host:''}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.windows?.toLocaleString()??''}</td><td>${r.step??r.target??''}${r.status=='running'?' / '+r.target:''}</td><td>${f(r.loss_avg5)}</td><td>${[r.val?'val':'',r.test?'test':''].filter(x=>x).join(', ')}</td></tr>`).join('');
@@ -238,7 +246,10 @@ class H(BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
-        if self.path.startswith('/api/status'):
+        m = re.match(r'^/assets/([\w.-]+\.png)(\?.*)?$', self.path)
+        if m and os.path.exists(os.path.join(DOCS_ASSETS, m.group(1))):
+            body, ct = open(os.path.join(DOCS_ASSETS, m.group(1)), 'rb').read(), 'image/png'
+        elif self.path.startswith('/api/status'):
             body = json.dumps(cached('status', 8, status)).encode()
             ct = 'application/json'
         else:
@@ -250,7 +261,21 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+def refresh_figures():
+    """every 10 min: aggregate the finished runs and redraw the figures (matplotlib lives in the system python, pandas in the vjepa env)"""
+    env = dict(os.environ, NS_SEEDS='0,1,2,3,4')
+    while True:
+        try:
+            subprocess.run([sys.executable, os.path.join(HERE, 'ns_aggregate.py')], env=env, cwd=HERE, capture_output=True, timeout=900)
+            subprocess.run(['/usr/bin/python3', os.path.join(HERE, 'ns_aggregate.py'), 'plot'], env=env, cwd=HERE, capture_output=True, timeout=300)
+            subprocess.run(['/usr/bin/python3', os.path.join(HERE, 'ns_topk_viz.py'), '0'], env=env, cwd=HERE, capture_output=True, timeout=300)
+        except Exception:
+            pass
+        time.sleep(600)
+
+
 if __name__ == '__main__':
+    threading.Thread(target=refresh_figures, daemon=True).start()
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8790
     srv = ThreadingHTTPServer(('0.0.0.0', port), H)
     print('monitor on port', port, flush=True)
