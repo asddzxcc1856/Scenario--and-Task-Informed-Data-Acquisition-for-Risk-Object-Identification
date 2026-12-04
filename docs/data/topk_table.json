@@ -192,29 +192,83 @@
   ],
   "Eval-Guided": [
    {
-    "c": "Passenger car|Left|Y-junction",
-    "share": 0.0217073445056799,
-    "scenarios": 9
+    "c": "Passenger car|Following lane|Y-junction",
+    "share": 0.02499577774024658,
+    "scenarios": 20
    },
    {
-    "c": "no risk object|-|Other",
-    "share": 0.021032504780114723,
-    "scenarios": 5
+    "c": "Motorcycle|Left U-turn|T-junction",
+    "share": 0.024489106569836175,
+    "scenarios": 17
    },
    {
-    "c": "Passenger car|Right|Crossroad",
-    "share": 0.020582611629737936,
+    "c": "Passenger car|Left|Crossroad",
+    "share": 0.0235883578224399,
+    "scenarios": 28
+   },
+   {
+    "c": "Passenger car|Right|No junction, straight",
+    "share": 0.023025389855317234,
+    "scenarios": 35
+   },
+   {
+    "c": "Passenger car|Right|Y-junction",
+    "share": 0.0227439058717559,
+    "scenarios": 20
+   }
+  ],
+  "Core-Set-SCC": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.18304931723281798,
+    "scenarios": 76
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.13982620471730053,
+    "scenarios": 48
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.12413948764247827,
+    "scenarios": 55
+   },
+   {
+    "c": "Construction equipment|Static|No junction, straight",
+    "share": 0.05089718993341609,
+    "scenarios": 24
+   },
+   {
+    "c": "Construction equipment|Static|T-junction",
+    "share": 0.05055862769439115,
+    "scenarios": 24
+   }
+  ],
+  "ActiveFT-SCC": [
+   {
+    "c": "no risk object|-|T-junction",
+    "share": 0.12680342651036972,
+    "scenarios": 54
+   },
+   {
+    "c": "no risk object|-|No junction, straight",
+    "share": 0.10617673579801623,
+    "scenarios": 51
+   },
+   {
+    "c": "Adult|Static|T-junction",
+    "share": 0.07799819657348964,
+    "scenarios": 38
+   },
+   {
+    "c": "Child|Static|No junction, unspecified",
+    "share": 0.06390892696122633,
     "scenarios": 18
    },
    {
-    "c": "Passenger car|Right|T-junction",
-    "share": 0.02047013834214374,
-    "scenarios": 10
-   },
-   {
-    "c": "Motorcycle|Left|Y-junction",
-    "share": 0.020357665054549546,
-    "scenarios": 10
+    "c": "Construction equipment|Static|T-junction",
+    "share": 0.053539224526600544,
+    "scenarios": 25
    }
   ],
   "_pool": [
