@@ -109,7 +109,7 @@ def all_runs():
         for tag, suf in (('test', ''), ('val', '_val')):
             m = cached('m_%s_%s' % (n, tag), 120, lambda n=n, suf=suf: M.metrics(n, suf))
             if m and 'error' not in m:
-                i[tag] = dict(riou=m['riou'], fa=m.get('fa_pred_vol'), by=m['by_type'], n=m['n_variants'])
+                i[tag] = dict(riou=m['riou'], fa=m.get('fa_pred_vol'), by=m['by_type'], n=m['n_variants'], types=m.get('types'))
         rows.append(i)
     try:                                         # jobs trained on s15 (status polled by ns_s15.py loop)
         st = json.load(open(os.path.join(O, 's15', 'status.json')))

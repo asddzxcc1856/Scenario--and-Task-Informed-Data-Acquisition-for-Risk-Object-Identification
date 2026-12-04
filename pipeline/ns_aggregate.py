@@ -1,6 +1,6 @@
 """Mean / sample standard deviation (ddof=1) of Risk-IoU over seeds, per method and stage; writes out/newsplit/agg.json, ../risk-scenario-selection/docs/data/results.json
 and a bar chart (mean with std error bars, dots = individual seeds) docs/assets/bars_<split>.png.   python ns_aggregate.py"""
-import json, os, sys
+import json, os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ns_names as NM
@@ -14,12 +14,26 @@ METH = [('random', 'Random'), ('coreset', 'Core-Set'), ('sift', 'SIFT'), ('kecor
 SEEDS = [int(x) for x in os.environ.get('NS_SEEDS', '0,1,2').split(',')]
 
 
+CACHE = {}
+
+
+def full(run, split):
+    k = (run, split)
+    if k not in CACHE:
+        try:
+            CACHE[k] = M.metrics(run, '_val' if split == 'val' else '')
+        except Exception:
+            CACHE[k] = None
+    return CACHE[k]
+
+
 def get(run, split):
-    try:
-        m = M.metrics(run, '_val' if split == 'val' else '')
-    except Exception:
-        m = None
+    m = full(run, split)
     return None if m is None else m['riou']
+
+
+TYPES = ['collision', 'interactive', 'obstacle', 'non-interactive']
+MET = ['coverage', 'tv', 'tc', 'ba', 'riou']
 
 
 def stat(v):
@@ -37,7 +51,20 @@ def main():
         for m, name in METH:
             for p in (20, 30):
                 out['stage2'].setdefault(name, {}).setdefault(sp, {})[str(p)] = stat([get(NM.run_id(m, p, s), sp) for s in SEEDS])
+    out['types'] = {}                                  # types[split][scenario type][method][p][metric] -> {n, mean, std, values}
+    for sp in ('test', 'val'):
+        for ty in TYPES:
+            for m, name in METH:
+                for p in (20, 30):
+                    runs = [full(NM.run_id(m, p, s), sp) for s in SEEDS]
+                    for met in (['tv'] if ty == 'non-interactive' else MET):
+                        out['types'].setdefault(sp, {}).setdefault(ty, {}).setdefault(name, {}).setdefault(str(p), {})[met] = stat([r['types'][ty][met] for r in runs if r and ty in r.get('types', {})])
+    out['stage1_types'] = {sp: {ty: {met: stat([r['types'][ty][met] for r in [full('ns_rand10_s0' if s == 0 else NM.run_id('random', 10, s), sp) for s in SEEDS] if r and ty in r.get('types', {})]) for met in (['tv'] if ty == 'non-interactive' else MET)} for ty in TYPES} for sp in ('test', 'val')}
     json.dump(out, open(os.path.join(HERE, 'out', 'newsplit', 'agg.json'), 'w'), indent=1)
+    docs = os.path.join(DOCS, 'data', 'results.json')
+    R = json.load(open(docs))
+    R.update(updated=time.strftime('%Y-%m-%d'), seeds=SEEDS, agg=out)
+    json.dump(R, open(docs, 'w'), indent=1)
     return out
 
 

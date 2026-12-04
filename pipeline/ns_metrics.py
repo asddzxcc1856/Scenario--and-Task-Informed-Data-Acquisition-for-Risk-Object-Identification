@@ -16,7 +16,7 @@ def rows(out, cols):
 
 
 def metrics(run, suffix=''):
-    x = rows('rows_ns_vj_%s_test' % run + suffix, ['variant', 'obj_id', 'risk', 'risk_iou'])
+    x = rows('rows_ns_vj_%s_test' % run + suffix, ['variant', 'obj_id', 'risk', 'risk_iou', 'iou', 'covered', 'tc', 'ba', 'pred_vol'])
     y = rows('rows_ns_vjni_%s_test' % run + suffix, ['variant', 'pred_vol'])
     if x is None:
         return None
@@ -27,6 +27,18 @@ def metrics(run, suffix=''):
     t['type'] = t.variant.map(pool)
     out = dict(run=run, riou=float(v.mean()), n_variants=int(len(v)), n_objects=int(len(o)),
                by_type={k: float(g.risk_iou.mean()) for k, g in t.groupby('type')})
+    # CRTP-paper metrics (Coverage, Tube Volume, TC, BA, Risk-IoU) per scenario type; same convention: mean over windows per object, over objects per scenario, over scenarios per type.
+    # TV = mean predicted risky steps (0-8) per window, i.e. not on the scale of the paper's TV.  Non-interactive scenarios have no risk object: only the false-alarm tube volume is defined.
+    cols = ['risk_iou', 'iou', 'covered', 'tc', 'ba', 'pred_vol']
+    r = x[x.risk == 1].groupby(['variant', 'obj_id'])[cols].mean().reset_index().groupby('variant')[cols].mean()
+    r['type'] = r.index.map(pool)
+    ty = {}
+    for k, g in r.groupby('type'):
+        ty[k] = dict(n=int(len(g)), coverage=float(g.covered.mean()), tv=float(g.pred_vol.mean()), tc=float(g.tc.mean()), ba=float(g.ba.mean()), riou=float(g.risk_iou.mean()), iou=float(g.iou.mean()))
+    if y is not None:
+        fa = y.groupby('variant').pred_vol.mean()
+        ty['non-interactive'] = dict(n=int(len(fa)), tv=float(fa.mean()))
+    out['types'] = ty
     if y is not None:
         out['fa_pred_vol'] = float(y.groupby('variant').pred_vol.mean().mean())
     return out
