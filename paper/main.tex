@@ -58,6 +58,10 @@ Active learning, data selection, risk identification, autonomous driving, scenar
 
 %=====================================================================
 \section{Introduction}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{figures/workflow.pdf}
+\caption{Workflow of the proposed method. Stage~1 spreads the first frame budget evenly over the Scenario Condition Compositions (SCC) of the ISO~34504 tags, without a model or a label. In every later round Stage~2 evaluates the model of the previous round on the validation maps per composition, turns the result into a weakness weight, and spends the next budget where the model is weak. Whole scenarios are selected under a frame budget, and the model is trained continually.}\label{fig:overview}
+\end{figure*}
 Risk identification asks an automated vehicle to decide, from recent camera frames, which road users will become risky and for how long.
 Benchmarks built from simulated scenarios, such as RiskBench~\cite{kung2024riskbench}, provide per-object risk intervals, but producing these labels for new scenarios is the expensive step in extending a training set.
 Data selection reduces this cost by labelling only a subset of an unlabelled pool.
@@ -154,11 +158,61 @@ c_t=\operatorname*{arg\,min}_{c\in\mathcal C_t}\;\frac{f_c(\mathcal S_{t-1})}{w_
 \end{equation}
 which, up to the indivisibility of scenarios, yields the allocation $q_c^{\star}=\min\big(a_c,\max(f_c(\mathcal S_{r-1}),\lambda_r w_c)\big)$: compositions on which the current model is weak receive frames in proportion to $w_c$, nothing is taken away from earlier rounds, and the scenario inside a composition is drawn at random. For $w_c\equiv1$ the rule reduces to Stage~1.
 
+\begin{algorithm}[t]
+\caption{SCC-initialised, evaluation-guided progressive selection}\label{alg:method}
+\DontPrintSemicolon\small
+\KwIn{pool $\mathcal P$ with compositions $c(\cdot)$ and frame costs $F_s$; budgets $B_1<\dots<B_R$; pretrained encoder $\theta_0$; validation scenarios $\mathcal V$; $\kappa,\epsilon$}
+\KwOut{sets $\mathcal S_1\subset\dots\subset\mathcal S_R$ and models $\theta_1,\dots,\theta_R$}
+\BlankLine
+\tcp{Stage 1: SCC initialisation (no model, no label)}
+$\mathcal S\leftarrow\emptyset$;\quad $f_c\leftarrow 0\ \forall c$\;
+\While{some $s\notin\mathcal S$ satisfies $F(\mathcal S)+F_s\le B_1$}{
+  $\mathcal C_{\mathrm{fit}}\leftarrow\{c:\exists s\notin\mathcal S,\,c(s)=c,\,F(\mathcal S)+F_s\le B_1\}$\;
+  $c^\star\leftarrow\arg\min_{c\in\mathcal C_{\mathrm{fit}}} f_c$ (ties at random)\;
+  draw $s$ uniformly from $\{s\notin\mathcal S:\,c(s)=c^\star,\,F(\mathcal S)+F_s\le B_1\}$\;
+  $\mathcal S\leftarrow\mathcal S\cup\{s\}$;\quad $f_{c^\star}\leftarrow f_{c^\star}+F_s$\;
+}
+$\mathcal S_1\leftarrow\mathcal S$;\quad $\theta_1\leftarrow\textsc{Train}(\theta_0,\mathcal S_1)$\;
+\BlankLine
+\tcp{Stage 2: evaluation-guided acquisition}
+\For{$r=2,\dots,R$}{
+  evaluate $\theta_{r-1}$ on $\mathcal V$: $R_c$ by Eq.~\eqref{eq:Rc}, then $w_c$ by Eq.~\eqref{eq:weak}\;
+  $\mathcal S\leftarrow\mathcal S_{r-1}$;\quad $f_c\leftarrow f_c(\mathcal S_{r-1})\ \forall c$\;
+  \While{some $s\notin\mathcal S$ satisfies $F(\mathcal S)+F_s\le B_r$}{
+    $c^\star\leftarrow\arg\min_{c\in\mathcal C_{\mathrm{fit}}} f_c/w_c$;\quad draw $s$ from composition $c^\star$ as above\;
+    $\mathcal S\leftarrow\mathcal S\cup\{s\}$;\quad $f_{c^\star}\leftarrow f_{c^\star}+F_s$\;
+  }
+  $\mathcal S_r\leftarrow\mathcal S$;\quad $\theta_r\leftarrow\textsc{ContinueTrain}(\theta_{r-1},\mathcal S_r)$ \tcp*{fresh optimiser}
+}
+\end{algorithm}
+Algorithm~\ref{alg:method} summarises the two stages. \textsc{Train} and \textsc{ContinueTrain} run the same number of updates (7{,}500); \textsc{ContinueTrain} starts from the weights of the previous round, so no round is trained from scratch.
+
 \paragraph{Discussion.} (i)~\emph{Diversity} is enforced by construction through \eqref{eq:quota}, but only over the compositions that exist in the tags (89 of the 432 possible ones in the training maps). (ii)~\emph{Informativeness} enters only through $w_c$: the model's weakness is estimated per composition, not per scenario, so the method cannot rank scenarios inside a composition. (iii)~Equation~\eqref{eq:weak} uses \emph{validation labels}; the baselines use none. The pool labels are never used, but this extra information has to be stated whenever the method is compared with label-free selectors. (iv)~Equal shares over compositions change the mix of scenario types (Sec.~\ref{sec:disc}): compositions of non-interactive scenarios are few, so their share of the budget shrinks, which raises false alarms; a weight $W_c$ in \eqref{eq:stage1} is the natural place to correct it. \todo{Hyper-parameters $\kappa,\epsilon$ and the weights $W_c$ are not tuned yet; tune on validation only.}
+
+\paragraph{Planned task-aware extension (not implemented).} Equation~\eqref{eq:weak} scores compositions, not scenarios. A scenario-level version would combine three kinds of task information of the model $M_t$,
+\begin{equation}
+U_t(s)=\alpha\,U_{\mathrm{int}}(s)+\beta\,U_{\mathrm{pred}}(s;M_t)+\gamma\,U_{\mathrm{beh}}(s;M_t),\qquad \alpha+\beta+\gamma=1,
+\label{eq:U}
+\end{equation}
+with $U_{\mathrm{int}}$ the marginal gain in coverage of the interaction characteristics (relative position, relative motion, interaction trajectory), $U_{\mathrm{pred}}$ the predicted failure of $M_t$ on $s$ (a regressor trained on the validation evaluation and applied to label-free features), and $U_{\mathrm{beh}}$ the model's uncertainty on $s$. The acquisition would then solve $A_t^{\star}=\arg\max_{A}\sum_{s\in A}U_t(s)$ subject to $\sum_{s\in A}F_s\le B_t$ greedily by gain per frame. \todo{Equation~\eqref{eq:U} is a plan: the three scoring functions and the weights are not defined or run yet, and the results below do not use it.}
 
 %=====================================================================
 \section{Experimental Setting}
 \label{sec:setting}
+\subsection{Research questions}
+\label{sec:rq}
+The evaluation is organised around five research questions, answered one by one in Sec.~\ref{sec:results}.
+\begin{description}
+\item[RQ1 Selection quality and data efficiency.] At the same frame budget, does the proposed method reach a higher Risk-IoU than the baselines, and how close do 10, 20 and 30\% of the frames come to training on all data? (Table~\ref{tab:main}, Fig.~\ref{fig:curves}.)
+\item[RQ2 Contribution of each stage.] Does SCC initialisation help by itself, does evaluation-guided acquisition help by itself, and do the two add up? (Table~\ref{tab:ablation}.)
+\item[RQ3 Diversity.] Are the selected scenarios more diverse, over ISO compositions, over scenario types and in the feature space? (Figs.~\ref{fig:diversity} and~\ref{fig:pca}.)
+\item[RQ4 Information sufficiency.] Does the selected data carry the information the task needs, rather than only being spread out, and is it redundant? (Fig.~\ref{fig:diversity}, informativeness proxy.)
+\item[RQ5 Where it helps and where it hurts.] Which scenario types and risk-object types improve or degrade, including false alarms on non-interactive scenarios? (Table~\ref{tab:types}, Fig.~\ref{fig:goodbad}.)
+\end{description}
+\paragraph{Ablation design (RQ2).} The two stages are crossed: E1 = random round~1 and random acquisition (the Random baseline); E2 = SCC round~1 and random acquisition (\emph{SCC-Random}); E3 = random round~1 and evaluation-guided acquisition (\emph{Eval-Guided}); E4 = SCC round~1 and evaluation-guided acquisition (\emph{Ours}). All baselines are additionally continued from both round-1 models (suffix \emph{-SCC}).
+\paragraph{Selection-quality measures (RQ3, RQ4).} Diversity over compositions: the number of the 89 training compositions that appear in the selected set and the normalised entropy of its composition frame shares. Diversity in the feature space: the mean cosine distance from every pool scenario to its nearest selected scenario, in the embedding of the round-1 random model of the same seed (lower means better covered). Informativeness proxy: the mean predictive entropy of the added scenarios under the model that selected them, divided by the pool mean. These proxies need no label. A label-based analysis (Risk-IoU per scenario type and per risk-object type) is used for RQ5.
+\paragraph{Fairness.} Same pool, frame budget, architecture, initial weights, split, pre-processing and training schedule for all methods; three or more seeds, each with its own round-1 sets. Methods that use validation labels (Eval-Guided, Ours) are marked, because the baselines use no label at all.
+
 \subsection{Task and dataset}
 The task setting follows CRTP~\cite{fu2026crtp}: vision-based risk-object identification with risk-tube outputs, evaluated by Risk-IoU. The dataset is RiskBench~\cite{kung2024riskbench}: 7{,}217 scenarios in four interaction types (collision, interactive, non-interactive, obstacle) in our copy of the data, whereas the paper reports 6{,}916 \todo{reason for the difference of 301 scenarios not established; confirm with the dataset authors}. We split by map, following the BP/BCP baselines of the benchmark: test on maps 10, A6 and B3, validation on map 5, training on all other maps. Table~\ref{tab:data} gives the sizes. 184 training scenarios have no derived risk labels and are excluded, leaving 4{,}314 labelled training scenarios with 80{,}107 windows.
 \begin{table}[t]
@@ -202,49 +256,69 @@ ActiveAD~\cite{lu2024activead} is not used as a baseline because its criteria (e
 %=====================================================================
 \section{Experimental Results}
 \label{sec:results}
-\todo{All entries are pending. Run status at the time of writing: 100\% and the random 10/20/30\% runs are training; no Stage~2 method has run.}
-\begin{table*}[t]
-\centering\caption{Risk-IoU on the test maps (mean $\pm$ std over seeds). Windows = total labelled windows actually used. FA = mean predicted tube volume on non-interactive test scenarios.}\label{tab:main}
-\begin{tabular}{lccccccc}
-\toprule & \multicolumn{3}{c}{Risk-IoU $\uparrow$} & \multicolumn{3}{c}{Windows} & FA $\downarrow$ (30\%)\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Method & 10\% & 20\% & 30\% & 10\% & 20\% & 30\% & \\\midrule
-Random & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-Core-Set & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-ActiveFT & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-KECOR & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-VAAL & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-SEAD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-Subset selection & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\\midrule
-Proposed (initial version) & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD\\
-\midrule
-Full training set (100\%) & \multicolumn{3}{c}{\TBD} & \multicolumn{3}{c}{80{,}107} & \TBD\\\bottomrule
-\end{tabular}
-\end{table*}
-\todo{Add per-interaction-type results and the per-composition breakdown once the runs are finished.}
+\todo{Numbers are as of the time of writing (2026-12-04); not all runs are finished, the number of seeds is given in parentheses in the tables. The proposed method (Ours) and the SCC-round-1 baselines are still running and are marked pending.}
+\input{auto_tables.tex}
+
+\subsection{RQ1: selection quality and data efficiency}
+Table~\ref{tab:main} and Fig.~\ref{fig:curves} give the test Risk-IoU at 10, 20 and 30\% of the training frames. At 20\% the random baseline reaches $0.320\pm0.007$ (5 seeds). Core-Set ($0.320\pm0.007$), ActiveFT ($0.318\pm0.012$) and the evaluation-guided selector with random round~1 ($0.317\pm0.005$) are indistinguishable from it, while KECOR ($0.310$), VAAL ($0.306$, 2 seeds), SEAD-mean ($0.309$) and SEAD ($0.294$) are lower. At 30\% only Core-Set ($0.324$, 4 seeds) and KECOR ($0.322$, 3 seeds) lie above random ($0.318$), by less than one standard deviation. The models trained on all data reach $0.315$ (7{,}500 updates) and $0.312$ (22{,}500 updates), both single runs: the 20 and 30\% models are already at the level of the full-data model, so selection has little headroom under our training schedule.
+
+\emph{Answer (preliminary).} So far no method has a mean that differs from random by more than one standard deviation at 20 or 30\%; the order of the baselines is not stable. \todo{Complete with Ours and the SCC-round-1 baselines when finished.}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.78\textwidth]{figures/budget_curves.png}
+\caption{Test and validation Risk-IoU at 10, 20 and 30\% of the training frames against the 100\% references (mean and std over finished seeds).}\label{fig:curves}
+\end{figure*}
+
+\subsection{RQ2: contribution of each stage}
+Table~\ref{tab:ablation} crosses the two stages. For Stage~1 alone, the SCC 10\% set reaches $0.307\pm0.012$ on the test maps against $0.306\pm0.011$ for the random 10\% set (5 seeds each), no difference, but $0.326\pm0.007$ against $0.306\pm0.013$ on the validation maps, with less variation across seeds. For Stage~2 alone, E3 (evaluation-guided acquisition after a random round~1) gives $0.317\pm0.005$ at 20\% against $0.320\pm0.007$ for E1 (4 and 5 seeds). E2 and E4 are pending.
+
+\emph{Answer (preliminary).} On the test maps neither stage alone shows a benefit yet. The validation gain of Stage~1 is not reproduced on the test maps; a possible reason is that validation map~5 is closer to the training distribution than the test maps, but this is not checked. Note that E3 and E4 use validation labels, so a gain of E3 or E4 over E1 and E2 would not be label-free.
+
+\subsection{RQ3: diversity}
+Over compositions (Fig.~\ref{fig:diversity}, top row), the SCC-based sets and Eval-Guided, which follows the same water-filling, cover all 89 compositions at 20\% with a frame-share entropy of $0.94$ for Eval-Guided, against $0.77$ for random selection; the baselines cover 70--83 compositions at 20\% (SEAD $70.5$, random $80.2$, Core-Set $82.8$). In the feature space the order reverses (bottom left): the mean distance to the nearest selected scenario is $0.0028$ for random, $0.0023$ for Core-Set ($0.0014$ at 30\%), $0.0031$ for Eval-Guided and $0.0043$ for SEAD-SCC (1 seed). Fig.~\ref{fig:pca} shows the selected scenarios of seed~0 in a 2-D projection.
+
+\emph{Answer.} The proposed selection is more diverse in the space of ISO conditions, by construction, but not in the learned feature space, where the k-centre method of Core-Set covers the pool best. Diversity over tags does not imply diversity in representation.
+\begin{figure*}[t]
+\centering\includegraphics[width=0.82\textwidth]{figures/div_metrics.png}
+\caption{Diversity and informativeness proxies of the selected sets (mean and std over seeds). Blue: random round~1; purple: SCC round~1; red: our evaluation-guided selector.}\label{fig:diversity}
+\end{figure*}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.82\textwidth]{figures/div_pca.png}
+\caption{Where the 30\% sets of seed~0 lie in the feature space (grey: whole training pool; colour: scenario type).}\label{fig:pca}
+\end{figure*}
+
+\subsection{RQ4: information sufficiency}
+The label-free informativeness proxy (Fig.~\ref{fig:diversity}, bottom right) is the entropy of the added scenarios under the selecting model, relative to the pool: KECOR $2.4$, SEAD-mean $1.8$, SEAD $1.4$, ActiveFT $1.2$, Core-Set $1.1$, VAAL $1.0$. This order does not follow Risk-IoU: KECOR picks the most uncertain scenarios, yet its 30\% result ($0.322$) is the same as that of Core-Set ($0.324$), whose added scenarios are close to the pool average. SEAD prefers long scenarios ($29$ frames on average against $21$ for the pool), so it obtains fewer scenarios for the same frame budget. Our selector chooses scenarios inside a composition at random, so its ratio is expected to be about one; this is not measured yet.
+
+\emph{Answer (preliminary).} Uncertainty is not a good proxy for usefulness in this task, and we cannot yet show that the proposed selection keeps more task information than the baselines. A redundancy analysis (feature similarity inside the selected set) is not done. \todo{Measure the proxy for Ours and add the redundancy analysis.}
+
+\subsection{RQ5: where the method helps and where it hurts}
+Table~\ref{tab:types} separates the scenario types. Compared with random selection, the SCC round-1 set improves the interactive scenarios ($0.313$ against $0.298$), is neutral on collisions ($0.248$ against $0.251$) and worse on obstacles ($0.373$ against $0.386$). The false-alarm tube volume on non-interactive scenarios rises from $0.064$ to $0.100$ (+56\%): equal shares over compositions leave only about 4--5\% of the frames to non-interactive scenarios (29\% for random selection), because six of the 89 compositions have no risk object. By risk-object type (Fig.~\ref{fig:goodbad}) the SCC set gains for mopeds, police vehicles, stationary vehicles and passenger cars (about $+0.02$ to $+0.07$) and loses for construction equipment, adults and scenarios without a risk object ($-0.02$ to $-0.05$); for most types the seed-to-seed spread covers zero. The evaluation-guided selector at 20\% shows the same pattern.
+
+\emph{Answer (preliminary).} The method trades false alarms for recall on interactions that random selection under-represents. The equal-share rule is the cause of the false-alarm increase and can be corrected by composition weights $W_c$; the effect is small against the seed noise. \todo{Per-scenario analysis (worst cases, improvement distribution) for Ours.}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.82\textwidth]{figures/good_bad.png}
+\caption{Change in test Risk-IoU per risk-object type: SCC against random selection at 10\% (left) and evaluation-guided against random acquisition at 20\% (right); mean and std over seeds.}\label{fig:goodbad}
+\end{figure*}
 
 %=====================================================================
 \section{Experimental Discussion}
 \label{sec:disc}
 \label{sec:discussion}
-\todo{To be written from the results. Planned analyses, none of which has been run:}
-\begin{itemize}
-\item Which baselines beat random at which budget, and whether the order of methods is stable across seeds.
-\item Whether methods that prefer long scenarios (for example a summed feature shift) obtain fewer scenarios for the same window budget, and what this does to Risk-IoU.
-\item Which interaction types and compositions gain or lose, using the per-scenario Risk-IoU rather than the average only.
-\item Whether the gain of the proposed method comes from initialisation, from guided acquisition, or from both.
-\end{itemize}
+\paragraph{What the results support so far.} (i)~The differences between selection methods are small against the seed-to-seed spread ($0.005$--$0.019$ in Risk-IoU), and the 20 and 30\% models already match the full-data model; claims about a ranking need more seeds. (ii)~Spreading the data over ISO conditions is easy to achieve and does measurably change what is selected (all 89 compositions, higher entropy), but this does not translate into a better test Risk-IoU, and it does not spread the data in the feature space. (iii)~The one clear effect is a trade: equal shares over compositions raise the recall of rare interactions and raise the false-alarm rate on non-interactive scenarios.
+
+\paragraph{What is not shown.} Whether the evaluation-guided acquisition helps in combination with SCC initialisation (E4) is not yet known, and the information-sufficiency question (RQ4) is answered only with a label-free proxy that does not predict Risk-IoU. The validation labels used by E3 and E4 are an extra source of information over the baselines; a label-free variant is needed for an equal comparison.
+
+\paragraph{Next steps.} Tune $\kappa$, $\epsilon$ and composition weights $W_c$ on the validation maps only; add a non-interactive weight to remove the false-alarm increase; define and test the scenario-level score of Eq.~\eqref{eq:U}; run 100\% with several seeds.
 
 %=====================================================================
 \section{Ablation Study}
 \label{sec:ablation}
-\todo{Planned ablations; all pending.}
+The two-stage ablation E1--E4 is part of RQ2 (Table~\ref{tab:ablation}). Further ablations, all pending:
 \begin{itemize}
-\item Stage~1: random initialisation versus SCC initialisation, with the same Stage~2.
-\item Stage~2: no guidance (equal weights) versus the evaluation-guided weights, with the same Stage~1.
-\item Budget accounting: scenario-count budget versus window budget.
+\item Hyper-parameters of Eq.~\eqref{eq:weak} ($\kappa$, $\epsilon$) and composition weights $W_c$ in Eq.~\eqref{eq:stage1}.
+\item Budget accounting: scenario-count budget versus frame budget.
 \item Training length: fixed updates versus fixed epochs; convergence check on the validation maps.
-\item SEAD: summed versus length-normalised feature shift; feature streams.
+\item SEAD: summed versus length-normalised feature shift.
 \end{itemize}
 
 %=====================================================================
