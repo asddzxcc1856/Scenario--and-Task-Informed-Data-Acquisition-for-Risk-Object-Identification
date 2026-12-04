@@ -40,7 +40,7 @@ def train(job):
         if not os.path.exists(ck):
             root = materialize(run, job['names'])
             cmd = [PY, 'train.py', '--config', 'configs/vitb_lora.yaml', '--train_root', root + '/', '--id', run, '--set',
-                   'per_gpu_batch_size=8', 'grad_accum=1', 'updates=%d' % U, 'num_workers=5']
+                   'per_gpu_batch_size=8', 'grad_accum=1', 'updates=%d' % U, 'num_workers=5', 'seed=%d' % job.get('seed', 0)]
             if job.get('init_from'):
                 cmd += ['--init_from', '%s/%s.pt' % (CK, job['init_from'])]
             env = dict(os.environ, CUDA_DEVICE_ORDER='PCI_BUS_ID', CUDA_VISIBLE_DEVICES='0', OMP_NUM_THREADS='2', PYTHONUNBUFFERED='1')

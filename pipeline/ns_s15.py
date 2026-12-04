@@ -30,8 +30,8 @@ def last_ckpt(run):
     return max(fs, key=lambda f: int(re.search(r'step(\d+)\.pt', f).group(1)))
 
 
-def submit(run, names, updates, init_run=None, ev='test'):
-    job = dict(run=run, names=names, updates=int(updates), init_from=init_run, eval=ev)
+def submit(run, names, updates, init_run=None, ev='test', seed=0):
+    job = dict(run=run, names=names, updates=int(updates), init_from=init_run, eval=ev, seed=seed)
     f = '%s/jobs/%s.json' % (LOC, run)
     json.dump(job, open(f, 'w'))
     if init_run and 'ok' not in sh('test -f %s/ns/ckpt/%s.pt && echo ok' % (W, init_run)):

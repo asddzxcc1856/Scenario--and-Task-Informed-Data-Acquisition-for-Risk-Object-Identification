@@ -20,14 +20,16 @@ CP14_MAX = int(os.environ.get('NS_CP14_MAX', '6'))
 S15_MAX = int(os.environ.get('NS_S15_MAX', '1'))
 CP14_PENDING_MAX = int(os.environ.get('NS_CP14_PENDING_MAX', '2'))
 SEL = os.path.join(N.O, 'sel')
-BASE = 'ns_rand10_s0'                      # = Random_10_s0, the shared stage-1 model
+SEEDS = [int(x) for x in os.environ.get('NS_SEEDS', '0').split(',')]
+def base(seed):                           # stage-1 model of a seed (seed 0 keeps its legacy id = Random_10_s0)
+    return 'ns_rand10_s0' if seed == 0 else rid('random', 10, seed)
 METHODS = ['coreset', 'sift', 'kecor', 'sead', 'sead_mean', 'vaal']
 STATE = os.path.join(N.O, 'sched')
 os.makedirs(STATE, exist_ok=True)
 
 
-def rid(m, p):
-    return NM.run_id(m, p)
+def rid(m, p, seed=0):
+    return NM.run_id(m, p, seed)
 
 
 def ckpt(run, u=None):
@@ -40,18 +42,28 @@ def plan():
 
     def add(**t):
         T[t['id']] = t
-    for m in METHODS + ['random']:
-        r20, r30 = rid(m, 20), rid(m, 30)
+    for sd in SEEDS:
+      B0 = base(sd)
+      if sd:                                     # seeds > 0: own random stage-1 set and model (seed 0 was trained before the scheduler existed)
+        add(id='train:' + B0, kind='train', run=B0, names=os.path.join(SEL, 'random_s%d_10.json' % sd), init=None, deps=[], prio=3, seed=sd)
+        for sp in ('test', 'val'):
+            add(id='eval:%s:%s' % (B0, sp), kind='eval', run=B0, split=sp, deps=['train:' + B0], prio=1)
+      for m in METHODS + ['random']:
+        r20, r30 = rid(m, 20, sd), rid(m, 30, sd)
         mid = m if m != 'random' else 'random'
-        add(id='train:' + r20, kind='train', run=r20, names=os.path.join(SEL, '%s_s0_20.json' % mid), init=BASE, deps=[], prio=2)
-        add(id='train:' + r30, kind='train', run=r30, names=os.path.join(SEL, '%s_s0_30.json' % mid), init=r20,
-            deps=['select:%s:30' % m] if m != 'random' else ['train:' + r20], prio=2)
+        s20 = ['select:%s:20:s%d' % (m, sd)] if (m != 'random' and sd) else []
+        add(id='train:' + r20, kind='train', run=r20, names=os.path.join(SEL, '%s_s%d_20.json' % (mid, sd)), init=B0, deps=(['train:' + B0] if sd else []) + s20, prio=2, seed=sd)
+        add(id='train:' + r30, kind='train', run=r30, names=os.path.join(SEL, '%s_s%d_30.json' % (mid, sd)), init=r20,
+            deps=['select:%s:30:s%d' % (m, sd)] if m != 'random' else ['train:' + r20], prio=2, seed=sd)
         for r in (r20, r30):
             for sp in ('test', 'val'):
                 add(id='eval:%s:%s' % (r, sp), kind='eval', run=r, split=sp, deps=['train:' + r], prio=1)
         if m != 'random':
+            if sd:                               # seed 0's 20% sets exist already; other seeds select 20% from their own stage-1 model
+                add(id='extract:' + B0, kind='extract', run=B0, deps=['train:' + B0], prio=0)
+                add(id='select:%s:20:s%d' % (m, sd), kind='select', method=m, p=20, prev_run=B0, prev_set=os.path.join(SEL, 'random_s%d_10.json' % sd), deps=['extract:' + B0], prio=0, seed=sd)
             add(id='extract:' + r20, kind='extract', run=r20, deps=['train:' + r20], prio=0)
-            add(id='select:%s:30' % m, kind='select', method=m, p=30, prev_run=r20, prev_set=os.path.join(SEL, '%s_s0_20.json' % m), deps=['extract:' + r20], prio=0)
+            add(id='select:%s:30:s%d' % (m, sd), kind='select', method=m, p=30, prev_run=r20, prev_set=os.path.join(SEL, '%s_s%d_20.json' % (m, sd)), deps=['extract:' + r20], prio=0, seed=sd)
     return T
 
 
@@ -62,7 +74,7 @@ def done(t):
     if k == 'extract':
         return os.path.exists(os.path.join(S2.FEAT, t['run'] + '.parquet'))
     if k == 'select':
-        return os.path.exists(os.path.join(SEL, '%s_s0_%d.json' % (t['method'], t['p'])))
+        return os.path.exists(os.path.join(SEL, '%s_s%d_%d.json' % (t['method'], t.get('seed', 0), t['p'])))
     if k == 'eval':
         suf = '_val' if t['split'] == 'val' else ''
         return os.path.exists(os.path.join(P1, 'rows_ns_vjni_%s_test%s' % (t['run'], suf), 'done'))
@@ -89,13 +101,13 @@ class Sched:
     def exec_local(self, t, gpu):
         k = t['kind']
         if k == 'train':
-            N.train(t['run'], json.load(open(t['names'])), gpu, UPD, init_from=t['init'])
+            N.train(t['run'], json.load(open(t['names'])), gpu, UPD, init_from=t['init'], seed=t.get('seed', 0))
         elif k == 'extract':
             S2.extract(t['run'], gpu)
         elif k == 'select':
             env = dict(os.environ, CUDA_DEVICE_ORDER='PCI_BUS_ID', CUDA_VISIBLE_DEVICES=str(gpu))
-            rc = subprocess.call([N.VPY, os.path.join(HERE, 'ns_stage2.py'), 'select', t['method'], str(t['p']), t['prev_run'], t['prev_set']], env=env,
-                                 stdout=open(os.path.join(N.O, 'logs', 'select_%s_%d.log' % (t['method'], t['p'])), 'a'), stderr=subprocess.STDOUT)
+            rc = subprocess.call([N.VPY, os.path.join(HERE, 'ns_stage2.py'), 'select', t['method'], str(t['p']), t['prev_run'], t['prev_set'], str(t.get('seed', 0))], env=env,
+                                 stdout=open(os.path.join(N.O, 'logs', 'select_%s_%d_s%d.log' % (t['method'], t['p'], t.get('seed', 0))), 'a'), stderr=subprocess.STDOUT)
             if rc:
                 raise RuntimeError('select failed')
         elif k == 'eval':
@@ -111,7 +123,7 @@ class Sched:
 
     def exec_s15(self, t):
         names = json.load(open(t['names']))
-        S15.submit(t['run'], names, UPD, t['init'], ev=None)
+        S15.submit(t['run'], names, UPD, t['init'], ev=None, seed=t.get('seed', 0))
         while True:
             time.sleep(60)
             o = S15.sh('test -f %s/ns/out/%s.done && echo D; test -f %s/ns/out/%s.failed && echo F' % (S15.W, t['run'], S15.W, t['run']))
@@ -132,7 +144,7 @@ class Sched:
 
     def exec_cp14(self, t):
         names = json.load(open(t['names']))
-        job = dict(run=t['run'], names=names, updates=UPD, init_from=t['init'], eval=None)
+        job = dict(run=t['run'], names=names, updates=UPD, init_from=t['init'], eval=None, seed=t.get('seed', 0))
         jid = self.hpc('submit', job, ckpt(t['init']))
         self.log('sbatch', t['run'], jid)
         while True:

@@ -90,7 +90,7 @@ def run_info(run):
 
 
 def all_runs():
-    names = sorted(os.path.basename(x) for x in glob.glob(os.path.join(VJ, 'runs', '*')) if re.match(r'(ns|nc|cv)_', os.path.basename(x)) and 'smoke' not in x.lower())
+    names = sorted(os.path.basename(x) for x in glob.glob(os.path.join(VJ, 'runs', '*')) if re.match(r'(ns|nc|cv)_|[A-Za-z-]+_\d+_s\d+$', os.path.basename(x)) and 'smoke' not in x.lower())
     jobs = cached('ps', 5, running)
     rows = []
     for n in names:
@@ -172,11 +172,25 @@ h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 8px;color:var(--mut);
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
 .tw{overflow-x:auto}.run{color:var(--run);font-weight:600}.done{color:var(--ok)}.stopped,.failed{color:var(--warn)}pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:12px}
-.pill{border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:12px}</style></head><body><div class="w">
+table.cfg td{white-space:normal;text-align:left;vertical-align:top}table.cfg td:first-child{font-weight:600;width:150px;white-space:nowrap}.pill{border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:12px}</style></head><body><div class="w">
 <h1>Selection experiments monitor</h1><div class="sub" id="t">loading...</div>
+<h2>Experimental settings</h2><div class="tw"><table class="cfg">
+<tr><td>1. Task</td><td>Risk-tube prediction following the CRTP setting: 8 prediction steps over 2.0 s per object. Metric: Risk-IoU = IoU<sub>tube</sub> &times; (TC + BA)/2 (TC: temporal consistency, BA: behavioural accuracy). A missed risk object scores 0.</td></tr>
+<tr><td>2. Data</td><td>RiskBench, BP/BCP map split for all four interaction types. Training: all maps except 5, 10, A6, B3 (4,314 labelled scenarios, 80,107 windows, 88,735 frames). Validation: map 5. Test: maps 10, A6, B3.</td></tr>
+<tr><td>3. Model</td><td>V-JEPA 2.1 ViT-B/16 fine-tuned with LoRA. Input: three consecutive frames, temporal stride 1.</td></tr>
+<tr><td>4. Selection unit and budget</td><td>Complete scenarios, never truncated or split (3-56 windows, mean 18.6). The budget is measured in total frames: a scenario with W windows costs F = W + 2 and the selected set S must satisfy sum<sub>s&isin;S</sub> F<sub>s</sub> &le; B. Cumulative budgets: 10% = 8,874, 20% = 17,747, 30% = 26,620 frames (of 88,735). Scenarios are taken in ranking order and the longest feasible ranked prefix is kept, so each round adds <i>approximately</i> 10% of the frames (never above the budget). The number of selected windows is reported as an auxiliary statistic only.</td></tr>
+<tr><td>5. Stage 1</td><td>Shared random 10% subset; the initial model is trained once from the pretrained encoder (Random_10_s0) and is the common starting point of all methods of that seed.</td></tr>
+<tr><td>5. Stage 2</td><td>Model-guided progressive selection: each method independently adds approximately 10% of the frames per round (10% &rarr; 20% &rarr; 30%), always scoring with the model of the preceding round. Labels of unselected scenarios are never accessed during selection.</td></tr>
+<tr><td>6. Training</td><td>Continual: each round starts from the previous round's weights with a freshly initialised optimizer. 7,500 updates per round, 8 windows per update, 500 warm-up updates then cosine decay, bf16. 7,500 comes from a convergence study (2,500: not converged; 15,000 and 22,500: no clear further gain).</td></tr>
+<tr><td>7. Methods</td><td>Random (baseline); Core-Set (official, greedy k-center); SIFT (official activeft, greedy variance reduction); KECOR (official selector); VAAL (faithful adaptation); SEAD and SEAD-mean (reconstruction from the paper); Subset Selection (not yet evaluated).</td></tr>
+<tr><td>8. Evaluation</td><td>Validation = development and monitoring; test = final reporting. <b>Seeds: 3 (0, 1, 2); seed 0 is finished, seeds 1 and 2 are running.</b> Each seed has its own random Stage-1 set and model, its own training seed, and its own Stage-2 selections. Results are reported as mean &plusmn; sample standard deviation over seeds; differences smaller than about 0.01-0.02 Risk-IoU are treated as inconclusive.</td></tr>
+<tr><td>9. Machines</td><td>s25 (2 GPUs), s15 (1 GPU), cp14 via Slurm (not used so far). Same code, data and sorted scenario order on all machines; minor numerical differences can arise from the GPU.</td></tr>
+</table></div>
 <h2>GPUs</h2><div class="g" id="gpus"></div>
 <h2>Running training jobs</h2><div class="g" id="jobs"></div>
-<h2>Risk-IoU (finished evaluations only; mean over test / validation scenarios with risk objects)</h2><div class="tw"><table id="res"></table></div>
+<h2>Stage 1: shared random 10% (same model for every method)</h2><div class="tw"><table id="st1"></table></div>
+<h2>Stage 2: each method selects the next 10% twice (20%, then 30%), retraining each round</h2><div class="tw"><table id="st2"></table></div>
+<h2>All evaluated runs (incl. earlier design / convergence study; mean over scenarios with risk objects)</h2><div class="tw"><table id="res"></table></div>
 <h2>All runs</h2><div class="tw"><table id="runs"></table></div>
 <h2>Stage-2 selections (round 1, budget in frames)</h2><div class="tw"><table id="sel"></table></div>
 <h2>Scheduler (all machines: s25 GPU 0/1, s15, cp14)</h2><div class="sub" id="schedinfo"></div><div class="tw"><table id="sched"></table></div><pre id="schedlog"></pre>
@@ -190,6 +204,18 @@ document.getElementById('t').textContent='updated '+d.time+' | frame budgets 10/
 document.getElementById('gpus').innerHTML=d.gpus.map(g=>`<div class="c"><b>GPU ${g.index}</b> <span class="sub">${g.name}</span><div>util ${g.util}% | mem ${(g.mem/1024).toFixed(1)}/${(g.mem_total/1024).toFixed(0)} GB | ${g.temp} C</div><div class="bar"><i style="width:${g.util}%"></i></div></div>`).join('');
 const run=d.runs.filter(r=>r.status=='running');
 document.getElementById('jobs').innerHTML=run.length?run.map(r=>{const p=r.target&&r.step!=null?100*r.step/r.target:0;return `<div class="c"><b class="run">${r.label||r.run}</b>${r.host?' <span class="pill">'+r.host+'</span>':''} <span class="sub">${r.run} | ${r.scen||'?'} scen${r.frames?', '+r.frames.toLocaleString()+' frames':''}</span><div>${r.step??'?'} / ${r.target??'?'} updates (${p.toFixed(0)}%) | loss ${f(r.loss_avg5)} | ${f(r.ups,2)} upd/s</div><div class="sub">elapsed ${mm(r.etime)}${r.eta_min!=null?' | ETA ~'+r.eta_min+' min (+ evaluation)':''}</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''):'<div class="c sub">no training job is running</div>';
+const byid={};d.runs.forEach(r=>byid[r.run]=r);
+const cell=(r,k)=>r&&r[k]?f(r[k].riou):(r&&r.status=='running'?'<span class="run">training</span>':(r&&r.status=='queued'?'queued':'<span class="sub">-</span>'));
+const SD=[0,1,2];
+const agg=(ids,k)=>{const v=ids.map(i=>byid[i]&&byid[i][k]?byid[i][k].riou:null).filter(x=>x!=null);if(!v.length){return ids.some(i=>byid[i]&&byid[i].status=='running')?'<span class="run">training</span>':'<span class="sub">-</span>'}
+const m=v.reduce((a,b)=>a+b,0)/v.length;const sd=v.length>1?Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/(v.length-1)):null;return f(m)+(sd==null?'':' &plusmn; '+f(sd))+' <span class="sub">(n='+v.length+')</span>'};
+const b1=s=>s==0?'ns_rand10_s0':'Random_10_s'+s;
+const ids1=SD.map(b1);
+const s1=byid['ns_rand10_s0'];
+document.getElementById('st1').innerHTML='<tr><th>model</th><th>frames (seed 0)</th><th>windows (seed 0)</th><th>updates</th><th>VAL Risk-IoU, mean &plusmn; std over seeds</th><th>TEST Risk-IoU, mean &plusmn; std over seeds</th></tr><tr><td>Random 10% (Random_10_s{0,1,2})</td><td>'+(s1&&s1.frames!=null?s1.frames.toLocaleString():'')+'</td><td>'+(s1&&s1.windows!=null?s1.windows.toLocaleString():'')+'</td><td>'+(s1&&s1.target||'')+'</td><td>'+agg(ids1,'val')+'</td><td>'+agg(ids1,'test')+'</td></tr>'+SD.map(s=>`<tr class="sub"><td>&nbsp;&nbsp;seed ${s}</td><td></td><td></td><td></td><td>${cell(byid[b1(s)],'val')}</td><td>${cell(byid[b1(s)],'test')}</td></tr>`).join('');
+const MS=['Random','Core-Set','SIFT','KECOR','VAAL','SEAD','SEAD-mean'];
+const ids=(m,p)=>SD.map(s=>m+'_'+p+'_s'+s);
+document.getElementById('st2').innerHTML='<tr><th rowspan="2">method</th><th colspan="2">20% (round 1), mean &plusmn; std</th><th colspan="2">30% (round 2), mean &plusmn; std</th></tr><tr><th>VAL</th><th>TEST</th><th>VAL</th><th>TEST</th></tr>'+MS.map(m=>`<tr><td>${m}</td><td>${agg(ids(m,20),'val')}</td><td>${agg(ids(m,20),'test')}</td><td>${agg(ids(m,30),'val')}</td><td>${agg(ids(m,30),'test')}</td></tr>`).join('')+'<tr><td colspan="5" class="sub" style="text-align:left">n = number of finished seeds (target 3). Std = sample standard deviation (n-1); shown once n &ge; 2.</td></tr>';
 const ev=d.runs.filter(r=>r.val||r.test).sort((a,b)=>a.run<b.run?-1:1);
 document.getElementById('res').innerHTML='<tr><th>run</th><th>scen</th><th>frames</th><th>updates</th><th>VAL Risk-IoU</th><th>VAL FA</th><th>TEST Risk-IoU</th><th>TEST FA</th><th>TEST coll/inter/obst</th></tr>'+ev.map(r=>`<tr><td>${r.label||r.run}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.target??''}</td><td>${f(r.val?.riou,4)}</td><td>${f(r.val?.fa,3)}</td><td>${f(r.test?.riou,4)}</td><td>${f(r.test?.fa,3)}</td><td>${r.test?['collision','interactive','obstacle'].map(k=>f(r.test.by[k],3)).join(' / '):''}</td></tr>`).join('');
 document.getElementById('runs').innerHTML='<tr><th>run</th><th>status</th><th>scen</th><th>frames</th><th>windows</th><th>updates</th><th>last train loss</th><th>evaluated</th></tr>'+d.runs.map(r=>`<tr><td>${r.label||r.run}</td><td class="${r.status=='queued'?'':r.status}">${r.status}${r.host?' @'+r.host:''}</td><td>${r.scen??''}</td><td>${r.frames?.toLocaleString()??''}</td><td>${r.windows?.toLocaleString()??''}</td><td>${r.step??r.target??''}${r.status=='running'?' / '+r.target:''}</td><td>${f(r.loss_avg5)}</td><td>${[r.val?'val':'',r.test?'test':''].filter(x=>x).join(', ')}</td></tr>`).join('');

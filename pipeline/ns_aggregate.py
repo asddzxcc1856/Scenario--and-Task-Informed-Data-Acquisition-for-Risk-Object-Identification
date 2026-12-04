@@ -1,0 +1,82 @@
+"""Mean / sample standard deviation (ddof=1) of Risk-IoU over seeds, per method and stage; writes out/newsplit/agg.json, ../risk-scenario-selection/docs/data/results.json
+and a bar chart (mean with std error bars, dots = individual seeds) docs/assets/bars_<split>.png.   python ns_aggregate.py"""
+import json, os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ns_names as NM
+try:
+    import ns_metrics as M          # needs pandas (vjepa env); the plot step runs in any python with matplotlib
+except ImportError:
+    M = None
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(HERE, '..', '..', '..', 'risk-scenario-selection', 'docs')
+METH = [('random', 'Random'), ('coreset', 'Core-Set'), ('sift', 'SIFT'), ('kecor', 'KECOR'), ('vaal', 'VAAL'), ('sead', 'SEAD'), ('sead_mean', 'SEAD-mean')]
+SEEDS = [int(x) for x in os.environ.get('NS_SEEDS', '0,1,2').split(',')]
+
+
+def get(run, split):
+    try:
+        m = M.metrics(run, '_val' if split == 'val' else '')
+    except Exception:
+        m = None
+    return None if m is None else m['riou']
+
+
+def stat(v):
+    v = [x for x in v if x is not None]
+    if not v:
+        return dict(n=0, mean=None, std=None, values=[])
+    return dict(n=len(v), mean=float(np.mean(v)), std=float(np.std(v, ddof=1)) if len(v) > 1 else None, values=v)
+
+
+def main():
+    out = dict(seeds=SEEDS, stage1={}, stage2={})
+    base = lambda s: 'ns_rand10_s0' if s == 0 else NM.run_id('random', 10, s)
+    for sp in ('test', 'val'):
+        out['stage1'][sp] = stat([get(base(s), sp) for s in SEEDS])
+        for m, name in METH:
+            for p in (20, 30):
+                out['stage2'].setdefault(name, {}).setdefault(sp, {})[str(p)] = stat([get(NM.run_id(m, p, s), sp) for s in SEEDS])
+    json.dump(out, open(os.path.join(HERE, 'out', 'newsplit', 'agg.json'), 'w'), indent=1)
+    return out
+
+
+def plots(out):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    os.makedirs(os.path.join(DOCS, 'assets'), exist_ok=True)
+    names = [n for _, n in METH]
+    for sp in ('test', 'val'):
+        fig, ax = plt.subplots(figsize=(9, 3.8), dpi=150)
+        w = 0.38
+        cols = {'20': '#6f9bd1', '30': '#1f4e8c'}
+        for j, p in enumerate(('20', '30')):
+            st = [out['stage2'][n][sp][p] for n in names]
+            x = np.arange(len(names)) + (j - 0.5) * w
+            mean = [s['mean'] if s['mean'] is not None else 0 for s in st]
+            err = [s['std'] or 0 for s in st]
+            ax.bar(x, mean, w, yerr=err, capsize=3, color=cols[p], label='%s%% of frames' % p)
+            for xi, s in zip(x, st):
+                ax.scatter([xi] * len(s['values']), s['values'], s=9, color='k', zorder=3, alpha=.6)
+        s1 = out['stage1'][sp]
+        if s1['mean'] is not None:
+            ax.axhline(s1['mean'], color='#b3261e', ls='--', lw=1, label='Stage 1 (random 10%%), mean n=%d' % s1['n'])
+        ax.set_xticks(np.arange(len(names)))
+        ax.set_xticklabels(names)
+        lo = min([v for n in names for p in ('20', '30') for v in out['stage2'][n][sp][p]['values']] + [s1['mean'] or 1]) - 0.03
+        ax.set_ylim(max(0, lo), None)
+        ax.set_ylabel('Risk-IoU (%s)' % sp)
+        ax.set_title('Stage 2, %s: mean and standard deviation over seeds (dots = seeds)' % sp, fontsize=10)
+        ax.legend(fontsize=8, loc='lower right')
+        ax.spines[['top', 'right']].set_visible(False)
+        fig.tight_layout()
+        fig.savefig(os.path.join(DOCS, 'assets', 'bars_%s.png' % sp))
+        plt.close(fig)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'plot':
+        plots(json.load(open(os.path.join(HERE, 'out', 'newsplit', 'agg.json'))))
+    else:
+        print(json.dumps(main()['stage1']))
