@@ -20,6 +20,7 @@ CP14_MAX = int(os.environ.get('NS_CP14_MAX', '6'))
 S15_MAX = int(os.environ.get('NS_S15_MAX', '1'))
 CP14_PENDING_MAX = int(os.environ.get('NS_CP14_PENDING_MAX', '2'))
 SEL = os.path.join(N.O, 'sel')
+MAX_FAILS = 4                                # a task is given up only after 4 failed attempts (cp14 failures are often node-specific)
 SEEDS = [int(x) for x in os.environ.get('NS_SEEDS', '0').split(',')]
 def base(seed):                           # stage-1 model of a seed (seed 0 keeps its legacy id = Random_10_s0)
     return 'ns_rand10_s0' if seed == 0 else rid('random', 10, seed)
@@ -128,6 +129,10 @@ class HpcDown(RuntimeError):
     pass
 
 
+class Reassign(Exception):
+    pass
+
+
 class Sched:
     def __init__(self):
         self.T = plan()
@@ -212,13 +217,26 @@ class Sched:
             jid = self.hpc('submit', job, ckpt(t['init']))
             self.log('sbatch', t['run'], jid)
         while True:
-            time.sleep(60)
+            time.sleep(30)
+            if self.run[t['id']].get('reassign'):          # a local / s15 slot is free: take the job out of the Slurm queue and run it there
+                self.hpc('cancel', t['run'])
+                raise Reassign()
             try:
                 st = self.hpc('state', t['run'])
             except HpcDown as e:                     # an outage of the login node is not a failure of the job: keep waiting
                 self.log('hpc unreachable while polling', t['run'])
                 continue
             self.run[t['id']]['hpc_state'] = st
+            if st == 'RUNNING':                      # a Slurm job that runs for 20 min without ever starting to train is stuck: cancel it so that the task is retried elsewhere
+                self.run[t['id']].setdefault('t_run', time.time())
+                if time.time() - self.run[t['id']]['t_run'] > 1200:
+                    try:
+                        ok = self.hpc('has_events', t['run'], tries=2)
+                    except HpcDown:
+                        ok = True
+                    if not ok:
+                        self.hpc('cancel', t['run'])
+                        raise RuntimeError('cp14 job stuck: running 20 min without any training output')
             if st == 'COMPLETED':
                 break
             if st == 'FAILED' or (st is None and time.time() - self.run[t['id']]['t0'] > 300):
@@ -245,6 +263,10 @@ class Sched:
                     self.exec_local(t, int(pool[3:]))
                 r['status'] = 'done'
                 self.log('done', t['id'], '@', pool, '%.0f min' % ((time.time() - r['t0']) / 60))
+            except Reassign:
+                self.log('reassign', t['id'], 'cancelled in the Slurm queue, runs on a free local / s15 slot')
+                del self.run[t['id']]
+                return
             except Exception as e:
                 r['status'] = 'failed'
                 self.fail[t['id']] = self.fail.get(t['id'], 0) + 1
@@ -257,7 +279,7 @@ class Sched:
         for i, t in self.T.items():
             if i in self.run and self.run[i]['status'] == 'running':
                 continue
-            if done(t) or self.fail.get(i, 0) >= 2:
+            if done(t) or self.fail.get(i, 0) >= MAX_FAILS:
                 continue
             if all(done(self.T[d]) for d in t['deps']):
                 out.append(t)
@@ -306,6 +328,13 @@ class Sched:
         except Exception:
             pass
         rd = self.ready()
+        # a job that waits in the Slurm queue while a local / s15 slot is free (and is more urgent than every ready task) is moved there
+        slot_free = bool(self.free_local()) or self.count('s15') < S15_MAX
+        pend = [(self.T[i]['prio'], i) for i, r in self.run.items() if r['pool'] == 'cp14' and r['status'] == 'running' and r.get('hpc_state') == 'PENDING'
+                and time.time() - r['t0'] > 180 and not r.get('reassign')]
+        best_ready = min([x['prio'] for x in rd if x['kind'] == 'train'] or [10 ** 9])
+        if slot_free and pend and min(pend)[0] < best_ready:
+            self.run[min(pend)[1]]['reassign'] = True
         for t in rd:
             if t['kind'] == 'train' and t['run'] not in getattr(self, 'adopted', set()):
                 where = self.where_running(t['run'])
@@ -333,7 +362,7 @@ class Sched:
         st = dict(time=time.strftime('%F %T'), updates=UPD, cp14_max=CP14_MAX,
                   tasks=[dict(id=i, kind=t['kind'], done=done(t), pool=self.run.get(i, {}).get('pool'), status=self.run.get(i, {}).get('status'), fails=self.fail.get(i, 0)) for i, t in self.T.items()])
         json.dump(st, open(os.path.join(STATE, 'status.json'), 'w'))
-        return all(done(t) or self.fail.get(i, 0) >= 2 for i, t in self.T.items())
+        return all(done(t) or self.fail.get(i, 0) >= MAX_FAILS for i, t in self.T.items())
 
 
 if __name__ == '__main__':

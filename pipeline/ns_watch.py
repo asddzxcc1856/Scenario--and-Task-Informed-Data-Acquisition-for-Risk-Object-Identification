@@ -53,7 +53,7 @@ def eval_sanity(run, split):
 while True:
     try:
         st = status(); T = st['tasks']
-        left = [t for t in T if not t['done'] and t.get('fails', 0) < 2]
+        left = [t for t in T if not t['done'] and t.get('fails', 0) < 4]
         if left and not alive():
             subprocess.Popen('NS_SEEDS=0,1,2,3,4 NS_UPDATES=7500 NS_CP14_MAX=6 setsid nohup %s ns_sched.py run >> %s/sched.out 2>&1 < /dev/null &' % (PY, SCH), shell=True, cwd=HERE)
             print('WARN scheduler was not running, restarted it (%d tasks left)' % len(left), flush=True)

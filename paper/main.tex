@@ -121,16 +121,40 @@ Following the progressive acquisition of ActiveAD~\cite{lu2024activead}, selecti
 \emph{Stage~1} builds the initial set $\mathcal S_{10}$ without a task model. \emph{Stage~2} trains $f_{\mathcal S_{10}}$, scores the remaining pool, selects scenarios until the total reaches $B_{20}$, retrains, and repeats for $B_{30}$.
 All baselines use a shared random Stage~1 set, so differences come only from the Stage~2 criterion. Labels of unselected scenarios are never used.
 
-\subsection{Proposed method \todo{initial version, to be revised after the validation experiments}}
-\paragraph{SCC initialisation (Stage 1)}
-A \emph{Scenario Condition Composition} (SCC) describes the conditions of a scenario in ISO~34504 terms. Each scenario has a composition $c=(d_1,d_2,d_3)$: object type (12 values), object behaviour (6) and junction (6), from ISO~34504~\cite{iso34504}. Of the $432$ possible compositions RiskBench covers $92$ ($21.3\%$). The initial budget is allocated over compositions by water-filling,
+\subsection{Proposed method}
+\label{sec:method}
+\paragraph{Notation.} Let $\mathcal P$ be the pool and $c:\mathcal P\to\mathcal C$ the \emph{Scenario Condition Composition} (SCC) of a scenario, i.e.\ the triple $c=(d_1,d_2,d_3)$ of risk-object type, risk-object behaviour and junction / road geometry in ISO~34504~\cite{iso34504} terms (scenarios without a risk object form their own compositions). A scenario $s$ costs $F_s$ frames. For a selected set $\mathcal S$ let $f_c(\mathcal S)=\sum_{s\in\mathcal S,\,c(s)=c}F_s$ be the frames already taken from composition $c$ and $a_c=f_c(\mathcal P)$ the frames available. Round $r$ must satisfy $\sum_{s\in\mathcal S_r}F_s\le B_r$ and $\mathcal S_{r-1}\subset\mathcal S_r$.
+
+\paragraph{Stage 1: SCC initialisation (no model, no label).} The first budget is spread \emph{evenly over compositions} by water-filling,
 \begin{equation}
-q_c=\min\!\big(a_c,\;\lambda\,W_c\big),\qquad \sum_c q_c=B_{10},
+q_c^{\star}=\min\big(a_c,\lambda\big),\qquad \sum_{c}q_c^{\star}=B_1 ,
 \label{eq:quota}
 \end{equation}
-where $a_c$ is the number of windows available in composition $c$, $W_c$ is a composition weight (equal weights give plain coverage), and $\lambda$ is set so the budget is exactly used. Within a composition, scenarios are drawn at random.
-\paragraph{Evaluation-guided acquisition (Stage 2)}
-The current model is analysed on interaction characteristics (relative position, relative motion, interaction trajectory) and on prediction quality (coverage, tube volume, time consistency, boundary alignment, Risk-IoU). Compositions or scenarios whose characteristics are associated with low prediction quality receive higher weight in the next allocation. \todo{The exact scoring function and its update rule are not fixed. This subsection must be rewritten with the final equations; the current text only states the intended structure.}
+where the level $\lambda$ is chosen so that the budget is used exactly. Because scenarios are indivisible, \eqref{eq:quota} is realised greedily: starting from $\mathcal S_0=\emptyset$, repeat
+\begin{equation}
+c_t=\operatorname*{arg\,min}_{c\in\mathcal C_t}\; f_c(\mathcal S_{t-1}),\qquad s_t\sim\mathrm{Unif}\{s\notin\mathcal S_{t-1}:\;c(s)=c_t,\;F(\mathcal S_{t-1})+F_s\le B_1\},
+\label{eq:stage1}
+\end{equation}
+with ties broken at random and $\mathcal C_t$ the compositions that still have a scenario that fits. The criterion needs only the ISO tags: it maximises composition coverage, not the information of any single scenario.
+
+\paragraph{Stage 2: evaluation-guided acquisition.} Let $\theta_{r-1}$ be the model trained on $\mathcal S_{r-1}$. Its quality on the validation maps is measured per composition,
+\begin{equation}
+R_c=\frac1{|\mathcal V_c|}\sum_{v\in\mathcal V_c}\mathrm{RIoU}(\theta_{r-1};v),
+\label{eq:Rc}
+\end{equation}
+with $\mathcal V_c$ the validation scenarios of composition $c$ that contain a risk object. Compositions with few validation scenarios are shrunk towards the mean of their risk-object type $\tau(c)=d_1$, and the \emph{weakness} of a composition is
+\begin{equation}
+w_c=\max\!\Big(\epsilon,\;\frac{n_c\,(1-R_c)+\kappa\,(1-\bar R_{\tau(c)})}{n_c+\kappa}\Big),\qquad n_c=|\mathcal V_c|,
+\label{eq:weak}
+\end{equation}
+where $\bar R_{\tau}$ is the mean of $R_c$ over the validation scenarios of type $\tau$ (the overall mean for compositions without a risk object and for types absent from the validation maps), $\kappa=3$ and $\epsilon=0.05$. The next scenarios are then chosen by the weighted version of \eqref{eq:stage1},
+\begin{equation}
+c_t=\operatorname*{arg\,min}_{c\in\mathcal C_t}\;\frac{f_c(\mathcal S_{t-1})}{w_c},
+\label{eq:stage2}
+\end{equation}
+which, up to the indivisibility of scenarios, yields the allocation $q_c^{\star}=\min\big(a_c,\max(f_c(\mathcal S_{r-1}),\lambda_r w_c)\big)$: compositions on which the current model is weak receive frames in proportion to $w_c$, nothing is taken away from earlier rounds, and the scenario inside a composition is drawn at random. For $w_c\equiv1$ the rule reduces to Stage~1.
+
+\paragraph{Discussion.} (i)~\emph{Diversity} is enforced by construction through \eqref{eq:quota}, but only over the compositions that exist in the tags (89 of the 432 possible ones in the training maps). (ii)~\emph{Informativeness} enters only through $w_c$: the model's weakness is estimated per composition, not per scenario, so the method cannot rank scenarios inside a composition. (iii)~Equation~\eqref{eq:weak} uses \emph{validation labels}; the baselines use none. The pool labels are never used, but this extra information has to be stated whenever the method is compared with label-free selectors. (iv)~Equal shares over compositions change the mix of scenario types (Sec.~\ref{sec:disc}): compositions of non-interactive scenarios are few, so their share of the budget shrinks, which raises false alarms; a weight $W_c$ in \eqref{eq:stage1} is the natural place to correct it. \todo{Hyper-parameters $\kappa,\epsilon$ and the weights $W_c$ are not tuned yet; tune on validation only.}
 
 %=====================================================================
 \section{Experimental Setting}
@@ -201,6 +225,7 @@ Full training set (100\%) & \multicolumn{3}{c}{\TBD} & \multicolumn{3}{c}{80{,}1
 
 %=====================================================================
 \section{Experimental Discussion}
+\label{sec:disc}
 \label{sec:discussion}
 \todo{To be written from the results. Planned analyses, none of which has been run:}
 \begin{itemize}

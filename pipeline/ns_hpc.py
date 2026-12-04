@@ -120,6 +120,18 @@ def state(run_name, jobid=None):
     return None
 
 
+def has_events(run_name):
+    """did training of this run start (a tfevents file exists)?  a job that runs for many minutes without one is stuck"""
+    rc, out, _ = run('ls %s/vjepa_risk/runs/%s/ 2>/dev/null | grep -c events' % (BASE, run_name), 60)
+    return out.strip() not in ('', '0')
+
+
+def cancel(run_name):
+    """cancel our own queued / running Slurm job(s) of this run name"""
+    run('scancel -u $USER -n %s' % run_name)
+    return True
+
+
 def fetch(run_name, local_path):
     get_file('%s/ns/out/%s.pt' % (BASE, run_name), local_path)
 

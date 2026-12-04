@@ -43,11 +43,19 @@ def train(job):
                    'per_gpu_batch_size=8', 'grad_accum=1', 'updates=%d' % U, 'num_workers=5', 'seed=%d' % job.get('seed', 0)]
             if job.get('init_from'):
                 cmd += ['--init_from', '%s/%s.pt' % (CK, job['init_from'])]
-            env = dict(os.environ, CUDA_DEVICE_ORDER='PCI_BUS_ID', CUDA_VISIBLE_DEVICES='0', OMP_NUM_THREADS='2', PYTHONUNBUFFERED='1')
+            env = dict(os.environ, OMP_NUM_THREADS='2', PYTHONUNBUFFERED='1')
+            if 'SLURM_JOB_ID' not in os.environ:                # on Slurm the GPU is the one allocated to the job (Slurm sets CUDA_VISIBLE_DEVICES): never pin an index there
+                env.update(CUDA_DEVICE_ORDER='PCI_BUS_ID', CUDA_VISIBLE_DEVICES='0')
             open('%s/%s.started' % (LOG, run), 'w').write(time.strftime('%F %T'))
             log('start', run, U, job.get('init_from'))
-            with open('%s/%s.log' % (LOG, run), 'a') as fh:
-                rc = subprocess.call(cmd, cwd=VJ, env=env, stdout=fh, stderr=subprocess.STDOUT)
+            for attempt in range(3):                        # cp14 shows intermittent failures in the first steps (NaN / CUDA assert, ~15-60% of the jobs, not tied to a GPU): retry early failures in place
+                t_try = time.time()
+                with open('%s/%s.log' % (LOG, run), 'a') as fh:
+                    rc = subprocess.call(cmd, cwd=VJ, env=env, stdout=fh, stderr=subprocess.STDOUT)
+                if rc == 0 or attempt == 2 or time.time() - t_try > 400:
+                    break
+                log('attempt', attempt + 1, 'of', run, 'failed early (exit %s), retrying' % rc)
+                shutil.rmtree('%s/runs/%s' % (VJ, run), ignore_errors=True)
             if rc:
                 open('%s/%s.failed' % (OUT, run), 'w').write(str(rc)); log('FAILED', run, rc); return
         shutil.copyfile(ck, '%s/%s.pt' % (OUT, run))
